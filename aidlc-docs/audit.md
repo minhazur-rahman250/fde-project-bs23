@@ -1,0 +1,155 @@
+# AI-DLC Audit Log
+
+## Workflow Start - Initial User Request
+**Timestamp**: 2026-12-21T04:15:33Z
+**User Input**: "Using AI-DLC, start the Leave Management project"
+**AI Response**: "Displayed the AI-DLC welcome message, loaded the common rules and the extension opt-in files (security-baseline, property-based-testing), and started Workspace Detection."
+**Context**: INCEPTION - Workflow start. Source brief: HR module project question paper, Project 1 "Leave Management" (Acme Textiles), read from the learner's local copy hr-question-paper-project-1.md, together with the HR module instructions paper.
+
+---
+
+## Workspace Detection
+**Timestamp**: 2026-12-21T04:15:33Z
+**User Input**: "(none - informational stage)"
+**AI Response**: "Workspace scanned. No source code or build files found. Present: starter files (README.md, SUBMISSION.md, .env.example, .gitignore, .dockerignore), AI-DLC rules in .aidlc/, empty document templates in aidlc-docs/, BMAD installed in _bmad/. Project classified as Greenfield. Next stage: Requirements Analysis."
+**Context**: INCEPTION - Workspace Detection complete. brownfield = false. Reverse Engineering skipped.
+
+---
+
+## Requirements Analysis - Clarifying Questions Issued
+**Timestamp**: 2026-12-21T04:15:33Z
+**User Input**: "(none yet)"
+**AI Response**: "Intent analysis: New Project, Multiple Components, Moderate complexity, Standard-to-Comprehensive depth. Created aidlc-docs/inception/requirements/requirement-verification-questions.md with 16 questions, including the Security Baseline and Property-Based Testing extension opt-in questions. Waiting for answers."
+**Context**: INCEPTION - Requirements Analysis, Step 6 gate (await user answers).
+
+---
+
+## Requirements Analysis - Answers Check
+**Timestamp**: 2026-12-21T09:18:46Z
+**User Input**: "done, I answered all the questions"
+**AI Response**: "Read requirement-verification-questions.md from disk: all 16 [Answer]: tags are empty. Asked the user to save the file (the editor may hold unsaved changes) and confirm again. Did not proceed past the Step 6 gate."
+**Context**: INCEPTION - Requirements Analysis, Step 6 gate (answers missing on disk).
+
+---
+
+## Requirements Analysis - Answers Received
+**Timestamp**: 2026-12-21T09:22:20Z
+**User Input**: "saved it, check again"
+**AI Response**: "Read the saved answers from requirement-verification-questions.md: Q1 A (node / NestJS), Q2 A (React web app in web/), Q3 A (PostgreSQL), Q4 C (docker compose plus native commands), Q5 A (split across years, each year needs enough balance), Q6 C (seeded leave types, HR can add types and change yearly days), Q7 X ('HR officer can read all balances and requests, set allocations and leave types, and decide requests of line managers. HR cannot decide staff requests.'), Q8 X ('Line managers: HR officer. HR officer: managing director.'), Q9 A (pending requests reserve the balance at submit, checked again at approval), Q10 A (comment required for rejection only), Q11 A (server-side PDF with an embedded Bangla font), Q12 A (fixed template in code), Q13 A (email and password, JWT), Q14 A (English labels, Bangla data), Security extension B (No), PBT extension B (Partial). No contradictions found. Found 3 ambiguities (managing director as a user, the meaning of 'set allocations', changing current-year allocations) and created requirements-clarification-questions.md with 3 questions. Extension configuration recorded in aidlc-state.md."
+**Context**: INCEPTION - Requirements Analysis, clarification gate (await user answers).
+
+---
+
+## Requirements Analysis - Clarification Answers Received
+**Timestamp**: 2026-12-21T14:51:24Z
+**User Input**: "done, answered and saved the clarification questions"
+**AI Response**: "Read requirements-clarification-questions.md. Clarification 1 answer: 'no need to follow this question anymore. just stay with the answer. I change that in the verification.' The user changed Q8 in requirement-verification-questions.md to A (the HR officer approves line managers' leave); the managing director role is dropped. Clarification 2: A (one number of days per leave type per year, no per-employee overrides). Clarification 3: A (current-year change applies at once; refused if it would put anyone below approved plus pending, naming them). The remaining gap (who decides the HR officer's own leave) is recorded as assumption A-1 for review rather than asked again, per the user's instruction to stay with the answers. Generated aidlc-docs/inception/requirements/requirements.md (25 functional requirements, 10 business rules, 24 non-functional requirements, decisions, 6 assumptions). Loaded the PBT extension rules (partial mode: PBT-02, 03, 07, 08, 09 enforced)."
+**Context**: INCEPTION - Requirements Analysis, Step 7 (requirements document generated).
+
+---
+
+## Requirements Analysis - Approval Prompt
+**Timestamp**: 2026-12-21T14:51:24Z
+**User Input**: "(awaiting response)"
+**AI Response**: "Presented the Requirements Analysis completion message and asked the user to review requirements.md and either request changes or approve and continue to User Stories."
+**Context**: INCEPTION - Requirements Analysis, approval gate.
+
+---
+
+## Requirements Analysis - Approval Received
+**Timestamp**: 2026-12-21T15:02:26Z
+**User Input**: "approve and continue to user stories"
+**AI Response**: "Requirements Analysis approved. Marked the stage complete in aidlc-state.md (assumptions A-1 to A-6 accepted as written). Started User Stories, Part 1 - Planning."
+**Context**: INCEPTION - Requirements Analysis complete; transition to User Stories.
+
+---
+
+## User Stories - Part 1 Planning, Questions Issued
+**Timestamp**: 2026-12-21T15:02:26Z
+**User Input**: "(none yet)"
+**AI Response**: "Assessment written to aidlc-docs/inception/plans/user-stories-assessment.md (decision: execute; multi-persona, complex rules, paper requires stories). Story plan with 7 embedded questions written to aidlc-docs/inception/plans/story-generation-plan.md. The plan produces BRD, PRD, SRS, personas, epics, user stories and QA checkpoints in the paper's order, each by a named BMAD agent, in the starter's file locations (inception/requirements/) rather than AI-DLC's default inception/user-stories/, because the checker reads the starter paths; Excel copies go in aidlc-docs/. Waiting for answers."
+**Context**: INCEPTION - User Stories, Part 1 Planning (Steps 1-7).
+
+---
+
+## User Stories - Plan Approval Received
+**Timestamp**: 2026-12-22T02:55:36Z
+**User Input**: "approve the plan and generate the documents"
+**AI Response**: "Story generation plan approved. Started Part 2 - Generation."
+**Context**: INCEPTION - User Stories, Step 14 (plan approval recorded).
+
+---
+
+## User Stories - Part 2 Generation
+**Timestamp**: 2026-12-22T02:55:36Z
+**User Input**: "(none - generation per approved plan)"
+**AI Response**: "Generated in plan order, each in its BMAD agent's role and using BMAD templates where they exist, drafted without questions per plan answer Q7 A: brd.md (Analyst, brd template), prd.md (PM, prd template, spec_lint clean), srs.md (PM, srs template, spec_lint clean after splitting 16 flagged clauses into atomic EARS rows), personas.md (UX Designer, 3 personas), epics.md (Product Owner, epic template, 6 epics), user-stories.md (Product Owner, 28 stories, 103 Given / When / Then criteria), qa-checkpoints.md (Test Architect, 103 checkpoints, one per criterion). Deviation from plan: the SRS was written by the PM, not the Architect, because BMAD assigns its srs template to bmad-agent-pm. Excel copies written to aidlc-docs/ (brd, prd, srs, personas, epics, user-stories, qa-checkpoints .xlsx). Checks: every FR-01 to FR-25 and INC-1 to INC-4 traced to a story; every document has a BMAD agent line and no template placeholder; AC and QA ids match one to one. PBT extension (partial): PBT-02 and PBT-03 compliant (round-trip and invariant properties named in AC-05.5, AC-12.4, AC-22.3, AC-23.3); PBT-07, PBT-08, PBT-09 N/A until code generation. All plan checkboxes marked [x]."
+**Context**: INCEPTION - User Stories, Steps 15-18.
+
+---
+
+## User Stories - Approval Prompt
+**Timestamp**: 2026-12-22T02:55:36Z
+**User Input**: "(awaiting response)"
+**AI Response**: "Presented the User Stories completion message; asked the user to review the generated documents and either request changes or approve and continue to Workflow Planning."
+**Context**: INCEPTION - User Stories, Step 19-21 (approval gate).
+
+---
+
+## User Stories - Approval Received
+**Timestamp**: 2026-12-22T03:10:09Z
+**User Input**: "approve & continue."
+**AI Response**: "User Stories approved and marked complete. Started Workflow Planning."
+**Context**: INCEPTION - User Stories complete; transition to Workflow Planning.
+
+---
+
+## Workflow Planning - Plan Created
+**Timestamp**: 2026-12-22T03:10:09Z
+**User Input**: "(none - planning stage)"
+**AI Response**: "Loaded requirements, verification answers, stories and personas. Impact: user-facing, structural, data model, API and NFR all yes; risk Medium. Created aidlc-docs/inception/plans/execution-plan.md: Application Design EXECUTE, Units Generation EXECUTE (proposed Unit 1 Leave API in api/, Unit 2 Leave web app in web/; e2e/ in Build and Test), Functional Design and NFR Requirements EXECUTE for both units, NFR Design and Infrastructure Design EXECUTE for Unit 1 only, Code Generation and Build and Test EXECUTE. Mermaid diagram checked (alphanumeric node ids, quoted labels) with a text alternative."
+**Context**: INCEPTION - Workflow Planning, Steps 1-8.
+
+---
+
+## Workflow Planning - Approval Prompt
+**Timestamp**: 2026-12-22T03:10:09Z
+**AI Prompt**: "Ready to proceed with this plan?"
+**User Response**: "(awaiting response)"
+**Status**: Pending
+**Context**: Workflow plan created with 9 stages remaining to execute (2 inception stages, 7 construction stage types across 2 units)
+
+---
+
+## Workflow Planning - Approval
+**Timestamp**: 2026-12-22T03:14:55Z
+**AI Prompt**: "Ready to proceed with this plan?"
+**User Response**: "approve & contine"
+**Status**: Approved
+**Context**: Workflow plan approved with Application Design, Units Generation, per-unit construction stages and Build and Test to execute.
+
+---
+
+## Application Design - Plan Questions Issued
+**Timestamp**: 2026-12-22T03:14:55Z
+**User Input**: "(none yet)"
+**AI Response**: "Created aidlc-docs/inception/plans/application-design-plan.md with a 10-step checklist and 8 questions: API code organisation, where leave rules live, how balances are kept, request action endpoints, when letters are produced, where the preview is computed, how the OpenAPI file is kept current, how the web app calls the API. Waiting for answers."
+**Context**: INCEPTION - Application Design, Steps 1-6.
+
+---
+
+## Application Design - Answers Received and Artifacts Generated
+**Timestamp**: 2026-12-22T03:27:50Z
+**User Input**: "done, answered and saved the design questions"
+**AI Response**: "Answers: Q1 A (feature modules), Q2 A (pure domain rules), Q3 A (balances derived on read), Q4 A (action endpoints), Q5 A (letters on demand), Q6 A (server-side preview), Q7 A (OpenAPI generated and checked), Q8 A (generated typed web client). No contradictions; consequence recorded in the design: derived balances require a per-requester row lock in each write transaction; on-demand letters fail only the download, never the approval. Generated components.md, component-methods.md, services.md, component-dependency.md and application-design.md (architecture diagram, ERD, REST resource map) in aidlc-docs/inception/application-design/. Fixed three dependency cycles found on review (Auth/Employees, Access scope/Employees, Balances/Leave types) by having the lower component read through Persistence; verified no cycles. Rendered all 13 Mermaid diagrams in aidlc-docs with mermaid-cli 11: one parse error in services.md (semicolons in a sequence diagram) fixed; all now render. Every story US-01 to US-28 maps to an endpoint."
+**Context**: INCEPTION - Application Design, Steps 7-10.
+
+---
+
+## Application Design - Approval Prompt
+**Timestamp**: 2026-12-22T03:27:50Z
+**User Input**: "(awaiting response)"
+**AI Response**: "Presented the Application Design completion message; asked the user to review aidlc-docs/inception/application-design/ and either request changes or approve and continue to Units Generation."
+**Context**: INCEPTION - Application Design, Steps 11-13 (approval gate).
+
+---
