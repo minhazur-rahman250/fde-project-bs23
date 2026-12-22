@@ -250,3 +250,75 @@
 **Context**: CONSTRUCTION - Unit 1 Leave API - Functional Design, Steps 7-8.
 
 ---
+
+## Construction - Unit 1 Leave API - Functional Design Approval
+**Timestamp**: 2026-12-22T06:58:06Z
+**User Input**: "continue to next stage but finish readme.md and submission.md"
+**AI Response**: "Functional Design approved and marked complete. Wrote README.md (Setup, Usage, Test headings with exact commands from the approved design: docker compose, root Makefile, api/web/e2e packages; 510 words; seed sign-in table; commands to be verified at Build and Test) and SUBMISSION.md (name and repo from the git configuration and origin remote, project-1, track code, parts api node, web react, e2e playwright; YAML parsed and indented two spaces; checklist left unticked until hand-in). Started NFR Requirements for Unit 1."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Functional Design complete; README.md and SUBMISSION.md written; transition to NFR Requirements.
+
+---
+
+## Construction - Unit 1 Leave API - NFR Requirements Plan Questions Issued
+**Timestamp**: 2026-12-22T06:58:06Z
+**User Input**: "(none yet)"
+**AI Response**: "Created aidlc-docs/construction/plans/leave-api-nfr-requirements-plan.md with a 4-step checklist and 11 questions: load and speed, availability, Node.js version, database toolkit, test database, password hash, PDF and Bangla shaping (with a note on the AC-22.1 text extraction risk), test tools, sign-in lifetime, coverage floor, logger. Waiting for answers."
+**Context**: CONSTRUCTION - Unit 1 Leave API - NFR Requirements, Steps 1-4.
+
+---
+
+## Construction - Unit 1 Leave API - NFR Requirements Answers and Clarification
+**Timestamp**: 2026-12-22T08:03:27Z
+**User Input**: "DONE"
+**AI Response**: "Answers: Q1 A (factory scale, one instance), Q2 A (office-hours availability, auto restart), Q3 A (Node.js 24), Q4 B (TypeORM), Q5 A (PGlite for API tests), Q6 B (bcrypt cost 12 via bcryptjs), Q7 A (HTML to PDF with headless Chromium and Noto Sans Bengali), Q8 A (Jest, supertest, fast-check), Q9 A (8-hour sign-in, no refresh), Q10 A (80% line coverage floor), Q11 A (pino via nestjs-pino with redaction). Contradiction found: Q4 B and Q5 A; TypeORM has no built-in PGlite driver. Correction to the plan wording: a community adapter typeorm-pglite exists (npm 0.3.4, one maintainer, last release 2026-02-28; compatibility with TypeORM 1.1.4 unknown). Created leave-api-nfr-requirements-clarification-questions.md with one question (A TypeORM with typeorm-pglite after a trial, B Drizzle with PGlite, C TypeORM with Testcontainers, D TypeORM with a running PostgreSQL). Waiting for the answer."
+**Context**: CONSTRUCTION - Unit 1 Leave API - NFR Requirements, Step 5.
+
+---
+
+## Construction - Unit 1 Leave API - NFR Requirements Clarification Answer and Artifacts
+**Timestamp**: 2026-12-22T08:08:26Z
+**User Input**: "done, answered the clarification question"
+**AI Response**: "Clarification 1: B (Drizzle ORM with PGlite; TypeORM not used). Contradiction resolved. Looked up current npm lines (NestJS 12, Drizzle 0.45, drizzle-kit 0.31, PGlite 0.6, bcryptjs 3, Puppeteer 26, Jest 30, fast-check 5, nestjs-pino 5, TypeScript 7). Generated nfr-requirements.md (NFR-API-01 to NFR-API-33 across scalability, availability, security, reliability, maintainability, usability; traceability to srs.md QR and CR; risks with early proofs: Bangla PDF text extraction, PGlite single connection, Chromium size, newest-line compatibility) and tech-stack-decisions.md (choices, reasons, sources, choices not taken; note that the local machine has Node.js 26 while the project targets 24)."
+**Context**: CONSTRUCTION - Unit 1 Leave API - NFR Requirements, Step 6.
+
+---
+
+## Construction - Unit 1 Leave API - NFR Requirements Approval Prompt
+**Timestamp**: 2026-12-22T08:08:26Z
+**User Input**: "(awaiting response)"
+**AI Response**: "Presented the standard 2-option completion message (Request Changes / Continue to Next Stage: NFR Design)."
+**Context**: CONSTRUCTION - Unit 1 Leave API - NFR Requirements, Steps 7-8.
+
+---
+
+## Construction - Unit 1 Leave API - NFR Requirements Approval
+**Timestamp**: 2026-12-22T08:10:30Z
+**User Input**: "approve & continue to NFR design"
+**AI Response**: "NFR Requirements approved and marked complete. Started NFR Design for Unit 1."
+**Context**: CONSTRUCTION - Unit 1 Leave API - NFR Requirements complete; transition to NFR Design.
+
+---
+
+## Construction - Unit 1 Leave API - NFR Design Plan Questions Issued
+**Timestamp**: 2026-12-22T08:10:30Z
+**User Input**: "(none yet)"
+**AI Response**: "Created aidlc-docs/construction/plans/leave-api-nfr-design-plan.md with a checklist (patterns per NFR group, logical components, NFR mapping), a table of the five question categories with the reason scalability is not asked again, and 6 questions: database start-up retry, letter printing limit and Chromium restart, lock wait limit, letter caching, repeated wrong sign-ins (noting the paper's error code list excludes 429), allowed web origins. Waiting for answers."
+**Context**: CONSTRUCTION - Unit 1 Leave API - NFR Design, Steps 1-4.
+
+---
+
+## Construction - Unit 1 Leave API - NFR Design Answers and Artifacts
+**Timestamp**: 2026-12-22T08:54:37Z
+**User Input**: "Done."
+**AI Response**: "Answers: Q1 A (database retry every 2 s for 60 s, then exit), Q2 A (2 letter prints at once, 10 s wait, one browser restart), Q3 A (5 s lock wait, then 409), Q4 A (no letter cache), Q5 A (5 wrong sign-ins in 15 min block the email for 15 min with the same 401; no 429), Q6 A (CORS only from WEB_ORIGIN, security headers). No contradictions. Generated nfr-design-patterns.md (request pipeline diagram; resilience, scalability, performance, security and testability patterns; accepted lock-out trade-off of the sign-in slow-down) and logical-components.md (17 components with job, inputs, outputs and NFRs; no queue, cache server or circuit breaker, with reasons; helmet added; all 33 NFR-API requirements mapped). Diagram renders."
+**Context**: CONSTRUCTION - Unit 1 Leave API - NFR Design, Steps 5-6.
+
+---
+
+## Construction - Unit 1 Leave API - NFR Design Approval Prompt
+**Timestamp**: 2026-12-22T08:54:37Z
+**User Input**: "(awaiting response)"
+**AI Response**: "Presented the standard 2-option completion message (Request Changes / Continue to Next Stage: Infrastructure Design)."
+**Context**: CONSTRUCTION - Unit 1 Leave API - NFR Design, Steps 7-8.
+
+---
