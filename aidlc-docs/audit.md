@@ -218,3 +218,35 @@
 **Context**: INCEPTION - Units Generation, Steps 16-17.
 
 ---
+
+## Units Generation - Approval Received
+**Timestamp**: 2026-12-22T06:16:54Z
+**User Input**: "approve & Continue"
+**AI Response**: "Units Generation approved and marked complete. INCEPTION phase complete. Started CONSTRUCTION, Unit 1 Leave API (leave-api), Functional Design."
+**Context**: INCEPTION complete; transition to CONSTRUCTION.
+
+---
+
+## Construction - Unit 1 Leave API - Functional Design Plan Questions Issued
+**Timestamp**: 2026-12-22T06:16:54Z
+**User Input**: "(none yet)"
+**AI Response**: "Created aidlc-docs/construction/plans/leave-api-functional-design-plan.md with a 6-step checklist (entities, rules, flows, property definitions, seed data, validation) and 6 questions: yearly days for a year not yet set, how far ahead one may apply, who decides after a role or team change, a team without a line manager, letter language, how the seed password is set without committing it. Waiting for answers."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Functional Design, Steps 1-4.
+
+---
+
+## Construction - Unit 1 Leave API - Functional Design Answers and Artifacts
+**Timestamp**: 2026-12-22T06:41:41Z
+**User Input**: "Done."
+**AI Response**: "Answers: Q1 A (missing year copies the latest earlier year's days), Q2 A (apply up to 31 Dec of next year), Q3 A (decider worked out at decision time), Q4 A (a team always has a line manager), Q5 A (English letter text, names as saved), Q6 A (seed password from SEED_USER_PASSWORD). No contradictions. Generated domain-entities.md (7 entities, state machine, derived values, seed data), business-rules.md (rules DATE, BAL, OVL, ACC, ST, LET, HR with exact messages; input validation per endpoint; order of checks; 7 properties with generators) and business-logic-model.md (every flow step by step; traceability of all 95 Unit 1 criteria). Validation: every Unit 1 criterion traced; every error message in user-stories.md found verbatim; both Mermaid diagrams render."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Functional Design, Steps 5-6.
+
+---
+
+## Construction - Unit 1 Leave API - Functional Design Approval Prompt
+**Timestamp**: 2026-12-22T06:41:41Z
+**User Input**: "(awaiting response)"
+**AI Response**: "Presented the standard 2-option completion message (Request Changes / Continue to Next Stage: NFR Requirements)."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Functional Design, Steps 7-8.
+
+---
