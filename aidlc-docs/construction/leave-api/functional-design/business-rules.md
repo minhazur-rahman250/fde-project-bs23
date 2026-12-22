@@ -24,6 +24,7 @@ Each rule has an ID, its exact logic, the answer when it is broken, and the acce
 | BAL-4 | Balances change only through request states: pending parts reduce available; approved parts reduce balance and available; rejected and cancelled parts count nowhere | Not applicable | AC-06.1 to AC-06.3, AC-13.1 |
 | BAL-5 | yearlyDays(Y) is the entitlement for Y; if none exists, it is the latest earlier year's for the same leave type (number of days only, nothing carries forward). When a request is saved touching such a year, the copied entitlement is saved in the same transaction | Not applicable | Functional design Q1 A |
 | BAL-6 | Submit, approve and cancel for one requester never run at the same time; each runs in a transaction that first locks the requester | Not applicable | AC-10.4, AC-19.3 |
+| BAL-7 | A write waits at most 5 seconds for the requester's lock (NFR design Q3 A) | 409, "Another change to this leave is in progress. Try again."; nothing is saved | NFR-API-20 |
 
 ## 2c. Overlap
 
@@ -135,6 +136,8 @@ When several rules are broken, the first in this order answers:
 5. 403 own request or HR on a staff request (ACC-5, ACC-6)
 6. 409 state (ST-1, ST-2)
 7. 409 overlap (OVL-1), then balance (BAL-2, BAL-3), then HR conflicts (HR-1, HR-5, HR-6, HR-8, HR-9)
+
+A lock wait over 5 seconds (BAL-7) answers 409 at the moment it happens. Any unexpected error answers 500 "Something went wrong." with no detail (NFR-API-15).
 
 ## Properties for property-based tests
 

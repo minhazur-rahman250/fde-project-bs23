@@ -70,7 +70,7 @@ Accepted trade-off of the sign-in slow-down: someone who knows an employee's ema
 |---|---|---|
 | Injected clock | One Clock component gives "now" (UTC) and "today in Dhaka"; tests replace it with a fixed clock at Tuesday 22 Dec 2026 | NFR-API-23 |
 | Fresh PGlite per test file | A test helper creates a PGlite database, applies every migration, loads the test data the file needs, and builds the app against it | NFR-API-28 |
-| Same tests on PostgreSQL | When DATABASE_URL is set, the two simultaneous-action tests (AC-10.4, AC-19.3) also run against it with two real connections | NFR-API-20 |
+| Same tests on PostgreSQL | When TEST_DATABASE_URL is set, the two simultaneous-action tests (AC-10.4, AC-19.3) also run against it with two real connections | NFR-API-20 |
 | Fake letter printer for most tests | Tests that check access rules use a printer that returns the filled HTML; the Bangla and timing tests use the real Chromium | NFR-API-03, AC-22 family |
 | Property generators | fast-check arbitraries for date ranges, Bangla and Latin names and letter values, as defined in business-rules.md; seed printed on failure | NFR-API-31 |
 | Sign-in counter reset | The counter is a component, so each test starts with an empty one | NFR-API-17 |

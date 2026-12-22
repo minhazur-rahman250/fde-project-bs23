@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-21T04:15:33Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: CONSTRUCTION - Unit 1 Leave API, NFR Design (artifacts generated, awaiting approval)
+- **Current Stage**: CONSTRUCTION - Unit 1 Leave API, Infrastructure Design (artifacts generated, awaiting approval)
 
 ## Workspace State
 - **Existing Code**: No
@@ -45,8 +45,8 @@
 ### CONSTRUCTION PHASE
 - [x] Unit 1 Leave API: Functional Design (approved 2026-12-22T06:58:06Z)
 - [x] Unit 1 Leave API: NFR Requirements (approved 2026-12-22T08:10:30Z)
-- [ ] Unit 1 Leave API: NFR Design - EXECUTE (IN PROGRESS - artifacts generated, awaiting approval)
-- [ ] Unit 1 Leave API: Infrastructure Design - EXECUTE
+- [x] Unit 1 Leave API: NFR Design (approved 2026-12-22T09:00:55Z)
+- [ ] Unit 1 Leave API: Infrastructure Design - EXECUTE (IN PROGRESS - artifacts generated, awaiting approval)
 - [ ] Unit 1 Leave API: Code Generation - EXECUTE
 - [ ] Unit 2 Leave web app: Functional Design - EXECUTE
 - [ ] Unit 2 Leave web app: NFR Requirements - EXECUTE
@@ -60,6 +60,6 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: Unit 1 Leave API, NFR Design (awaiting approval)
-- **Next Stage**: Unit 1 Leave API, Infrastructure Design
-- **Status**: Waiting for approval of aidlc-docs/construction/leave-api/nfr-design/
+- **Current Stage**: Unit 1 Leave API, Infrastructure Design (awaiting approval)
+- **Next Stage**: Unit 1 Leave API, Code Generation
+- **Status**: Waiting for approval of aidlc-docs/construction/leave-api/infrastructure-design/ and aidlc-docs/construction/shared-infrastructure.md

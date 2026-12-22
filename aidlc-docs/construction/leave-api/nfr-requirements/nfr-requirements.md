@@ -40,7 +40,7 @@ Sources: leave-api-nfr-requirements-plan.md (answers Q1 to Q11), leave-api-nfr-r
 
 | ID | Requirement | Checked by |
 |---|---|---|
-| NFR-API-20 | Submit, approve, reject and cancel each run in one transaction that first locks the requester's user row; two simultaneous actions never take a balance below zero | AC-10.4, AC-19.3 (PGlite in every run; also against PostgreSQL when DATABASE_URL is set) |
+| NFR-API-20 | Submit, approve, reject and cancel each run in one transaction that first locks the requester's user row; two simultaneous actions never take a balance below zero | AC-10.4, AC-19.3 (PGlite in every run; also against PostgreSQL when TEST_DATABASE_URL is set) |
 | NFR-API-21 | A failed letter (missing field, Chromium error) answers 500, logs the field name or error kind only, and never changes the request | AC-23.2 |
 | NFR-API-22 | The database schema comes only from migrations, which run on start; seed data loads once and is skipped when present | Build and Test |
 | NFR-API-23 | Times are stored in UTC; dates are judged in Asia/Dhaka through one injected clock, so tests fix "today" | AC-09.4, unit tests |
@@ -80,6 +80,6 @@ Sources: leave-api-nfr-requirements-plan.md (answers Q1 to Q11), leave-api-nfr-r
 | Risk | Proof, first thing in Code Generation |
 |---|---|
 | Bangla text read back out of a Chromium PDF may come in visual order, failing AC-22.1 as written | Trial: print "শিরিন আক্তার" and "রুবেল মিয়া", extract the text, compare. If it differs, AC-22.1 is changed only with your approval |
-| PGlite has one connection, so the simultaneous-action tests prove the outcome, not the lock | The same two tests also run against PostgreSQL when DATABASE_URL is set; Build and Test runs them against the compose database |
+| PGlite has one connection, so the simultaneous-action tests prove the outcome, not the lock | The same two tests also run against PostgreSQL when TEST_DATABASE_URL is set; Build and Test runs them against the compose database |
 | Chromium makes the API image about 300 MB larger and slower to start | Chromium is started once and reused; NFR-API-03 is timed on the first letter |
 | Newest package lines may not work together (for example TypeScript 7 with NestJS) | Exact versions are chosen and locked in package-lock.json in Code Generation, falling back to the newest line that builds and passes audit |

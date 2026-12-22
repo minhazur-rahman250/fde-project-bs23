@@ -21,7 +21,7 @@ The API contract is in `docs/api/openapi.yaml`, and Swagger UI is served by the 
 
 ## Setup
 
-You need either Docker with Docker Compose, or Node.js (current LTS) with PostgreSQL 16 for running without Docker.
+You need either Docker with Docker Compose, or Node.js 24 or later for running without Docker (PostgreSQL 16 then comes from the compose `db` container or your own install). The `make` targets need GNU make; on Windows install it with `winget install ezwinports.make`, or use the npm commands shown below.
 
 ```bash
 git clone https://github.com/minhazur-rahman250/hr-leave-project.git
@@ -29,10 +29,11 @@ cd hr-leave-project
 cp .env.example .env
 ```
 
-Open `.env` and set at least these two values before the first start:
+Open `.env` and set at least these three values before the first start:
 
+- `POSTGRES_PASSWORD`: the database password (use the same value inside `DATABASE_URL`)
+- `JWT_SECRET`: a random string of at least 32 characters used to sign sign-in tokens
 - `SEED_USER_PASSWORD`: the password every invented seed user signs in with
-- `JWT_SECRET`: a long random string used to sign sign-in tokens
 
 `.env.example` lists every setting with a short description. Never commit `.env`.
 
@@ -46,13 +47,16 @@ docker compose up --build
 
 This starts PostgreSQL, the API and the web app. It runs the database migrations and loads the invented seed data on the first start.
 
-- Web app: http://localhost:8080
+- Web app: http://localhost:8080 (it reaches the API through http://localhost:8080/api)
 - API: http://localhost:3000
 - Swagger UI: http://localhost:3000/docs
+- Database, from this computer only: 127.0.0.1:5433
+
+`docker compose down` stops everything and keeps the data; `docker compose down -v` also deletes it.
 
 ### Run without Docker
 
-Start PostgreSQL yourself and point `DATABASE_URL` in `.env` at it. Then:
+Start only the database with `docker compose up -d db` (the `DATABASE_URL` in `.env.example` already points at it on 127.0.0.1:5433), or point `DATABASE_URL` at your own PostgreSQL 16. Then:
 
 ```bash
 make install
@@ -62,7 +66,7 @@ cd api && npm run migrate && npm run seed && npm run start
 In a second terminal:
 
 ```bash
-cd web && npm run dev
+cd web && VITE_API_URL=http://localhost:3000 npm run dev
 ```
 
 The web app then runs at http://localhost:5173.
@@ -100,7 +104,9 @@ cd e2e && npx playwright install --with-deps chromium && npx playwright test
 
 - API tests are in `api/tests/unit` (business rules, including property-based tests) and `api/tests/api` (every endpoint, with good and bad input).
 - Web tests are in `web/tests/unit`.
-- UI tests are in `e2e/tests`. The Playwright config starts the app it tests.
+- UI tests are in `e2e/tests`. The Playwright config starts the app it tests. It runs the API on an in-memory database, so no Docker or PostgreSQL is needed for `make test`.
+- To also run the two simultaneous-request tests against real PostgreSQL, set `TEST_DATABASE_URL` (for example to the compose database on 127.0.0.1:5433).
+- GitHub Actions runs lint, `npm audit` and all tests on every push and pull request.
 - Coverage reports are written to `api/coverage` and `web/coverage`.
 
 Each test is named after the acceptance criterion it checks. The criteria are listed in `aidlc-docs/inception/requirements/qa-checkpoints.md`.

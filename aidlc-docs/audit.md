@@ -322,3 +322,35 @@
 **Context**: CONSTRUCTION - Unit 1 Leave API - NFR Design, Steps 7-8.
 
 ---
+
+## Construction - Unit 1 Leave API - NFR Design Approval
+**Timestamp**: 2026-12-22T09:00:55Z
+**User Input**: "approved and continue next"
+**AI Response**: "NFR Design approved and marked complete. Added rule BAL-7 (5-second lock wait, 409 'Another change to this leave is in progress. Try again.') and the generic 500 'Something went wrong.' to functional-design/business-rules.md, as announced at the NFR Design completion. Started Infrastructure Design for Unit 1."
+**Context**: CONSTRUCTION - Unit 1 Leave API - NFR Design complete; transition to Infrastructure Design.
+
+---
+
+## Construction - Unit 1 Leave API - Infrastructure Design Plan Questions Issued
+**Timestamp**: 2026-12-22T09:00:55Z
+**User Input**: "(none yet)"
+**AI Response**: "Created aidlc-docs/construction/plans/leave-api-infrastructure-design-plan.md with a 5-step checklist (including shared-infrastructure.md for the parts Unit 2 shares, and a README update if anything differs), a table of all seven categories with reasons for not asking about compute, messaging and monitoring, and 4 questions: deployment target, how the browser reaches the API, database port on the host, GitHub Actions. Waiting for answers."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Infrastructure Design, Steps 1-4.
+
+---
+
+## Construction - Unit 1 Leave API - Infrastructure Design Answers and Artifacts
+**Timestamp**: 2026-12-22T10:43:33Z
+**User Input**: "Done"
+**AI Response**: "Answers: Q1 A (one machine with docker compose, no cloud), Q2 A (nginx on 8080 forwards /api/ to the API; API also on 3000; CORS for the native run), Q3 A (database on 127.0.0.1:5433), Q4 A (GitHub Actions with lint, audit, tests and a PostgreSQL service). No contradictions. Generated infrastructure-design.md (component-to-runtime map, addresses, every setting for .env.example, test-only behaviour, Chromium in the container), deployment-architecture.md (container diagram and table, API image stages, .dockerignore, start sequence, native run) and shared-infrastructure.md (root files, web container for Unit 2, Makefile targets, CI workflow without committed passwords, isolation). Design choice: a separate TEST_DATABASE_URL setting for real-PostgreSQL tests so a normal test run never touches DATABASE_URL; the two mentions in nfr-requirements.md and one in nfr-design-patterns.md updated to match. Updated README.md to match (POSTGRES_PASSWORD, Node.js 24, make on Windows, /api address, database port, compose down, native run with docker compose up -d db and VITE_API_URL, test notes); now 650+ words. Found on this machine: Docker 29.10.2 and Compose v5.8.1 present; GNU make and psql not installed. Diagram renders."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Infrastructure Design, Steps 5-6.
+
+---
+
+## Construction - Unit 1 Leave API - Infrastructure Design Approval Prompt
+**Timestamp**: 2026-12-22T10:43:33Z
+**User Input**: "(awaiting response)"
+**AI Response**: "Presented the standard 2-option completion message (Request Changes / Continue to Next Stage: Code Generation)."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Infrastructure Design, Steps 7-8.
+
+---
