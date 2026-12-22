@@ -153,3 +153,68 @@
 **Context**: INCEPTION - Application Design, Steps 11-13 (approval gate).
 
 ---
+
+## Application Design - Approval Received
+**Timestamp**: 2026-12-22T05:27:22Z
+**User Input**: "approve & continue"
+**AI Response**: "Application Design approved and marked complete. Started Units Generation, Part 1 - Planning."
+**Context**: INCEPTION - Application Design complete; transition to Units Generation.
+
+---
+
+## Units Generation - Plan Questions Issued
+**Timestamp**: 2026-12-22T05:27:22Z
+**User Input**: "(none yet)"
+**AI Response**: "Created aidlc-docs/inception/plans/unit-of-work-plan.md with the proposed two-unit decomposition, a 4-step checklist, a table of question categories considered (dependencies, team alignment and business domain not asked, with reasons), and 3 questions: number of units, package management, how stories with both API and UI criteria are split. Waiting for answers."
+**Context**: INCEPTION - Units Generation, Part 1 Planning, Steps 1-5.
+
+---
+
+## Units Generation - Answers Check
+**Timestamp**: 2026-12-22T05:38:36Z
+**User Input**: "Done."
+**AI Response**: "Read unit-of-work-plan.md: Question 2 = A (separate package per part, root Makefile), Question 3 = A (each criterion belongs to the unit whose test checks it). Question 1 (number of units) is unanswered. Asked the user to answer it before proceeding."
+**Context**: INCEPTION - Units Generation, Part 1 Planning, Step 6 (answers incomplete).
+
+---
+
+## Units Generation - Answers Received
+**Timestamp**: 2026-12-22T05:40:44Z
+**User Input**: "done, answered question 1 with two units"
+**AI Response**: "Verified on disk: Question 1 = A (two units: Leave API in api/, Leave web app in web/; e2e/ in Build and Test), Question 2 = A, Question 3 = A. No vague, combined or contradictory answers; no follow-up questions needed."
+**Context**: INCEPTION - Units Generation, Part 1 Planning, Steps 6-8.
+
+---
+
+## Units Generation - Plan Approval Prompt
+**Timestamp**: 2026-12-22T05:40:44Z
+**AI Prompt**: "Unit of work plan complete. Review the plan in aidlc-docs/inception/plans/unit-of-work-plan.md. Ready to proceed to generation?"
+**User Response**: "(awaiting response)"
+**Context**: INCEPTION - Units Generation, Part 1 Planning, Step 9.
+
+---
+
+## Units Generation - Plan Approval Received
+**Timestamp**: 2026-12-22T05:47:07Z
+**AI Prompt**: "Unit of work plan complete. Review the plan in aidlc-docs/inception/plans/unit-of-work-plan.md. Ready to proceed to generation?"
+**User Response**: "approve the plan and generate the units"
+**Status**: Approved
+**Context**: INCEPTION - Units Generation, Steps 9-11.
+
+---
+
+## Units Generation - Part 2 Generation
+**Timestamp**: 2026-12-22T05:47:07Z
+**User Input**: "(none - generation per approved plan)"
+**AI Response**: "Generated unit-of-work.md (Unit 1 Leave API in api/, Unit 2 Leave web app in web/, e2e/ in Build and Test; greenfield code organisation with tests in their own folders, docs/api/openapi.yaml three folders deep, a .dockerignore beside each Dockerfile, SUBMISSION.md parts), unit-of-work-dependency.md (matrix with no cycle, the OpenAPI and error-body contract, build order, shared resources; Mermaid diagram rendered successfully) and unit-of-work-story-map.md (all 28 stories and 103 criteria assigned: 95 to Unit 1, 9 to Unit 2, AC-09.1 in both; generated from the same story data as user-stories.md). All plan checkboxes marked [x]."
+**Context**: INCEPTION - Units Generation, Steps 12-15.
+
+---
+
+## Units Generation - Approval Prompt
+**Timestamp**: 2026-12-22T05:47:07Z
+**User Input**: "(awaiting response)"
+**AI Response**: "Presented the Units Generation completion message; asked the user to approve and proceed to the CONSTRUCTION PHASE or request changes."
+**Context**: INCEPTION - Units Generation, Steps 16-17.
+
+---
