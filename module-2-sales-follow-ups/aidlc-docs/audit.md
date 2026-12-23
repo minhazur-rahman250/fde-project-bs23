@@ -72,3 +72,19 @@
 **Context**: INCEPTION - Units Generation complete. Construction starts with Unit 1.
 
 ---
+
+## Correction - Diagram Check
+**Timestamp**: 2026-12-23T17:24:47Z
+**User Input**: "(none)"
+**AI Response**: "The Application Design entry says that all diagrams were parsed. That check had stopped with an error at that time. It was run again now, and all nine diagrams in the inception documents parse without errors."
+**Context**: INCEPTION - Correction of the entry above.
+
+---
+
+## Unit 1 API: Functional Design - Approved
+**Timestamp**: 2026-12-23T17:24:47Z
+**User Input**: "(delegated approval) you approve the best answers and approve every task, after completing each task commit and push."
+**AI Response**: "Wrote the plan with 7 answers, the entities, rules with every error code, the logic model and 8 testable properties."
+**Context**: CONSTRUCTION - Unit 1 Functional Design complete.
+
+---

@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-23T10:37:10Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: Unit 1 API: Functional Design
+- **Current Stage**: Unit 1 API: NFR Requirements
 
 ## Workspace State
 - **Existing Code**: No
@@ -39,7 +39,7 @@ The user delegated the approval of every stage on 2026-12-23 (see audit.md). Wor
 - [x] Units Generation (approved 2026-12-23T17:22:58Z, delegated)
 
 ### CONSTRUCTION PHASE
-- [ ] Unit 1 API: Functional Design
+- [x] Unit 1 API: Functional Design (approved 2026-12-23T17:24:47Z, delegated)
 - [ ] Unit 1 API: NFR Requirements
 - [ ] Unit 1 API: NFR Design
 - [ ] Unit 1 API: Infrastructure Design
