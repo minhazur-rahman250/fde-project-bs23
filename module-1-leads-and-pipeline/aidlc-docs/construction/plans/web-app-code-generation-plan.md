@@ -88,11 +88,11 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 9: Final checks
 
-- [ ] 9.1 Linter with no errors and no rule switched off, complexity at most 15, under 5% repeated code
-- [ ] 9.2 All tests of api/, web/ and e2e/ pass on a fresh copy, with at least 80% of lines covered in web/
-- [ ] 9.3 Code and styles at most 200 kilobytes compressed, and npm audit with nothing high or critical
-- [ ] 9.4 All 110 checkpoints have a test with their exact name
-- [ ] 9.5 Write construction/web-app/code/web-app-summary.md, and update aidlc-state.md and audit.md
+- [x] 9.1 Linter with no errors and no rule switched off, complexity at most 15, under 5% repeated code
+- [x] 9.2 All tests of api/, web/ and e2e/ pass on a fresh copy, with at least 80% of lines covered in web/
+- [x] 9.3 Code and styles at most 200 kilobytes compressed, and npm audit with nothing high or critical
+- [x] 9.4 All 110 checkpoints have a test with their exact name
+- [x] 9.5 Write construction/web-app/code/web-app-summary.md, and update aidlc-state.md and audit.md
 
 ## Git
 
@@ -109,22 +109,22 @@ Each step is committed on its own with a feat, test, docs or chore message, afte
 
 A story is ticked when its page works and its Unit 2 checkpoints pass. US-03 has no page.
 
-- [ ] US-01
-- [ ] US-02
-- [ ] US-04
-- [ ] US-05
-- [ ] US-06
-- [ ] US-07
-- [ ] US-08
-- [ ] US-09
-- [ ] US-10
-- [ ] US-11
-- [ ] US-12
-- [ ] US-13
-- [ ] US-14
-- [ ] US-15
-- [ ] US-16
-- [ ] US-17
-- [ ] US-18
-- [ ] US-19
-- [ ] US-20
+- [x] US-01
+- [x] US-02
+- [x] US-04
+- [x] US-05
+- [x] US-06
+- [x] US-07
+- [x] US-08
+- [x] US-09
+- [x] US-10
+- [x] US-11
+- [x] US-12
+- [x] US-13
+- [x] US-14
+- [x] US-15
+- [x] US-16
+- [x] US-17
+- [x] US-18
+- [x] US-19
+- [x] US-20
