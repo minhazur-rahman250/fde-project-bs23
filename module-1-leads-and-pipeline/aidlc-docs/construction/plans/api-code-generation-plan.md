@@ -44,17 +44,17 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 2: Business rules (api/src/domain)
 
-- [ ] 2.1 Phone: standard form and search form
-- [ ] 2.2 Steps: allowed steps, checking a move, checking a Lost reason, closed leads
-- [ ] 2.3 Waiting: Dhaka dates, the Waiting limit, and the rule for one lead
-- [ ] 2.4 Changes, lead access and step numbers
+- [x] 2.1 Phone: standard form and search form
+- [x] 2.2 Steps: allowed steps, checking a move, checking a Lost reason, closed leads
+- [x] 2.3 Waiting: Dhaka dates, the Waiting limit, and the rule for one lead
+- [x] 2.4 Changes, lead access and step numbers
 
 ### Step 3: Business rule tests (api/test/unit)
 
-- [ ] 3.1 Examples: QA-05.3, QA-05.8, QA-06.1, QA-06.2, QA-06.3, QA-06.4, QA-15.1, QA-15.2, QA-15.3, QA-15.8, and every row of the phone and step tables in business-rules.md
-- [ ] 3.2 Shared generators for phones, typed forms, leads and times near Dhaka midnight (PBT-07)
-- [ ] 3.3 Property tests: QA-05.4, QA-09.5, QA-19.4, and the extra ones for Waiting and phone search; the seed is printed on failure and shrinking stays on (PBT-02, PBT-03, PBT-08)
-- [ ] 3.4 Write construction/api/code/domain-summary.md
+- [x] 3.1 Examples: QA-05.3, QA-05.8, QA-06.1, QA-06.2, QA-06.3, QA-06.4, QA-15.1, QA-15.2, QA-15.3, QA-15.8, and every row of the phone and step tables in business-rules.md
+- [x] 3.2 Shared generators for phones, typed forms, leads and times near Dhaka midnight (PBT-07)
+- [x] 3.3 Property tests: QA-05.4, QA-09.5, QA-19.4, and the extra ones for Waiting and phone search; the seed is printed on failure and shrinking stays on (PBT-02, PBT-03, PBT-08)
+- [x] 3.4 Write construction/api/code/domain-summary.md
 
 ### Step 4: Shared parts (api/src/common)
 
