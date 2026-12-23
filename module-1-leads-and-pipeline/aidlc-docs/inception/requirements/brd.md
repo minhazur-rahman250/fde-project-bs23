@@ -116,7 +116,7 @@ The brief gives no budget. The cost is the project author's time. The expected b
 | BR-1 | FR-01, FR-02 | SR-05, SR-06, SR-12, SR-13 | E02 |
 | BR-2 | FR-04 to FR-07 | SR-08 to SR-11 | E02 |
 | BR-3 | FR-03, FR-12, FR-22 | SR-07, SR-33 to SR-35 | E02, E05 |
-| BR-4 | FR-08, FR-10, FR-11 | SR-14 to SR-16, SR-19, SR-20 | E02, E03 |
+| BR-4 | FR-08, FR-10, FR-11, FR-26 | SR-14 to SR-16, SR-19, SR-20, SR-38 | E02, E03 |
 | BR-5 | FR-09 | SR-17, SR-18 | E03 |
 | BR-6 | FR-16, FR-24, FR-25 | SR-01 to SR-04 | E01 |
 | BR-7 | FR-13 to FR-15 | SR-24 to SR-28 | E04 |

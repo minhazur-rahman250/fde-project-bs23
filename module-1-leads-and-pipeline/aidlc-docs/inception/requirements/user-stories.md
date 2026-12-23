@@ -26,7 +26,7 @@ BMAD agent: Product Owner (Sofia)
 | US-05 | E02 Recording leads | P3 Sumi | Refuse a phone that is already saved | FR-04 to FR-06; SR-08 to SR-10; QR-07 | 7 |
 | US-06 | E02 Recording leads | P2 Karim | Accept only mobile numbers | FR-07; SR-11 | 5 |
 | US-07 | E02 Recording leads | P2 Karim | Clear errors beside the field | FR-01; SR-12, SR-13; IR-02; QR-04 | 6 |
-| US-08 | E02 Recording leads | P2 Karim | Edit an open lead | FR-11; SR-14 | 4 |
+| US-08 | E02 Recording leads | P2 Karim | Edit an open lead | FR-11, FR-26; SR-14, SR-38 | 5 |
 | US-09 | E03 Moving leads and history | P2 Karim | Move a lead forward | FR-08; SR-15, SR-16, SR-20; IR-03 | 7 |
 | US-10 | E03 Moving leads and history | P2 Karim | Give a reason when a lead is lost | FR-08, FR-09; SR-15, SR-17, SR-18 | 6 |
 | US-11 | E03 Moving leads and history | P2 Karim | A closed lead stays closed | FR-10; SR-19 | 4 |
@@ -40,7 +40,7 @@ BMAD agent: Product Owner (Sofia)
 | US-19 | E05 Owner's pipeline view and hand-over | P1 Farhana | See the money at each step | FR-19, FR-20; SR-36, SR-37; QR-08 | 5 |
 | US-20 | E05 Owner's pipeline view and hand-over | P3 Sumi | See my own numbers | FR-20; SR-37 | 2 |
 
-Total: 20 stories, 104 criteria.
+Total: 20 stories, 105 criteria.
 
 ## E01 — Accounts and access
 
@@ -150,7 +150,7 @@ As a salesperson, I want to see what is wrong beside each field, so that I can f
 
 As a salesperson, I want to correct a lead's details, so that the lead matches what the customer now wants.
 
-**Persona:** P2 Karim. **Requirements:** FR-11; SR-14.
+**Persona:** P2 Karim. **Requirements:** FR-11, FR-26; SR-14, SR-38.
 
 **Acceptance criteria**
 
@@ -158,6 +158,7 @@ As a salesperson, I want to correct a lead's details, so that the lead matches w
 - **AC-08.2** — **Given** Karim has leads with 01711000000 and 01722000000, **when** he changes the second phone to +8801711000000, **then** the answer is 409 and the phone is unchanged.
 - **AC-08.3** — **Given** Rina's lead has 01711000000, **when** Karim saves it with the phone typed as 01711-000000, **then** the answer is 200.
 - **AC-08.4** — **Given** Rina's lead is in New, **when** Karim sends an edit that also sets the step to Won, **then** the step is still New.
+- **AC-08.5** — **Given** Karim and Farhana both opened Rina's lead, and Farhana then changed its amount to 45000, **when** Karim saves his own change to the note, **then** the answer is 409 with "This lead has changed since you opened it. Reload it and try again.", the amount is still 45000 and the note is unchanged.
 
 ## E03 — Moving leads and history
 
@@ -365,6 +366,7 @@ As a salesperson, I want to see the numbers for my own leads, so that I know wha
 | FR-23 | US-12 |
 | FR-24 | US-01 |
 | FR-25 | US-01 |
+| FR-26 | US-08 |
 | INC-1 | US-03, US-05 |
 | INC-2 | US-19 |
 

@@ -68,6 +68,7 @@ The owner wants every enquiry in one place, one person in charge of each, and a 
 |---|---|---|
 | FR-11 | Name, phone, source, note and amount can be edited while the lead is open. A changed phone passes the same checks as a new one | Q14 A |
 | FR-12 | Only the owner can give an open lead to another salesperson. The earlier salesperson can no longer open it | Q8 A |
+| FR-26 | An edit is refused if the lead has changed since the user opened it, with a message to reload. Added on 2026-12-23 during Application Design | Design plan Q5 A |
 
 ### Finding leads
 
@@ -132,7 +133,7 @@ The owner wants every enquiry in one place, one person in charge of each, and a 
 | ID | Requirement |
 |---|---|
 | NFR-06 | Every input is checked on the server. Bad fields answer 422 and are named; other errors are 401, 403, 404 or 409, never a stack trace |
-| NFR-07 | A phone already saved, a step change that is not allowed, and any change to a closed lead answer 409 |
+| NFR-07 | A phone already saved, a step change that is not allowed, any change to a closed lead, and an edit to a lead that has since changed answer 409 |
 | NFR-08 | If two people save the same phone at the same moment, exactly one succeeds. The database enforces it |
 | NFR-09 | Times are stored in UTC and shown in Dhaka time |
 

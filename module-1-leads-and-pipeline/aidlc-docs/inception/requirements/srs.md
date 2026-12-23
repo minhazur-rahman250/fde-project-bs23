@@ -91,6 +91,7 @@ Every requirement is verified by test.
 | SR-12 | IF the name, phone, source or amount is missing or not valid, THEN the system shall answer 422 naming every such field | FR-01, A-3 |
 | SR-13 | The system shall accept only whole taka from 1 to 99,99,99,999 as an expected amount | A-3 |
 | SR-14 | WHILE a lead is open, the system shall let a user who may see it change its name, phone, source, note and amount | FR-11, A-1 |
+| SR-38 | IF a lead has changed since the user opened it, THEN the system shall answer 409 to their edit, say "This lead has changed since you opened it. Reload it and try again." and change nothing | FR-26 |
 
 ### Moving leads and history
 
@@ -145,7 +146,7 @@ Every requirement is verified by test.
 | 401 | Not signed in, or the sign-in is wrong |
 | 403 | The role may never do this action |
 | 404 | The lead does not exist, or is not the user's |
-| 409 | The phone is already saved, the step change is not allowed, or the lead is closed |
+| 409 | The phone is already saved, the step change is not allowed, the lead is closed, or it has changed since it was opened |
 | 422 | One or more fields are missing or not valid; each is named |
 
 For one request, the checks run in this order: 401, 403, 404, 422, 409.
@@ -189,3 +190,4 @@ Each requirement is covered by the acceptance criteria in user-stories.md and th
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-23 | First version, approved at the User Stories gate |
+| 1.1 | 2026-12-23 | Added SR-38, approved with the Application Design plan |

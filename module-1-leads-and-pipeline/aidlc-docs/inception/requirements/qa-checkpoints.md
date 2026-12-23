@@ -19,9 +19,9 @@ BMAD agent: Test Architect (Murat)
 |---|---|---|
 | Unit | No database or network | 10 |
 | Unit (property-based) | Many generated inputs; the seed is printed on failure | 3 |
-| API | The running API with a test database | 80 |
+| API | The running API with a test database | 81 |
 | UI | A real browser, with Playwright | 11 |
-| Total | | 104 |
+| Total | | 105 |
 
 ## Highest risks
 
@@ -83,6 +83,7 @@ BMAD agent: Test Architect (Murat)
 | QA-08.2 | US-08 | API | Given Karim has leads with 01711000000 and 01722000000, when he changes the second phone to +8801711000000, then the answer is 409 and the phone is unchanged | two leads have one phone | refuses an edit to a phone that is already saved |
 | QA-08.3 | US-08 | API | Given Rina's lead has 01711000000, when Karim saves it with the phone typed as 01711-000000, then the answer is 200 | the lead is refused because of its own phone | accepts a lead's own phone typed another way |
 | QA-08.4 | US-08 | API | Given Rina's lead is in New, when Karim sends an edit that also sets the step to Won, then the step is still New | the step changes | never changes a step through an edit |
+| QA-08.5 | US-08 | API | Given Karim and Farhana both opened Rina's lead, and Farhana then changed its amount to 45000, when Karim saves his own change to the note, then the answer is 409 with "This lead has changed since you opened it. Reload it and try again.", the amount is still 45000 and the note is unchanged | Farhana's change is lost, or Karim's is saved over it | refuses an edit to a lead that has changed since it was opened |
 
 ## E03 — Moving leads and history
 
