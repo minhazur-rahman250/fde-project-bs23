@@ -5,7 +5,7 @@ BMAD agent: Product Owner (Sofia)
 | | |
 |---|---|
 | BMAD template | epic (Product Owner epic template) |
-| Status | Draft for review |
+| Status | Approved |
 | Date | 2026-12-22 |
 | Sources | prd.md (CAP-1 to CAP-6, E01 to E06, INV-1 to INV-10); srs.md (SR, IR, QR ids); requirements.md (FR ids) |
 

@@ -4,7 +4,7 @@ BMAD agent: Test Architect (Murat)
 
 | | |
 |---|---|
-| Status | Draft for review |
+| Status | Approved |
 | Date | 2026-12-22 |
 | Sources | user-stories.md (one checkpoint per acceptance criterion); srs.md |
 

@@ -4,7 +4,7 @@ BMAD agent: UX Designer (Sally)
 
 | | |
 |---|---|
-| Status | Draft for review |
+| Status | Approved |
 | Date | 2026-12-22 |
 | Sources | Project brief; requirements.md; brd.md; prd.md |
 

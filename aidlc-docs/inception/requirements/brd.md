@@ -5,7 +5,7 @@ BMAD agent: Analyst (Mary)
 | | |
 |---|---|
 | BMAD template | brd (Business Requirements Document) |
-| Status | Draft for review |
+| Status | Approved |
 | Date | 2026-12-22 |
 | Sources | Project brief (HR module question paper, project 1); aidlc-docs/inception/requirements/requirements.md |
 

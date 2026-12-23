@@ -5,7 +5,7 @@ BMAD agent: Product Owner (Sofia)
 | | |
 |---|---|
 | BMAD template | story (Product Owner story template), with Given / When / Then acceptance criteria |
-| Status | Draft for review |
+| Status | Approved |
 | Date | 2026-12-22 |
 | Sources | epics.md, personas.md, srs.md, requirements.md |
 

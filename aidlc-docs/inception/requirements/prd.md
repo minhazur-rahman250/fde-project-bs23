@@ -5,7 +5,7 @@ BMAD agent: PM (John)
 | | |
 |---|---|
 | BMAD template | prd (Initiative PRD) |
-| Status | Draft for review |
+| Status | Approved |
 | Date | 2026-12-22 |
 | Inputs | aidlc-docs/inception/requirements/brd.md (BR-1 to BR-10, RULE-1 to RULE-10); aidlc-docs/inception/requirements/requirements.md |
 

@@ -5,7 +5,7 @@ BMAD agent: PM (John)
 | | |
 |---|---|
 | BMAD template | srs (Software Requirements Specification) |
-| Status | Draft for review |
+| Status | Approved |
 | Date | 2026-12-22 |
 | Version | 0.1 |
 
