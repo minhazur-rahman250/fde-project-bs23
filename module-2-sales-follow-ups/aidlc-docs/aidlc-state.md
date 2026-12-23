@@ -4,8 +4,8 @@
 - **Project Name**: CRM Module 2: Sales Follow-ups (Acme Tees, project-2)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-23T10:37:10Z
-- **Current Phase**: INCEPTION
-- **Current Stage**: Application Design
+- **Current Phase**: CONSTRUCTION
+- **Current Stage**: Units Generation
 
 ## Workspace State
 - **Existing Code**: No
@@ -35,7 +35,7 @@ The user delegated the approval of every stage on 2026-12-23 (see audit.md). Wor
 - [x] Requirements Analysis (approved 2026-12-23T17:17:40Z, delegated)
 - [x] User Stories (approved 2026-12-23T17:17:43Z, delegated)
 - [x] Workflow Planning (approved 2026-12-23T17:22:28Z, delegated)
-- [ ] Application Design
+- [x] Application Design (approved 2026-12-23T17:22:55Z, delegated)
 - [ ] Units Generation
 
 ### CONSTRUCTION PHASE
