@@ -304,3 +304,19 @@
 
 ---
 
+## Unit 1 API - Code Generation Plan Approval Requested
+**Timestamp**: 2026-12-23T12:49:39Z
+**User Input**: "(none yet)"
+**AI Response**: "Wrote api-code-generation-plan.md: 12 steps, 98 checkpoints and 9 decisions (D-1 to D-9) that fill gaps in the designs. Asked the user to approve the plan, including one commit for each step and a push to crm-project after the last one. No code is written until then."
+**Context**: CONSTRUCTION - Unit 1 API, Code Generation Part 1, Steps 1 to 7 (await approval).
+
+---
+
+## Unit 1 API - Code Generation Plan Approval Received
+**Timestamp**: 2026-12-23T12:58:28Z
+**User Input**: "yes"
+**AI Response**: "Code generation plan approved, including one commit for each step and a push to crm-project after Step 12. Starting Part 2, Generation."
+**Context**: CONSTRUCTION - Unit 1 API, Code Generation Part 1 complete.
+
+---
+
