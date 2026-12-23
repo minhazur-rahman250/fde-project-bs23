@@ -22,3 +22,9 @@ design_system = ""
 
 [modules.method]
 repo_topology = "monorepo"
+
+[modules.creative]
+record_folder = "{project-root}/creative"
+
+[modules.founder]
+record_folder = "{project-root}/company"
