@@ -580,3 +580,11 @@ let me see the full view web then ask for further work."
 **Context**: CONSTRUCTION - Build and Test.
 
 ---
+
+## Submission Checklist
+**Timestamp**: 2026-12-23T07:36:58Z
+**User Input**: "okay do."
+**AI Response**: "user-stories.md names its BMAD agent (Product Owner, Sofia), as do the other seven business documents. Ticked four items in SUBMISSION.md. The first item stays open, because only the user knows the deadline. No .env file and none of the current secrets are in the Git history. Committed and pushed to main."
+**Context**: After Build and Test - submission.
+
+---
