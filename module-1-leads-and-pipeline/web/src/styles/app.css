@@ -30,7 +30,8 @@ ol {
 }
 
 h1 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
   line-height: 1.25;
 }
 
@@ -64,14 +65,63 @@ header {
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--line);
+  background: var(--green);
+  color: var(--surface);
 }
 
-header .shop {
+header .shop,
+header .shop:hover {
   margin-right: auto;
+  color: inherit;
+}
+
+header button,
+header button:hover:enabled {
+  border-color: rgb(255 255 255 / 60%);
+  background: transparent;
+  color: inherit;
+}
+
+header button:hover:enabled {
+  background: var(--green-dark);
+}
+
+header button,
+header .shop {
+  white-space: nowrap;
+}
+
+header :focus-visible {
+  outline-color: var(--surface);
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.25rem;
+}
+
+.flower {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  fill: currentcolor;
+}
+
+.flower .middle {
+  fill: #f2c14e;
 }
 
 .shop {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--green);
   font-size: 1.125rem;
   font-weight: 700;
@@ -79,7 +129,49 @@ header .shop {
 }
 
 .user {
-  color: var(--text-quiet);
+  display: grid;
+  line-height: 1.25;
+  text-align: right;
+}
+
+.user span {
+  font-size: 0.875rem;
+}
+
+.back {
+  justify-self: start;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.card {
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.columns,
+.column {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.columns {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
 }
 
 main {
@@ -99,13 +191,24 @@ main > [role='status']:empty {
   display: grid;
   gap: var(--space-4);
   width: 100%;
-  max-width: 30rem;
+  max-width: 34rem;
+  margin: 0 auto;
 }
 
 .sign-in {
-  max-width: 24rem;
+  max-width: 26rem;
   gap: var(--space-4);
-  padding-top: 12vh;
+  margin-top: 10vh;
+  padding: var(--space-8);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--green);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.sign-in button {
+  justify-self: stretch;
 }
 
 .skip {
@@ -116,7 +219,7 @@ main > [role='status']:empty {
 .skip:focus {
   left: var(--space-4);
   top: var(--space-2);
-  background: var(--page);
+  background: var(--surface);
   padding: var(--space-2);
 }
 
@@ -143,16 +246,20 @@ button,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
   min-height: var(--control);
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: var(--page);
+  background: var(--surface);
   color: var(--text);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s;
 }
 
 button:hover:enabled,
@@ -164,13 +271,13 @@ button:hover:enabled,
 .primary {
   border-color: var(--green);
   background: var(--green);
-  color: var(--page);
+  color: var(--surface);
 }
 
 .primary:hover:enabled,
 .button.primary:hover {
   background: var(--green-dark);
-  color: var(--page);
+  color: var(--surface);
 }
 
 button:disabled {
@@ -187,7 +294,6 @@ button:disabled {
 form {
   display: grid;
   gap: var(--space-4);
-  max-width: 30rem;
 }
 
 form > button {
@@ -211,7 +317,7 @@ textarea {
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: var(--page);
+  background: var(--surface);
   color: inherit;
   font: inherit;
 }
@@ -247,6 +353,7 @@ textarea {
 .message {
   padding: var(--space-3) var(--space-4);
   border: 1px solid;
+  border-left-width: 5px;
   border-radius: var(--radius);
 }
 
@@ -259,6 +366,8 @@ textarea {
 }
 
 .message.notice {
+  display: flex;
+  gap: var(--space-2);
   background: var(--green-pale);
   border-color: var(--green);
 }
@@ -276,16 +385,30 @@ textarea {
 
 .mark {
   display: inline-block;
-  padding: 0 var(--space-2);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  padding: 0 0.625rem;
+  border: 1px solid;
+  border-radius: 1rem;
+  background: var(--grey-pale);
+  color: var(--text-quiet);
   font-size: 0.875rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
+.mark[data-step='NEW'] {
+  background: var(--blue-pale);
+  color: var(--blue);
+}
+
+.mark[data-step='PROPOSAL_SENT'],
 .mark[data-step='WON'] {
-  border-color: var(--green);
+  background: var(--green-pale);
   color: var(--green);
+}
+
+.mark[data-step='WON'] {
+  background: var(--green);
+  color: var(--surface);
 }
 
 .mark.waiting {
@@ -300,7 +423,7 @@ textarea {
 .totals {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 
 .totals button {
@@ -309,7 +432,11 @@ textarea {
   justify-items: start;
   width: 100%;
   height: 100%;
-  padding: var(--space-3);
+  padding: var(--space-4);
+  border-color: var(--line);
+  border-top: 4px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
   font-weight: 400;
   text-align: left;
 }
@@ -323,8 +450,17 @@ textarea {
 }
 
 .totals .money {
-  font-size: 1.125rem;
+  font-size: 1.375rem;
   font-weight: 700;
+}
+
+.totals [data-testid$='NEW'] {
+  border-top-color: var(--blue);
+}
+
+.totals [data-testid$='SENT'],
+.totals [data-testid$='WON'] {
+  border-top-color: var(--green);
 }
 
 .totals [aria-pressed='true'] {
@@ -342,6 +478,18 @@ textarea {
 
 .filters .check {
   grid-column: -2;
+}
+
+.list {
+  padding: var(--space-4) var(--space-6);
+}
+
+.result-count {
+  color: var(--text-quiet);
+}
+
+tbody tr:hover {
+  background: var(--page);
 }
 
 table {
@@ -371,6 +519,7 @@ td.number {
 }
 
 .cards {
+  margin-top: var(--space-2);
   border-top: 1px solid var(--line);
 }
 
@@ -433,8 +582,49 @@ td.number {
 }
 
 .history li {
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  padding: 0 0 var(--space-4) var(--space-6);
+  border-left: 2px solid var(--line);
+}
+
+.history li:last-child {
+  padding-bottom: 0;
+}
+
+.history li::before {
+  position: absolute;
+  top: 0.375rem;
+  left: calc(-0.375rem - 1px);
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--green);
+  content: '';
+}
+
+.step-path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.step-path li {
+  padding-top: var(--space-2);
+  border-top: 6px solid var(--line);
+  color: var(--text-quiet);
+}
+
+.step-path .reached {
+  border-color: var(--green);
+}
+
+.step-path .reached[data-step='LOST'] {
+  border-color: var(--line-strong);
+}
+
+.step-path [aria-current] {
+  color: var(--text);
+  font-weight: 700;
 }
 
 dialog {
@@ -454,6 +644,48 @@ dialog .buttons {
 }
 
 @media (max-width: 640px) {
+  main {
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+  }
+
+  .sign-in {
+    margin: var(--space-4);
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .card,
+  .list {
+    padding: var(--space-4);
+  }
+
+  header {
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  header .shop {
+    font-size: 1rem;
+  }
+
+  header button {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  /* One column: what can be done comes before what has happened. */
+  .column {
+    display: contents;
+  }
+
+  .happened {
+    order: 1;
+  }
+
   .totals,
   .filters {
     grid-template-columns: minmax(0, 1fr);
@@ -465,6 +697,17 @@ dialog .buttons {
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-2) var(--space-3);
+    border-top-width: 1px;
+    border-left: 5px solid var(--line-strong);
+  }
+
+  .totals [data-testid$='NEW'] {
+    border-color: var(--line) var(--line) var(--line) var(--blue);
+  }
+
+  .totals [data-testid$='SENT'],
+  .totals [data-testid$='WON'] {
+    border-color: var(--line) var(--line) var(--line) var(--green);
   }
 
   .totals .money {

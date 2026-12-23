@@ -21,7 +21,7 @@ export function StepActions({ lead, onMove, error, sending }: Props) {
     else onMove({ step });
   };
   return (
-    <section aria-labelledby="move-heading">
+    <section className="card" aria-labelledby="move-heading">
       <h2 id="move-heading">Move to</h2>
       <div className="buttons">
         {lead.allowedSteps.map((step) => (

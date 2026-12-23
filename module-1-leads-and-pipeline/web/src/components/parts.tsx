@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ApiError } from '../api/client.js';
 import type { Step } from '../api/types.js';
 import { STEP_LABELS } from '../lib/labels.js';
+import { BackIcon } from './icons.js';
 
 /** The heading of a page. It names the browser tab and receives the keyboard on a new page. */
 export function PageHeading({ children }: { children: string }) {
@@ -17,6 +18,12 @@ export function PageHeading({ children }: { children: string }) {
     </>
   );
 }
+
+export const BackLink = ({ to, children }: { to: string; children: string }) => (
+  <Link to={to} className="back">
+    <BackIcon /> {children}
+  </Link>
+);
 
 export const ErrorMessage = ({ children }: { children: ReactNode }) => (
   <div className="message error" role="alert">

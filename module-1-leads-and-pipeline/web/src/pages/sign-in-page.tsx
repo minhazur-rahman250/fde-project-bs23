@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Navigate } from 'react-router';
 import { ApiError, signIn } from '../api/client.js';
 import { TextField } from '../components/fields.js';
+import { FlowerIcon } from '../components/icons.js';
 import { ErrorMessage, PageHeading } from '../components/parts.js';
 import { hasExpired, session, startSession } from '../lib/session.js';
 import { useStore } from '../lib/store.js';
@@ -36,8 +37,13 @@ export function SignInPage() {
 
   return (
     <main className="sign-in">
-      <p className="shop">Acme Blooms</p>
-      <PageHeading>Sign in</PageHeading>
+      <p className="shop">
+        <FlowerIcon /> Acme Blooms
+      </p>
+      <div>
+        <PageHeading>Sign in</PageHeading>
+        <p className="quiet">Every flower enquiry, from the first call to the order.</p>
+      </div>
       {hasExpired() && !error && (
         <p className="message notice" role="status">
           Your sign-in has ended. Sign in again.

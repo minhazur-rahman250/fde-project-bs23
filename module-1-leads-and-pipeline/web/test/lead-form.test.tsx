@@ -50,7 +50,7 @@ describe('a new lead', () => {
     await user.click(saveButton());
     await screen.findByText('Wrong phone.');
     expect(document.activeElement).toBe(field('Phone'));
-    expect(field('Phone').getAttribute('aria-describedby')).toBe('lead-form-phone-error');
+    expect(field('Phone').getAttribute('aria-describedby')).toContain('lead-form-phone-error');
     expect(field('Expected amount (৳)').value).toBe('1,40,000');
     expect(screen.queryByText('Some fields')).toBeNull();
   });

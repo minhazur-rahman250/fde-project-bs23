@@ -1,8 +1,8 @@
-import { Link, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { useEditLead, useLead } from '../api/queries.js';
 import type { Lead } from '../api/types.js';
 import { detailsOf, draftOf, LeadForm, type LeadDraft } from '../components/lead-form.js';
-import { ErrorMessage, LoadProblem, Loading, PageHeading } from '../components/parts.js';
+import { BackLink, ErrorMessage, LoadProblem, Loading, PageHeading } from '../components/parts.js';
 import { showNotice } from '../lib/notice.js';
 import { useDraft } from '../lib/use-draft.js';
 import { useUser } from '../lib/use-user.js';
@@ -15,7 +15,7 @@ export function EditLeadPage() {
   if (!lead.data || !lead.isFetchedAfterMount) return <Loading />;
   return (
     <div className="narrow">
-      <Link to={`/leads/${id}`}>Back to the lead</Link>
+      <BackLink to={`/leads/${id}`}>Back to the lead</BackLink>
       <PageHeading>Edit lead</PageHeading>
       {lead.data.allowedSteps.length === 0 ? (
         <ErrorMessage>This lead is closed.</ErrorMessage>
@@ -62,6 +62,7 @@ function EditForm({ lead, loadLatest }: { lead: Lead; loadLatest: () => Promise<
       error={edit.error}
       sending={edit.isPending || edit.isSuccess}
       submitLabel="Save changes"
+      backTo={page}
       help={
         edit.error?.code === 'LEAD_CHANGED' && (
           <button

@@ -1,6 +1,7 @@
 import { Link, Navigate, useSearchParams } from 'react-router';
 import { useLeads, useSalespeople, useStepTotals } from '../api/queries.js';
 import { LeadFilters, StepTotals } from '../components/lead-filters.js';
+import { FlowerIcon, PlusIcon } from '../components/icons.js';
 import { LeadList, Pagination } from '../components/lead-list.js';
 import { LoadProblem, Loading, PageHeading } from '../components/parts.js';
 import { EVERYTHING, isFiltered, readView, writeView, type ListView } from '../lib/list-view.js';
@@ -19,9 +20,14 @@ export function LeadsPage() {
   return (
     <>
       <div className="title-row">
-        <PageHeading>Leads</PageHeading>
+        <div>
+          <PageHeading>Leads</PageHeading>
+          <p className="quiet">
+            {isOwner ? 'Every enquiry, and what it may bring in' : 'Your enquiries'}
+          </p>
+        </div>
         <Link to="/leads/new" className="button primary" data-testid="leads-add">
-          Add enquiry
+          <PlusIcon /> Add enquiry
         </Link>
       </div>
       {totals.data && <StepTotals totals={totals.data} view={view} onChange={change} />}
@@ -52,25 +58,29 @@ function Results({ view, onChange }: ResultsProps) {
   }
   if (total === 0) return <NoLeads view={view} onChange={onChange} />;
   return (
-    <div aria-busy={leads.isPlaceholderData}>
+    <section className="card list" aria-label="Results" aria-busy={leads.isPlaceholderData}>
+      <p className="result-count">{total === 1 ? '1 result' : `${total} results`}</p>
       <LeadList leads={items} />
       {pages > 1 && (
         <Pagination page={view.page} pages={pages} onChange={(page) => onChange({ page })} />
       )}
-    </div>
+    </section>
   );
 }
 
 function NoLeads({ view, onChange }: ResultsProps) {
   if (!isFiltered(view)) {
     return (
-      <p className="empty">
-        No leads yet. <Link to="/leads/new">Add your first enquiry.</Link>
-      </p>
+      <div className="card empty">
+        <FlowerIcon />
+        <p>
+          No leads yet. <Link to="/leads/new">Add your first enquiry.</Link>
+        </p>
+      </div>
     );
   }
   return (
-    <div className="empty" role="status">
+    <div className="card empty" role="status">
       <p>No leads match.</p>
       <button type="button" data-testid="lead-filters-clear" onClick={() => onChange(EVERYTHING)}>
         Clear search and filters

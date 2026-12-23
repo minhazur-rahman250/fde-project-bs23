@@ -20,7 +20,7 @@ export function HandOverForm({ lead, salespeople, onHandOver, error, sending }: 
     onHandOver(chosen);
   };
   return (
-    <section aria-labelledby="hand-over-heading">
+    <section className="card" aria-labelledby="hand-over-heading">
       <h2 id="hand-over-heading">Hand over</h2>
       <form onSubmit={submit} noValidate>
         <SelectField

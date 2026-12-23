@@ -106,3 +106,12 @@ Extra tests, which add no checkpoint:
 | A sign-in that ends | Typed values are still there after signing in again |
 
 The last row was added because it proves the answer to Question 2.
+
+## A friendlier look, asked for on 2026-12-23
+
+After Module 1 was finished, the user asked for a more professional and easier screen. No rule, address or message changed.
+
+- A green bar holds the shop's mark, the user's name and role, and Sign out. Content sits in white cards on a pale page.
+- Each step has one colour everywhere, always beside its word: blue for New, pale green for Proposal sent, green for Won, grey for Lost. Red is still only for errors.
+- A lead shows its way from New to Won or Lost as a bar. Details and history are beside the actions, and on a phone the actions come before the history.
+- Forms have hints for the phone and the amount, and a Cancel link. The list shows how many leads were found.

@@ -5,6 +5,7 @@ import { notice } from '../lib/notice.js';
 import { signOut } from '../lib/session.js';
 import { useStore } from '../lib/store.js';
 import { Faults } from './faults.js';
+import { CheckIcon, FlowerIcon } from './icons.js';
 
 /** The frame around every page after sign-in. */
 export function Layout({ user }: { user: User }) {
@@ -20,16 +21,23 @@ export function Layout({ user }: { user: User }) {
       </a>
       <header>
         <Link to="/" className="shop">
-          Acme Blooms
+          <FlowerIcon /> Acme Blooms
         </Link>
-        <span className="user">{user.name}</span>
+        <p className="user">
+          <strong>{user.name}</strong>
+          <span>{user.role === 'OWNER' ? 'Owner' : 'Salesperson'}</span>
+        </p>
         <button type="button" data-testid="layout-sign-out" onClick={signOut}>
           Sign out
         </button>
       </header>
       <main id="content" tabIndex={-1}>
         <div role="status" data-testid="layout-notice">
-          {shown?.address === pathname && <p className="message notice">{shown.text}</p>}
+          {shown?.address === pathname && (
+            <div className="message notice">
+              <CheckIcon /> <p>{shown.text}</p>
+            </div>
+          )}
         </div>
         <Faults key={pathname}>
           <Outlet context={user} />

@@ -1,7 +1,7 @@
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { useSalespeople, useSaveLead } from '../api/queries.js';
 import { detailsOf, EMPTY_DRAFT, LeadForm } from '../components/lead-form.js';
-import { PageHeading } from '../components/parts.js';
+import { BackLink, PageHeading } from '../components/parts.js';
 import { showNotice } from '../lib/notice.js';
 import { useDraft } from '../lib/use-draft.js';
 import { useUser } from '../lib/use-user.js';
@@ -27,7 +27,7 @@ export function NewLeadPage() {
   };
   return (
     <div className="narrow">
-      <Link to="/">Back to the leads</Link>
+      <BackLink to="/">Back to the leads</BackLink>
       <PageHeading>New lead</PageHeading>
       <LeadForm
         draft={draft}
@@ -36,6 +36,7 @@ export function NewLeadPage() {
         error={save.error}
         sending={save.isPending || save.isSuccess}
         submitLabel="Save lead"
+        backTo="/"
         salespeople={isOwner ? (salespeople.data ?? []) : undefined}
       />
     </div>

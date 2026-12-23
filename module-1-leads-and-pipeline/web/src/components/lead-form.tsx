@@ -54,6 +54,8 @@ interface Props {
   error: ApiError | null;
   sending: boolean;
   submitLabel: string;
+  /** Where Cancel goes. */
+  backTo: string;
   /** Given only when the owner chooses a salesperson. */
   salespeople?: Person[] | undefined;
   /** Shown with a message that is not about a field. */
@@ -61,7 +63,8 @@ interface Props {
 }
 
 export function LeadForm(props: Props) {
-  const { draft, onChange, onSubmit, error, sending, submitLabel, salespeople, help } = props;
+  const { draft, onChange, onSubmit, error, sending, submitLabel, backTo, salespeople, help } =
+    props;
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     if (error) form.current?.querySelector<HTMLElement>('[aria-invalid]')?.focus();
@@ -80,7 +83,7 @@ export function LeadForm(props: Props) {
   };
 
   return (
-    <form ref={form} onSubmit={submit} noValidate>
+    <form ref={form} className="card" onSubmit={submit} noValidate>
       {error && !isAboutFields && (
         <ErrorMessage>
           <p>{error.message}</p>
@@ -92,6 +95,7 @@ export function LeadForm(props: Props) {
         id="lead-form-phone"
         label="Phone"
         type="tel"
+        hint="A Bangladesh mobile number, such as 01711-000000"
         help={error?.leadId && <Link to={`/leads/${error.leadId}`}>Open that lead</Link>}
         {...field('phone')}
       />
@@ -107,6 +111,7 @@ export function LeadForm(props: Props) {
         id="lead-form-amount"
         label="Expected amount (৳)"
         inputMode="numeric"
+        hint="Whole taka, such as 1,40,000"
         {...field('amount')}
       />
       {salespeople && (
@@ -118,9 +123,14 @@ export function LeadForm(props: Props) {
           {...field('salespersonId')}
         />
       )}
-      <button type="submit" className="primary" data-testid="lead-form-submit" disabled={sending}>
-        {submitLabel}
-      </button>
+      <div className="buttons">
+        <button type="submit" className="primary" data-testid="lead-form-submit" disabled={sending}>
+          {submitLabel}
+        </button>
+        <Link to={backTo} className="button">
+          Cancel
+        </Link>
+      </div>
     </form>
   );
 }

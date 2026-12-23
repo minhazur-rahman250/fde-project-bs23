@@ -58,7 +58,7 @@ test('keeps typed values when a save is refused', { tag: '@main' }, async ({ pag
   const phone = page.getByLabel('Phone');
   await expect(phone).toHaveAttribute('aria-invalid', 'true');
   await expect(phone).toBeFocused();
-  await expect(phone).toHaveAccessibleDescription(/^Enter a Bangladesh mobile number/);
+  await expect(phone).toHaveAccessibleDescription(/Enter a Bangladesh mobile number/);
   await expect(page.locator('.field-error')).toHaveCount(1);
   await expect(phone).toHaveValue('01711');
   await expect(page.getByLabel("Customer's name")).toHaveValue('Rina');
