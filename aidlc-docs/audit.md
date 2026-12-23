@@ -572,3 +572,11 @@ let me see the full view web then ask for further work."
 **Context**: CONSTRUCTION - Build and Test approval; Operations (placeholder).
 
 ---
+
+## Construction - Build and Test - CI Correction
+**Timestamp**: 2026-12-23T07:05:25Z
+**User Input**: "(none - Build and Test, approved)"
+**AI Response**: "The first GitHub Actions run with the UI tests failed: the keyboard-only test typed a date day first, and that machine types dates month first. The app was right. The test now uses a date that reads the same in both orders. Pushed the fix to main."
+**Context**: CONSTRUCTION - Build and Test.
+
+---

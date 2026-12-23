@@ -74,10 +74,11 @@ test('applies and cancels with the keyboard alone', async ({ page, team }) => {
   await page.getByLabel('Leave type').focus();
   await page.keyboard.press('c');
   await page.keyboard.press('Tab');
-  await page.keyboard.type('07012027');
+  // Day and month are the same, because their order depends on the computer.
+  await page.keyboard.type('07072027');
   await page.getByLabel('End date').focus();
-  await page.keyboard.type('11012027');
-  await expect(page.getByText('3 working days')).toBeVisible();
+  await page.keyboard.type('07072027');
+  await expect(page.getByText('1 working day ·')).toBeVisible();
   await page.getByLabel('Reason').focus();
   await page.keyboard.type('Rest');
   await page.keyboard.press('Tab');
@@ -90,7 +91,7 @@ test('applies and cancels with the keyboard alone', async ({ page, team }) => {
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Enter');
   await expect(page.getByText('Request cancelled.')).toBeVisible();
-  await expect(page.getByRole('row').filter({ hasText: '7 Jan 2027' })).toContainText('Cancelled');
+  await expect(page.getByRole('row').filter({ hasText: '7 Jul 2027' })).toContainText('Cancelled');
 });
 
 test('downloads the letter of an approved request', async ({ page, request, team }) => {
