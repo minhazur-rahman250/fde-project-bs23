@@ -1,4 +1,4 @@
-import { useEffect, useRef, type FormEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { ApiError } from '../api/client.js';
 import type { Lead, Person, Source } from '../api/types.js';
@@ -66,7 +66,7 @@ export function LeadForm(props: Props) {
   const { draft, onChange, onSubmit, error, sending, submitLabel, backTo, salespeople, help } =
     props;
   const form = useRef<HTMLFormElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (error) form.current?.querySelector<HTMLElement>('[aria-invalid]')?.focus();
   }, [error]);
 

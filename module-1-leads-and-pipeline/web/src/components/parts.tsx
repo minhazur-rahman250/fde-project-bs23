@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ApiError } from '../api/client.js';
 import type { Step } from '../api/types.js';
@@ -8,7 +8,8 @@ import { BackIcon } from './icons.js';
 /** The heading of a page. It names the browser tab and receives the keyboard on a new page. */
 export function PageHeading({ children }: { children: string }) {
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus(), []);
+  // Before the page is drawn: later, it could take the keyboard from someone who already types.
+  useLayoutEffect(() => heading.current?.focus(), []);
   return (
     <>
       <title>{`${children} - Leads and Pipeline`}</title>

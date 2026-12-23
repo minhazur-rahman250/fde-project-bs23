@@ -30,3 +30,15 @@ test('keeps typed values when the sign-in ends', async ({ page, shop }) => {
   await expect(page.getByLabel("Customer's name")).toHaveValue('Rina');
   await expect(page.getByLabel('Phone')).toHaveValue('01711000000');
 });
+
+test('moves the keyboard to a new page before anyone can type', async ({ page, shop }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      if (!document.querySelector('input[type=password]')) return;
+      observer.disconnect();
+      document.documentElement.dataset.keyboardAt = document.activeElement?.tagName;
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await shop.open('/sign-in');
+  await expect(page.locator('html')).toHaveAttribute('data-keyboard-at', 'H1');
+});

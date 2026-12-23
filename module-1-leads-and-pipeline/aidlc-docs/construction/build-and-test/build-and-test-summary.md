@@ -10,7 +10,7 @@ Measured on 23 Dec 2026, on a Windows 11 laptop with Docker.
 | API tests | 185 passed on GitHub with real PostgreSQL | All |
 | API lines covered | 97% or more | 80% |
 | Web tests | 53 passed; 99% of lines covered | All; 80% |
-| Browser tests | 35 passed: 23 Chromium, 6 Firefox, 6 WebKit | All |
+| Browser tests | 36 passed: 24 Chromium, 6 Firefox, 6 WebKit | All |
 | Checkpoints with a passing test of the exact name | 110 of 110 | All |
 | Accessibility scan | Nothing found | Nothing |
 | Linter, complexity and repeated code | No errors, no repeated code | No errors; at most 15; under 5% |
