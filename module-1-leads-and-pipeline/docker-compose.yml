@@ -1,0 +1,52 @@
+name: module-1-leads-and-pipeline
+
+x-usual: &usual
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: '3' }
+
+services:
+  db:
+    <<: *usual
+    image: postgres:17.12-alpine
+    # Otherwise the database's log would hold the phone of every refused duplicate.
+    command: ['postgres', '-c', 'log_error_verbosity=terse', '-c', 'log_min_error_statement=panic']
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-blooms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-blooms_leads}
+    ports: ['127.0.0.1:5441:5432']
+    volumes: ['data:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    <<: *usual
+    build: ./api
+    init: true
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-blooms}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-blooms_leads}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:?Set SEED_USER_PASSWORD in .env}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:5171}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports: ['127.0.0.1:3101:3101']
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3101/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 40s
+
+volumes:
+  data:

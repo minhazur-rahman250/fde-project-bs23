@@ -58,3 +58,7 @@ The Node.js and PostgreSQL images are fixed to an exact version when the files a
 - One owner, Farhana, and two salespeople, Karim and Sumi. All data is invented.
 - Leads in every step, with dates counted back from the day of the first start, so that one is always Waiting.
 - At least one lead with a Bangla name, and history entries that match each lead's step.
+
+## Database log
+
+PostgreSQL normally writes the refused value into its log when a phone is saved twice. The Compose file therefore starts it with log_error_verbosity=terse and log_min_error_statement=panic, so its log names only the broken rule (QR-03).

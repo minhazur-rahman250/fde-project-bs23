@@ -112,10 +112,10 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 11: Running it
 
-- [ ] 11.1 api/Dockerfile, docker-compose.yml, .env.example and Makefile, with the database and API parts
-- [ ] 11.2 Start with Docker, sign in, save a lead, restart, and read it again; then start natively
-- [ ] 11.3 .github/workflows/module-1.yml at the top of the repo
-- [ ] 11.4 README.md: the API parts of Setup, Usage and Test, with backup and restore
+- [x] 11.1 api/Dockerfile, docker-compose.yml, .env.example and Makefile, with the database and API parts
+- [x] 11.2 Start with Docker, sign in, save a lead, restart, and read it again; then start natively
+- [x] 11.3 .github/workflows/module-1.yml at the top of the repo
+- [x] 11.4 README.md: the API parts of Setup, Usage and Test, with backup and restore
 
 ### Step 12: Final checks
 
