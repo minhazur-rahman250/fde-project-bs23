@@ -81,10 +81,10 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 8: Running it
 
-- [ ] 8.1 web/Dockerfile and nginx with /api, a content security policy and caching; the web app in docker-compose.yml
-- [ ] 8.2 Makefile, README and GitHub checks for web/ and e2e/
-- [ ] 8.3 Start everything with Docker and use it in a browser; then start it natively
-- [ ] 8.4 Look at every page on a phone and a desktop size, and correct what looks wrong
+- [x] 8.1 web/Dockerfile and nginx with /api, a content security policy and caching; the web app in docker-compose.yml
+- [x] 8.2 Makefile, README and GitHub checks for web/ and e2e/
+- [x] 8.3 Start everything with Docker and use it in a browser; then start it natively
+- [x] 8.4 Look at every page on a phone and a desktop size, and correct what looks wrong
 
 ### Step 9: Final checks
 

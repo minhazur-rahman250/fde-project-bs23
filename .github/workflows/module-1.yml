@@ -29,17 +29,42 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: module-1-leads-and-pipeline/api/package-lock.json
+          cache-dependency-path: module-1-leads-and-pipeline/*/package-lock.json
       - run: make install
       - run: make lint
       - run: make audit
       - run: make build
-      - run: make test
+      - run: npm test
+        working-directory: module-1-leads-and-pipeline/api
         env:
           TEST_DATABASE_URL: postgres://postgres@127.0.0.1:5432/postgres
+      - run: npm test
+        working-directory: module-1-leads-and-pipeline/web
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: module-1-coverage
-          path: module-1-leads-and-pipeline/api/coverage
+          path: module-1-leads-and-pipeline/*/coverage
+          if-no-files-found: ignore
+
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: module-1-leads-and-pipeline/*/package-lock.json
+      - run: make install
+      - run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: module-1-leads-and-pipeline/e2e
+      - run: npm test
+        working-directory: module-1-leads-and-pipeline/e2e
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: module-1-browser-report
+          path: module-1-leads-and-pipeline/e2e/playwright-report
           if-no-files-found: ignore

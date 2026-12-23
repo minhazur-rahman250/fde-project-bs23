@@ -305,6 +305,7 @@ textarea {
 
 .totals button {
   display: grid;
+  justify-content: stretch;
   justify-items: start;
   width: 100%;
   height: 100%;

@@ -48,5 +48,12 @@ services:
       retries: 6
       start_period: 40s
 
+  web:
+    <<: *usual
+    build: ./web
+    ports: ['127.0.0.1:5171:8080']
+    depends_on:
+      api: { condition: service_healthy }
+
 volumes:
   data:
