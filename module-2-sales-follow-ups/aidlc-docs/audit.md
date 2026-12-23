@@ -128,3 +128,11 @@
 **Context**: CONSTRUCTION - Unit 2 Functional Design complete.
 
 ---
+
+## Unit 2 Web App: NFR Requirements - Approved
+**Timestamp**: 2026-12-23T17:49:59Z
+**User Input**: "(delegated approval) you approve the best answers and approve every task, after completing each task commit and push."
+**AI Response**: "Set the web app's limits for speed, size, accessibility and headers, and chose its packages. NFR Design and Infrastructure Design are skipped as planned, because Unit 1 covers them."
+**Context**: CONSTRUCTION - Unit 2 NFR Requirements complete.
+
+---
