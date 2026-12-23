@@ -119,11 +119,11 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 12: Final checks
 
-- [ ] 12.1 Linter with no errors and no rule switched off, complexity at most 15, under 5% repeated code
-- [ ] 12.2 All tests pass, with at least 80% of lines covered
-- [ ] 12.3 npm audit shows nothing high or critical
-- [ ] 12.4 Every Unit 1 checkpoint has a test with its exact name
-- [ ] 12.5 Mark the finished stories in this plan, and update aidlc-state.md and audit.md
+- [x] 12.1 Linter with no errors and no rule switched off, complexity at most 15, under 5% repeated code
+- [x] 12.2 All tests pass, with at least 80% of lines covered
+- [x] 12.3 npm audit shows nothing high or critical
+- [x] 12.4 Every Unit 1 checkpoint has a test with its exact name
+- [x] 12.5 Mark the finished stories in this plan, and update aidlc-state.md and audit.md
 
 ## Git
 
@@ -141,23 +141,23 @@ Each step is committed on its own with a feat, test, docs or chore message, afte
 
 A story is ticked when its Unit 1 checkpoints pass.
 
-- [ ] US-01
-- [ ] US-02
-- [ ] US-03
-- [ ] US-04
-- [ ] US-05
-- [ ] US-06
-- [ ] US-07
-- [ ] US-08
-- [ ] US-09
-- [ ] US-10
-- [ ] US-11
-- [ ] US-12
-- [ ] US-13
-- [ ] US-14
-- [ ] US-15
-- [ ] US-16
-- [ ] US-17
-- [ ] US-18
-- [ ] US-19
-- [ ] US-20
+- [x] US-01
+- [x] US-02
+- [x] US-03
+- [x] US-04
+- [x] US-05
+- [x] US-06
+- [x] US-07
+- [x] US-08
+- [x] US-09
+- [x] US-10
+- [x] US-11
+- [x] US-12
+- [x] US-13
+- [x] US-14
+- [x] US-15
+- [x] US-16
+- [x] US-17
+- [x] US-18
+- [x] US-19
+- [x] US-20
