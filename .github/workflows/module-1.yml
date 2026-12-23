@@ -49,7 +49,12 @@ jobs:
 
   browser-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    # The browsers and what they need are already inside. The version is the one in e2e/package.json.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    env:
+      # Firefox refuses to start when its home folder belongs to someone else.
+      HOME: /root
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -57,9 +62,7 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: module-1-leads-and-pipeline/*/package-lock.json
-      - run: make install
-      - run: npx playwright install --with-deps chromium firefox webkit
-        working-directory: module-1-leads-and-pipeline/e2e
+      - run: for part in api web e2e; do npm ci --prefix $part; done
       - run: npm test
         working-directory: module-1-leads-and-pipeline/e2e
       - uses: actions/upload-artifact@v5
