@@ -5,7 +5,7 @@ import { invalidFields } from './errors.js';
 
 export const NOT_VALID = 'This value is not valid.';
 export const MAX_INT = 2_147_483_647;
-const UUID = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i;
+const UUID = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/;
 
 /** Gives the message to show beside a field, or null when the value is fine. */
 export type Rule = (value: unknown) => string | null;
@@ -90,7 +90,10 @@ export async function checkFields<T extends object>(
     field: error.property,
     message: error.constraints?.rule ?? NOT_VALID,
   }));
-  errors.push(...(await more(input)));
+  // A field keeps its first message.
+  for (const error of await more(input)) {
+    if (!errors.some(({ field }) => field === error.field)) errors.push(error);
+  }
   if (errors.length > 0) throw invalidFields(errors);
   return input;
 }

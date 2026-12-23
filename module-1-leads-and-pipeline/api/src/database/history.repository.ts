@@ -40,5 +40,3 @@ export class HistoryRepository {
       .orderBy(asc(historyEntries.happenedAt), asc(historyEntries.id));
   }
 }
-
-export type HistoryRow = Awaited<ReturnType<HistoryRepository['listByLead']>>[number];

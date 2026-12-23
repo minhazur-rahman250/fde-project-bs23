@@ -1,4 +1,4 @@
-import type { Caller, Source } from './types.js';
+import type { Source } from './types.js';
 
 export interface LeadDetails {
   name: string;
@@ -15,7 +15,3 @@ export const hasChanges = (before: LeadDetails, after: LeadDetails): boolean =>
   before.source !== after.source ||
   before.note !== after.note ||
   before.amount !== after.amount;
-
-/** The owner sees every lead; a salesperson sees their own (SR-04). */
-export const canSee = (caller: Caller, salespersonId: string): boolean =>
-  caller.role === 'OWNER' || caller.id === salespersonId;

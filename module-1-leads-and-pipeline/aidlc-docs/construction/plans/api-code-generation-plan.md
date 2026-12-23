@@ -58,10 +58,10 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 4: Shared parts (api/src/common)
 
-- [ ] 4.1 Settings checked at start, and the Clock
-- [ ] 4.2 Errors, the error filter and the field checks, with the messages in business-rules.md
-- [ ] 4.3 Request log without personal data, safe headers, allowed web address, 100 kilobyte limit, clean stop
-- [ ] 4.4 Unit tests for the settings and the Clock
+- [x] 4.1 Settings checked at start, and the Clock
+- [x] 4.2 Errors, the error filter and the field checks, with the messages in business-rules.md
+- [x] 4.3 Request log without personal data, safe headers, allowed web address, 100 kilobyte limit, clean stop
+- [x] 4.4 Unit tests for the settings and the Clock
 
 ### Step 5: Database (api/src/database)
 
@@ -74,17 +74,17 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 6: Sign-in and access
 
-- [ ] 6.1 Sign-in, GET /me, GET /salespeople, the sign-in guard, role guard and sign-in limiter
-- [ ] 6.2 API tests: QA-01.1, QA-01.2, QA-01.3, QA-01.4, QA-01.5, QA-01.6, QA-01.7; also expired and altered tokens, and a removed user
+- [x] 6.1 Sign-in, GET /me, GET /salespeople, the sign-in guard, role guard and sign-in limiter
+- [x] 6.2 API tests: QA-01.1, QA-01.2, QA-01.3, QA-01.4, QA-01.5, QA-01.6, QA-01.7; also expired and altered tokens, and a removed user
 - [ ] 6.3 A test that lists every route and fails if one is open without being marked public
 
 ### Step 7: Saving and opening leads
 
-- [ ] 7.1 POST /leads, GET /leads/{id} and the lead guard
-- [ ] 7.2 API tests, saving: QA-02.2, QA-04.1, QA-04.2, QA-04.3, QA-04.4, QA-16.1, QA-16.2, QA-16.3
-- [ ] 7.3 API tests, phones: QA-05.1, QA-05.2, QA-05.5, QA-05.7, QA-06.5, QA-16.4
-- [ ] 7.4 API tests, fields: QA-07.1, QA-07.2, QA-07.3, QA-07.4, QA-07.5
-- [ ] 7.5 API tests, access: QA-03.1, QA-03.2
+- [x] 7.1 POST /leads, GET /leads/{id} and the lead guard
+- [x] 7.2 API tests, saving: QA-02.2, QA-04.1, QA-04.2, QA-04.3, QA-04.4, QA-16.1, QA-16.2, QA-16.3
+- [x] 7.3 API tests, phones: QA-05.1, QA-05.2, QA-05.5, QA-05.7, QA-06.5, QA-16.4
+- [x] 7.4 API tests, fields: QA-07.1, QA-07.2, QA-07.3, QA-07.4, QA-07.5
+- [x] 7.5 API tests, access: QA-03.1, QA-03.2
 
 ### Step 8: Editing, moving and history
 

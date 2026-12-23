@@ -1,4 +1,4 @@
-import { Global, Module, type DynamicModule } from '@nestjs/common';
+import { Global, Module, type DynamicModule, type OnApplicationShutdown } from '@nestjs/common';
 import { Database } from '../database/database.js';
 import { HistoryRepository } from '../database/history.repository.js';
 import { LeadsRepository } from '../database/leads.repository.js';
@@ -16,7 +16,14 @@ export interface Surroundings {
 /** The settings, clock and data access, which every other module may use. */
 @Global()
 @Module({})
-export class SharedModule {
+export class SharedModule implements OnApplicationShutdown {
+  constructor(private readonly database: Database) {}
+
+  /** Runs after the last request has been answered. */
+  onApplicationShutdown(): Promise<void> {
+    return this.database.close();
+  }
+
   static with({ settings, clock, database }: Surroundings): DynamicModule {
     const repositories = [UsersRepository, LeadsRepository, HistoryRepository];
     const given = [

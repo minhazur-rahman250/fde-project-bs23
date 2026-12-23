@@ -22,6 +22,8 @@ const line = (req: SignedInRequest, res: Response, value: { responseTime?: numbe
 export function loggerOptions(level: string, stream?: DestinationStream): Params {
   const options = {
     level,
+    // The computer's name can be a person's name.
+    base: null,
     genReqId: () => randomUUID(),
     serializers: { req: (req: { id: unknown }) => ({ id: req.id }) },
     wrapSerializers: false,
