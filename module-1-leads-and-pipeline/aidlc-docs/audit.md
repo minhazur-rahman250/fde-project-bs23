@@ -408,3 +408,19 @@
 
 ---
 
+## Unit 2 Web App - Code Generation Plan Approval Requested
+**Timestamp**: 2026-12-23T13:30:40Z
+**User Input**: "(none yet)"
+**AI Response**: "Wrote web-app-code-generation-plan.md: 9 steps, 12 checkpoints and 6 decisions (D-1 to D-6). Asked the user to approve the plan, including commits after the steps and a push to crm-project after the last one. No code is written until then."
+**Context**: CONSTRUCTION - Unit 2 Web App, Code Generation Part 1 (await approval).
+
+---
+
+## Unit 2 Web App - Code Generation Plan Approval Received
+**Timestamp**: 2026-12-23T13:39:08Z
+**User Input**: "yes"
+**AI Response**: "Code generation plan approved, including the test browser download, commits after the steps and a push to crm-project after Step 9. Starting Part 2, Generation."
+**Context**: CONSTRUCTION - Unit 2 Web App, Code Generation Part 1 complete.
+
+---
+
