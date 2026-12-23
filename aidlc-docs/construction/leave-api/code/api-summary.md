@@ -16,4 +16,5 @@
 - Broken JSON and bodies over 100 KB answer 422, because the instructions paper's error list has no 400 or 413.
 - GET /approvals leaves out cancelled requests unless status=cancelled is asked for.
 - GET /employees/{id}/balances is open to every role and answers 404 outside the caller's scope, as AC-04.3 needs; the resource map lists only line managers and HR.
+- GET /leave-types takes an optional year: this year or next year (added for Unit 2).
 - After changing a route or a DTO, run `npm run openapi` in api/; a test fails until the file is up to date.

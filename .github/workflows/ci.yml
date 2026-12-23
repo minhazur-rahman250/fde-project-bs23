@@ -4,7 +4,7 @@ permissions:
   contents: read
 
 jobs:
-  api:
+  checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -22,11 +22,14 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: api/package-lock.json
+          cache-dependency-path: |
+            api/package-lock.json
+            web/package-lock.json
       - run: make install
       - run: make lint
       - run: make audit
-      # Also fails when docs/api/openapi.yaml does not match the code.
+      - run: make build
+      # Also fails when docs/api/openapi.yaml or the web app's types do not match the code.
       - run: make test
         env:
           TEST_DATABASE_URL: postgres://postgres@127.0.0.1:5432/postgres
@@ -35,6 +38,8 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: api-coverage
-          path: api/coverage
+          name: coverage
+          path: |
+            api/coverage
+            web/coverage
           if-no-files-found: ignore

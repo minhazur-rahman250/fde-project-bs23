@@ -1,0 +1,149 @@
+.main,
+.plain {
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.main {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.plain:hover {
+  background: var(--accent-soft);
+}
+
+.main:hover {
+  background: var(--accent-dark);
+}
+
+.main[aria-disabled],
+.plain[aria-disabled],
+.plain:disabled {
+  border-color: var(--line-strong);
+  background: var(--ground);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.problem {
+  flex-basis: 100%;
+  padding: var(--space-3);
+  border-left: 4px solid var(--bad);
+  background: var(--bad-soft);
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.submit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.empty {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-5) 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px solid currentcolor;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.pending {
+  color: var(--wait);
+}
+
+.approved {
+  color: var(--good);
+}
+
+.rejected {
+  color: var(--bad);
+}
+
+.cancelled {
+  color: var(--ink-soft);
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+}
+
+.table caption {
+  padding: var(--space-2) 0;
+  font-weight: 600;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.table thead th {
+  border-bottom: 2px solid var(--line-strong);
+}
+
+@media (max-width: 47.99rem) {
+  .table,
+  .table caption,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tr {
+    padding: var(--space-2) 0;
+    border-bottom: 2px solid var(--line-strong);
+  }
+
+  .table td {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    color: var(--ink-soft);
+  }
+}

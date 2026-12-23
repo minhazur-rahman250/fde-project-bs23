@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Injectable, Module, Param, Post, Put } from '@nestjs/common';
+import { Body, Controller, Get, Injectable, Module, Param, Post, Put, Query } from '@nestjs/common';
 import {
   ApiBody,
   ApiCreatedResponse,
@@ -6,6 +6,7 @@ import {
   ApiOperation,
   ApiParam,
   ApiProperty,
+  ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
 import { Database } from '../../database/database.js';
@@ -16,7 +17,15 @@ import { yearOf } from '../../domain/dates.js';
 import { Clock } from '../../platform/clock.js';
 import { conflict, conflictOn, notFound } from '../../platform/errors.js';
 import { ApiSignedIn } from '../../platform/openapi.js';
-import { Check, check, IdPipe, text, Trim, wholeNumber } from '../../platform/validation.js';
+import {
+  Check,
+  check,
+  IdPipe,
+  text,
+  ToNumber,
+  Trim,
+  wholeNumber,
+} from '../../platform/validation.js';
 import { Roles } from '../auth/caller.js';
 
 const yearlyDays = wholeNumber(0, 366, 'Enter a whole number of days from 0 to 366.');
@@ -32,6 +41,13 @@ export class CreateLeaveTypeDto extends YearlyDaysDto {
   @Trim()
   @Check(text(50, 'Enter a name.'))
   name!: string;
+}
+
+/** The year is checked in the service, because the years allowed depend on today. */
+class LeaveTypesQuery {
+  @ToNumber()
+  @Check(() => null)
+  year?: unknown;
 }
 
 export class LeaveTypeView {
@@ -57,8 +73,14 @@ export class LeaveTypesService {
     private readonly clock: Clock,
   ) {}
 
-  async list(): Promise<LeaveTypeView[]> {
-    const year = yearOf(this.clock.today());
+  async list(query: unknown): Promise<LeaveTypeView[]> {
+    const thisYear = yearOf(this.clock.today());
+    const { year: asked } = await check(LeaveTypesQuery, query, ({ year }) =>
+      year === undefined || year === thisYear || year === thisYear + 1
+        ? []
+        : [{ field: 'year', message: `Choose ${thisYear} or ${thisYear + 1}.` }],
+    );
+    const year = asked === thisYear + 1 ? thisYear + 1 : thisYear;
     const days = await this.types.yearlyDays(this.database.db, year);
     const types = await this.types.list(this.database.db);
     return types.map((type) => ({ ...type, year, yearly_days: days.get(type.id) ?? 0 }));
@@ -112,11 +134,18 @@ export class LeaveTypesController {
   constructor(private readonly types: LeaveTypesService) {}
 
   @Get()
-  @ApiOperation({ summary: "Leave types with this year's yearly days" })
+  @ApiOperation({ summary: 'Leave types with the yearly days of this year or the next' })
+  @ApiQuery({
+    name: 'year',
+    type: 'integer',
+    required: false,
+    example: 2027,
+    description: 'This year if left out; next year is the only other choice',
+  })
   @ApiOkResponse({ type: [LeaveTypeView] })
-  @ApiSignedIn()
-  listLeaveTypes(): Promise<LeaveTypeView[]> {
-    return this.types.list();
+  @ApiSignedIn(422)
+  listLeaveTypes(@Query() query: unknown): Promise<LeaveTypeView[]> {
+    return this.types.list(query);
   }
 
   @Post()

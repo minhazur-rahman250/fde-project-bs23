@@ -100,6 +100,28 @@ describe('US-24 leave types', () => {
 });
 
 describe('US-25 yearly days', () => {
+  test('lists the yearly days of this year or the next, and no other', async () => {
+    const list = (query: string) => api.as('nasrin').get(`/leave-types${query}`);
+    const days = async (query: string) =>
+      rows(await list(query)).map(({ name, year, yearly_days }) => [name, year, yearly_days]);
+    await api.as('nasrin').post('/leave-types', { name: 'Study', yearly_days: 4 });
+    await setCasual(12);
+    expect(await days('')).toContainEqual(['Casual', 2026, 10]);
+    expect(await days('?year=2026')).toEqual(await days(''));
+    // Study has no days saved for 2027 yet, so this year's number is copied (BAL-5).
+    expect(await days('?year=2027')).toEqual([
+      ['Casual', 2027, 12],
+      ['Sick', 2027, 14],
+      ['Annual', 2027, 18],
+      ['Study', 2027, 4],
+    ]);
+    for (const year of ['2025', '2028', 'soon', '']) {
+      const answer = await list(`?year=${year}`);
+      expect(answer.status).toBe(422);
+      expect(answer.body.errors).toEqual([{ field: 'year', message: 'Choose 2026 or 2027.' }]);
+    }
+  });
+
   test('AC-25.1 applies a change of yearly days at once', async () => {
     await api.approved('shirin', '2027-01-10', '2027-01-12');
     const answer = await setCasual(12);

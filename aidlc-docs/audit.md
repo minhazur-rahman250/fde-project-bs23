@@ -482,3 +482,54 @@
 **Context**: CONSTRUCTION - Unit 2 Leave web app - NFR Requirements approval; Code Generation Part 1 (Planning) start.
 
 ---
+
+## Construction - Unit 1 Leave API - Code Generation Plan, Approval Prompt
+**Timestamp**: 2026-12-23T05:08:11Z
+**User Input**: "(none - generation per approved plan)"
+**AI Response**: "Wrote aidlc-docs/construction/plans/leave-web-app-code-generation-plan.md: 9 steps, decisions D-1 to D-6, all 9 UI criteria and the screens of all 28 stories. Asked for approval of the whole plan, including D-1 to D-6, before generating any code."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Code Generation, Unit 2 Leave web app - Code Generation, Part 1, Steps 1 to 6.
+
+---
+
+## Construction - Unit 2 Leave web app - Code Generation Plan Approved
+**Timestamp**: 2026-12-23T05:15:14Z
+**User Input**: "approved, start building the web app"
+**AI Response**: "The whole plan is approved, including decisions D-1 to D-6. Starting Part 2 (Generation) at Step 1."
+**Context**: CONSTRUCTION - Unit 2 Leave web app - Code Generation, Part 1 approval.
+
+---
+
+## Construction - Unit 2 Leave web app - Code Generation, Steps 1 to 9
+**Timestamp**: 2026-12-23T05:50:42Z
+**User Input**: "(none - generation per approved plan)"
+**AI Response**: "All 9 steps done. Web: 70 tests pass, 97% line coverage, 121.9 KB after gzip, all 9 UI criteria have a test with their name. API: 206 tests pass, and the 8 simultaneous-action tests pass with the compose PostgreSQL. In Chromium, 124 checks passed on the running containers: apply, approve by keyboard, letter, and every page at 360 and 1280 pixels. Two API runs failed on time limits while the computer was overloaded: one beside lint, one beside the running containers; the same tests passed when run alone. Beyond the plan: removed a byte-order mark from .gitattributes that switched its line-ending rule off, and limited the nginx error log so that searched names stay out of it."
+**Context**: CONSTRUCTION - Unit 2 Leave web app - Code Generation, Part 2.
+
+---
+
+## Construction - Unit 2 Leave web app - Correction and Approval Prompt
+**Timestamp**: 2026-12-23T05:50:42Z
+**User Input**: "(none - generation per approved plan)"
+**AI Response**: "Correction: the entry of 2026-12-23T05:08:11Z is titled Unit 1, but it is about the Unit 2 code generation plan. Presented Code Generation Complete for leave-web-app and asked for approval to commit and push to main and continue to Build and Test."
+**Context**: CONSTRUCTION - Unit 2 Leave web app - Code Generation approval prompt.
+
+---
+
+## Construction - Unit 2 Leave web app - Review Before Approval
+**Timestamp**: 2026-12-23T06:10:46Z
+**User Input**: "Container acme-leave-api-1 Healthy 
+Container acme-leave-web-1 Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint acme-leave-web-1 (c8d398d3500bd7227a57d5b3b32034d5dcd5973e5d25796952205ca328816246): Bind for 0.0.0.0:8080 failed: port is already allocated 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint acme-leave-web-1 (c8d398d3500bd7227a57d5b3b32034d5dcd5973e5d25796952205ca328816246): Bind for 0.0.0.0:8080 failed: port is already allocated
+let me see the full view web then ask for further work."
+**AI Response**: "Port 8080 was free again when checked, so only the web container was started. The user looks at the web app first; the code is not approved yet and nothing is committed."
+**Context**: CONSTRUCTION - Unit 2 Leave web app - Code Generation, review.
+
+---
+
+## Construction - Unit 2 Leave web app - Code Generation Approved
+**Timestamp**: 2026-12-23T06:33:11Z
+**User Input**: "nice work. commit push and move to build and test."
+**AI Response**: "Code generation of Unit 2 approved. Committing and pushing to main, then starting Build and Test."
+**Context**: CONSTRUCTION - Unit 2 Leave web app - Code Generation approval; Build and Test start.
+
+---

@@ -46,7 +46,7 @@ api/.dockerignore: .git, .env, .env.*, node_modules, dist, coverage, tests.
 | Database | Either `docker compose up -d db` (then DATABASE_URL points at 127.0.0.1:5433) or your own PostgreSQL 16 |
 | Install | `make install` (or npm ci in api, web and e2e) |
 | API | `cd api && npm run migrate && npm run seed && npm run start` |
-| Web | `cd web && npm run dev` with VITE_API_URL=http://localhost:3000; opens on 5173; the API allows it through WEB_ORIGIN |
+| Web | `cd web && npm run dev`; opens on 5173 and forwards /api to http://localhost:3000 |
 
 ## Environments
 

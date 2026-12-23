@@ -89,6 +89,7 @@ Approved by: {{deciderName}}
 | HR-2 | Creating a leave type sets its yearly days for the current year | Not applicable | AC-24.1 |
 | HR-3 | Yearly days are a whole number from 0 to 366 | 422, field yearly_days, "Enter a whole number of days from 0 to 366." | AC-24.3 |
 | HR-4 | Yearly days can be set for the current or the next year only | 422, field year, "Yearly days can be set for {this year} or {next year} only." | Functional design Q2 A |
+| HR-4a | The list of leave types gives this year's yearly days, or next year's when asked with year; a year without saved days shows the copied number (BAL-5) and saves nothing | 422, field year, "Choose {this year} or {next year}." | Unit 2 functional design Q7 A |
 | HR-5 | New yearly days must be at least approved plus pending days of every user for that type and year; the change applies at once | 409, "These employees already use more days: {name} ({n} days approved or pending), ..." listing every one | AC-25.1 to AC-25.3 |
 | HR-6 | An email is unique | 409, "An employee with this email already exists." | AC-26.2 |
 | HR-7 | employee and line_manager need a team; hr_officer has none | 422, field team_id, "Choose a team." or "The HR officer has no team." | AC-26.3 family |

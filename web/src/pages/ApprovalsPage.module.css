@@ -1,0 +1,21 @@
+.views {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.views a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.views a.on {
+  background: var(--accent);
+  color: var(--paper);
+}

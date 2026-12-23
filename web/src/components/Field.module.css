@@ -1,0 +1,35 @@
+.field {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+
+.field [aria-invalid='true'] {
+  border: 2px solid var(--bad);
+}
+
+.error {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--ink-soft);
+}

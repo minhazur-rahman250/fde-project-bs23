@@ -71,7 +71,7 @@ The API decides every business rule (Unit 1 business-rules.md). These rules say 
 |---|---|---|
 | ADM-1 | Leave types shows this year's and next year's yearly days, each changed in its own field. The years come from the API, never from the device's clock | US-24, US-25, Q7 A |
 | ADM-2 | A refused change of yearly days shows the API's message naming the employees, and the typed number stays | AC-25.2 |
-| ADM-3 | The team field is hidden and not sent for the HR officer role | HR-7 |
+| ADM-3 | The team field is hidden for the HR officer role. A new HR officer is sent without a team; a person who becomes the HR officer is sent with an empty team, which the API needs | HR-7 |
 | ADM-4 | An employee's edit form has no password field. The add form says "Tell the employee this password. It cannot be changed later." | Q6 A |
 | ADM-5 | A team's manager is chosen from people whose role is Line manager. The page says "To add a team for a new line manager, first add them to an existing team, then add their own team here." | HR-7, HR-8 |
 | ADM-6 | A search runs when Search or Enter is pressed. No match shows "No employees match {text}." with the text as typed | AC-27.3 |

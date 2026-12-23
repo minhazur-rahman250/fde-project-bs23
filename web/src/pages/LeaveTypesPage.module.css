@@ -1,0 +1,27 @@
+form.days {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) auto;
+  justify-content: start;
+  gap: var(--space-2);
+}
+
+.days button {
+  align-self: start;
+  margin-top: 1.75rem;
+}
+
+.days [role='alert'] {
+  grid-column: 1 / -1;
+}
+
+/* On a phone the button goes below its field. */
+@media (max-width: 47.99rem) {
+  form.days {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .days button {
+    margin-top: 0;
+  }
+}

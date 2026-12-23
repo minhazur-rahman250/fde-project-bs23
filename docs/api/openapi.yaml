@@ -370,7 +370,14 @@ paths:
   /leave-types:
     get:
       operationId: listLeaveTypes
-      parameters: []
+      parameters:
+        - name: year
+          required: false
+          in: query
+          description: This year if left out; next year is the only other choice
+          schema:
+            example: 2027
+            type: integer
       responses:
         "200":
           description: ""
@@ -386,9 +393,15 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
       security:
         - bearer: []
-      summary: Leave types with this year's yearly days
+      summary: Leave types with the yearly days of this year or the next
       tags:
         - Leave types
     post:

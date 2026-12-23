@@ -1,0 +1,12 @@
+form.search {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) auto;
+  justify-content: start;
+  gap: var(--space-3);
+}
+
+/* Beside the input, below its label. */
+.search button {
+  align-self: start;
+  margin-top: 1.75rem;
+}

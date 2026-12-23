@@ -5,13 +5,13 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-21T04:15:33Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: CONSTRUCTION - Unit 2 Leave web app, Code Generation (Part 1, planning)
+- **Current Stage**: CONSTRUCTION - Build and Test
 
 ## Workspace State
-- **Existing Code**: Yes, api/ (Unit 1)
+- **Existing Code**: Yes, api/ (Unit 1) and web/ (Unit 2)
 - **Programming Languages**: TypeScript
-- **Build System**: npm in api/, root Makefile, Docker Compose
-- **Project Structure**: api/ built; web/ and e2e/ not started
+- **Build System**: npm in api/ and web/, root Makefile, Docker Compose
+- **Project Structure**: api/ and web/ built; e2e/ not started
 - **Reverse Engineering Needed**: No
 - **Workspace Root**: D:\Minhaz\BS 23\hr-leave-project
 
@@ -50,9 +50,9 @@
 - [x] Unit 1 Leave API: Code Generation - EXECUTE (COMPLETED - approved 2026-12-23T03:32:44Z)
 - [x] Unit 2 Leave web app: Functional Design (approved 2026-12-23T03:51:10Z)
 - [x] Unit 2 Leave web app: NFR Requirements (approved 2026-12-23T05:07:30Z)
-- [ ] Unit 2 Leave web app: NFR Design - SKIP
-- [ ] Unit 2 Leave web app: Infrastructure Design - SKIP
-- [ ] Unit 2 Leave web app: Code Generation - EXECUTE
+- [x] Unit 2 Leave web app: NFR Design (SKIPPED - covered by Unit 1)
+- [x] Unit 2 Leave web app: Infrastructure Design (SKIPPED - covered by Unit 1)
+- [x] Unit 2 Leave web app: Code Generation - EXECUTE (COMPLETED - approved 2026-12-23T06:33:11Z)
 - [ ] Build and Test - EXECUTE
 
 ### OPERATIONS PHASE
@@ -60,6 +60,6 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: Unit 2 Leave web app, Code Generation (Part 1, planning)
-- **Next Stage**: Build and Test
-- **Status**: NFR requirements approved; writing the code generation plan
+- **Current Stage**: Build and Test
+- **Next Stage**: Operations (placeholder)
+- **Status**: Both units approved; Build and Test in progress

@@ -1,0 +1,91 @@
+:root {
+  --ink: #1b2430;
+  --ink-soft: #4d5866;
+  --paper: #ffffff;
+  --ground: #f3f4f1;
+  --line: #d5d9d6;
+  --line-strong: #77818c;
+  --accent: #1f3f7a;
+  --accent-dark: #142c58;
+  --accent-soft: #e8edf6;
+  --good: #1c6137;
+  --wait: #7a4b00;
+  --bad: #a3221c;
+  --bad-soft: #fbeeed;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --radius: 4px;
+  --target: 2.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  /* The device's own fonts; every system here has one for Bangla. */
+  font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans Bengali', 'Nirmala UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Reasons and comments keep their line breaks. */
+.saved-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tall-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 var(--space-2);
+}

@@ -66,10 +66,10 @@ cd api && npm run migrate && npm run seed && npm run start
 In a second terminal:
 
 ```bash
-cd web && VITE_API_URL=http://localhost:3000 npm run dev
+cd web && npm run dev
 ```
 
-The web app then runs at http://localhost:5173.
+The web app then runs at http://localhost:5173 and passes its calls on to the API on port 3000.
 
 ### Sign in
 
@@ -84,6 +84,12 @@ Every seed user signs in with the `SEED_USER_PASSWORD` you set.
 | jamal@acme.test | Employee, Sewing Line 5 |
 
 Try it: sign in as shirin@acme.test and apply for leave, then sign in as kamal@acme.test and approve it. Sign back in as Shirin and download the approval letter from My requests.
+
+Good to know:
+
+- The HR officer chooses each new employee's password and tells it to them. It cannot be changed later.
+- After five wrong passwords, an email address is blocked for 15 minutes.
+- The web app works in versions of Chrome, Edge, Firefox, Safari and Samsung Internet from the last 30 months, on a phone or a computer.
 
 ## Test
 
