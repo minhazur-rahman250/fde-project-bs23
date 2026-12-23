@@ -65,12 +65,12 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 5: Database (api/src/database)
 
-- [ ] 5.1 Schema for the three tables with their constraints and indexes, and the SQL migration
-- [ ] 5.2 Connection with 30-second retry, 5-second limits, transactions, and a migration lock
-- [ ] 5.3 Data access classes for users, leads and history; every read of leads takes the caller
-- [ ] 5.4 Seed data: Farhana, Karim, Sumi, leads in every step, one always Waiting, one with a Bangla name, and matching history
-- [ ] 5.5 Test helper with a fresh PGlite, and tests for the constraints, seeding twice, and the example leads
-- [ ] 5.6 Write construction/api/code/database-summary.md
+- [x] 5.1 Schema for the three tables with their constraints and indexes, and the SQL migration
+- [x] 5.2 Connection with 30-second retry, 5-second limits, transactions, and a migration lock
+- [x] 5.3 Data access classes for users, leads and history; every read of leads takes the caller
+- [x] 5.4 Seed data: Farhana, Karim, Sumi, leads in every step, one always Waiting, one with a Bangla name, and matching history
+- [x] 5.5 Test helper with a fresh PGlite, and tests for the constraints, seeding twice, and the example leads
+- [x] 5.6 Write construction/api/code/database-summary.md
 
 ### Step 6: Sign-in and access
 

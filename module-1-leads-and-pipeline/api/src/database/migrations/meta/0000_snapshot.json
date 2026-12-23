@@ -1,0 +1,447 @@
+{
+  "id": "e4bb38f7-5661-4db2-82ff-9b73c33dfca3",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.history_entries": {
+      "name": "history_entries",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "lead_id": {
+          "name": "lead_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_id": {
+          "name": "actor_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "from_step": {
+          "name": "from_step",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "to_step": {
+          "name": "to_step",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lost_reason": {
+          "name": "lost_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lost_reason_text": {
+          "name": "lost_reason_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "from_salesperson_id": {
+          "name": "from_salesperson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "to_salesperson_id": {
+          "name": "to_salesperson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "happened_at": {
+          "name": "happened_at",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "history_entries_lead": {
+          "name": "history_entries_lead",
+          "columns": [
+            {
+              "expression": "lead_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "happened_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "history_entries_lead_id_leads_id_fk": {
+          "name": "history_entries_lead_id_leads_id_fk",
+          "tableFrom": "history_entries",
+          "tableTo": "leads",
+          "columnsFrom": [
+            "lead_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "history_entries_actor_id_users_id_fk": {
+          "name": "history_entries_actor_id_users_id_fk",
+          "tableFrom": "history_entries",
+          "tableTo": "users",
+          "columnsFrom": [
+            "actor_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "history_entries_from_salesperson_id_users_id_fk": {
+          "name": "history_entries_from_salesperson_id_users_id_fk",
+          "tableFrom": "history_entries",
+          "tableTo": "users",
+          "columnsFrom": [
+            "from_salesperson_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "history_entries_to_salesperson_id_users_id_fk": {
+          "name": "history_entries_to_salesperson_id_users_id_fk",
+          "tableFrom": "history_entries",
+          "tableTo": "users",
+          "columnsFrom": [
+            "to_salesperson_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "history_entries_kind": {
+          "name": "history_entries_kind",
+          "value": "(\"history_entries\".\"kind\" = 'STEP' and \"history_entries\".\"from_step\" is not null and \"history_entries\".\"to_step\" is not null\n          and \"history_entries\".\"from_salesperson_id\" is null and \"history_entries\".\"to_salesperson_id\" is null)\n        or (\"history_entries\".\"kind\" = 'HAND_OVER' and \"history_entries\".\"from_step\" is null and \"history_entries\".\"to_step\" is null\n          and \"history_entries\".\"from_salesperson_id\" is not null and \"history_entries\".\"to_salesperson_id\" is not null)"
+        },
+        "history_entries_lost_reason": {
+          "name": "history_entries_lost_reason",
+          "value": "(\"history_entries\".\"to_step\" is not distinct from 'LOST') = (\"history_entries\".\"lost_reason\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.leads": {
+      "name": "leads",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "phone": {
+          "name": "phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "amount_taka": {
+          "name": "amount_taka",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "step": {
+          "name": "step",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'NEW'"
+        },
+        "lost_reason": {
+          "name": "lost_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lost_reason_text": {
+          "name": "lost_reason_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "salesperson_id": {
+          "name": "salesperson_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "came_in_at": {
+          "name": "came_in_at",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_touched_at": {
+          "name": "last_touched_at",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "leads_salesperson_came_in": {
+          "name": "leads_salesperson_came_in",
+          "columns": [
+            {
+              "expression": "salesperson_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "came_in_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "leads_came_in": {
+          "name": "leads_came_in",
+          "columns": [
+            {
+              "expression": "came_in_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "first"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "leads_step_index": {
+          "name": "leads_step_index",
+          "columns": [
+            {
+              "expression": "step",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "leads_salesperson_id_users_id_fk": {
+          "name": "leads_salesperson_id_users_id_fk",
+          "tableFrom": "leads",
+          "tableTo": "users",
+          "columnsFrom": [
+            "salesperson_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "leads_phone_unique": {
+          "name": "leads_phone_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "phone"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "leads_phone_standard": {
+          "name": "leads_phone_standard",
+          "value": "\"leads\".\"phone\" ~ '^01[3-9][0-9]{8}$'"
+        },
+        "leads_source": {
+          "name": "leads_source",
+          "value": "\"leads\".\"source\" in ('PHONE', 'FACEBOOK', 'WEBSITE')"
+        },
+        "leads_amount": {
+          "name": "leads_amount",
+          "value": "\"leads\".\"amount_taka\" between 1 and 999999999"
+        },
+        "leads_step": {
+          "name": "leads_step",
+          "value": "\"leads\".\"step\" in ('NEW', 'PROPOSAL_SENT', 'WON', 'LOST')"
+        },
+        "leads_lost_reason_known": {
+          "name": "leads_lost_reason_known",
+          "value": "\"leads\".\"lost_reason\" in ('TOO_EXPENSIVE', 'CHOSE_ANOTHER_SHOP', 'EVENT_CANCELLED', 'NO_ANSWER', 'OTHER')"
+        },
+        "leads_lost_reason": {
+          "name": "leads_lost_reason",
+          "value": "(\"leads\".\"step\" = 'LOST') = (\"leads\".\"lost_reason\" is not null)"
+        },
+        "leads_lost_reason_text": {
+          "name": "leads_lost_reason_text",
+          "value": "(\"leads\".\"lost_reason\" is not distinct from 'OTHER') = (\"leads\".\"lost_reason_text\" is not null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp (3) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "users_email_unique": {
+          "name": "users_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "users_role": {
+          "name": "users_role",
+          "value": "\"users\".\"role\" in ('SALESPERSON', 'OWNER')"
+        },
+        "users_email_lower_case": {
+          "name": "users_email_lower_case",
+          "value": "\"users\".\"email\" = lower(\"users\".\"email\")"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
