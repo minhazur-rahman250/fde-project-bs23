@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-23T10:37:10Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: Units Generation
+- **Current Stage**: Unit 1 API: Functional Design
 
 ## Workspace State
 - **Existing Code**: No
@@ -36,7 +36,7 @@ The user delegated the approval of every stage on 2026-12-23 (see audit.md). Wor
 - [x] User Stories (approved 2026-12-23T17:17:43Z, delegated)
 - [x] Workflow Planning (approved 2026-12-23T17:22:28Z, delegated)
 - [x] Application Design (approved 2026-12-23T17:22:55Z, delegated)
-- [ ] Units Generation
+- [x] Units Generation (approved 2026-12-23T17:22:58Z, delegated)
 
 ### CONSTRUCTION PHASE
 - [ ] Unit 1 API: Functional Design
