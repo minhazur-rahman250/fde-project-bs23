@@ -88,10 +88,10 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 8: Editing, moving and history
 
-- [ ] 8.1 PATCH /leads/{id}, POST /leads/{id}/step and GET /leads/{id}/history
-- [ ] 8.2 API tests, editing: QA-03.3, QA-08.1, QA-08.2, QA-08.3, QA-08.4, QA-08.5, QA-11.3, QA-17.2, QA-17.3
-- [ ] 8.3 API tests, moving: QA-05.6, QA-09.1, QA-09.2, QA-09.3, QA-09.4, QA-09.6, QA-09.7, QA-10.1, QA-10.2, QA-10.3, QA-10.4, QA-10.5, QA-10.6, QA-11.1, QA-11.2
-- [ ] 8.4 API tests, history: QA-12.1, QA-12.3, QA-12.4, QA-12.5, QA-17.1
+- [x] 8.1 PATCH /leads/{id}, POST /leads/{id}/step and GET /leads/{id}/history
+- [x] 8.2 API tests, editing: QA-03.3, QA-08.1, QA-08.2, QA-08.3, QA-08.4, QA-08.5, QA-11.3, QA-17.2, QA-17.3
+- [x] 8.3 API tests, moving: QA-05.6, QA-09.1, QA-09.2, QA-09.3, QA-09.4, QA-09.6, QA-09.7, QA-10.1, QA-10.2, QA-10.3, QA-10.4, QA-10.5, QA-10.6, QA-11.1, QA-11.2
+- [x] 8.4 API tests, history: QA-12.1, QA-12.3, QA-12.4, QA-12.5, QA-17.1
 
 ### Step 9: Hand-over, lists and step numbers
 
