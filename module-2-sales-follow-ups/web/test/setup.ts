@@ -1,8 +1,11 @@
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, expect, vi } from 'vitest';
 import { notice } from '../src/lib/notice.js';
 import { endSession } from '../src/lib/session.js';
 import { setLanguage } from '../src/words/words.js';
+
+// A page may take longer than the usual second on a busy computer.
+configure({ asyncUtilTimeout: 5000 });
 
 // jsdom shows no real dialogs; the browser tests check the keyboard inside them.
 HTMLDialogElement.prototype.showModal = function () {

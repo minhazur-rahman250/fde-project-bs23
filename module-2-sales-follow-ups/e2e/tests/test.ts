@@ -111,10 +111,17 @@ export const test = base.extend<{ shop: Shop }, { server: TestServer }>({
   },
 });
 
-/** WCAG 2.2 A and AA, as far as a program can tell. */
+/**
+ * WCAG 2.2 A and AA, as far as a program can tell. The screen is made as high as the page, because
+ * the scan takes a link that is just scrolled under the menu for one that is too small to press.
+ */
 export async function expectAccessible(page: Page): Promise<void> {
   const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+  const screen = page.viewportSize()!;
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.setViewportSize({ ...screen, height: Math.max(screen.height, height) });
   const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze();
+  await page.setViewportSize(screen);
   expect(violations.map(({ id, nodes }) => [id, ...nodes.map(({ html }) => html)])).toEqual([]);
 }
 
