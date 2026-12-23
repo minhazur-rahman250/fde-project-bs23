@@ -113,7 +113,7 @@ B) The manager gives new times for the clashing calls as part of the hand-over
 C) The hand-over goes through and the clashes are marked for Jamil to fix
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 11
 Who can plan, move, finish or cancel a call?
@@ -122,7 +122,7 @@ A) Only the lead's salesperson; the manager views and hands over (recommended)
 B) The lead's salesperson, and the manager on any lead
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 12
 Is a reason needed when a call is moved to another date?
@@ -131,7 +131,7 @@ A) No, it is optional (recommended)
 B) Yes, it is required
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 13
 What is 'this week' in the manager's numbers?
@@ -141,7 +141,7 @@ B) Saturday to Friday, Dhaka time
 C) Monday to Sunday, Dhaka time
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 14
 Sumi finished calls on a lead that then went to Jamil. Who is credited with them in the numbers?
@@ -150,7 +150,7 @@ A) Sumi, who did them (recommended)
 B) Jamil, who has the lead now
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 15
 How are user accounts managed?
@@ -159,7 +159,7 @@ A) Seeded accounts only (recommended: the brief asks for no user screen)
 B) The manager can add and deactivate salespeople in the app
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A & B
 
 ## Question: Security Extensions
 Should security extension rules be enforced for this project?
@@ -168,7 +168,7 @@ A) Yes — enforce all SECURITY rules as blocking constraints (recommended for p
 B) No — skip all SECURITY rules (suitable for PoCs, prototypes, and experimental projects)
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question: Property-Based Testing Extension
 Should property-based testing (PBT) rules be enforced for this project?
@@ -178,4 +178,4 @@ B) Partial — enforce PBT rules only for pure functions and serialization round
 C) No — skip all PBT rules (suitable for simple CRUD applications, UI-only projects, or thin integration layers with no significant business logic)
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
