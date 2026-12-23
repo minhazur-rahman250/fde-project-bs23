@@ -48,9 +48,9 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 3: Talking to the API, and the session
 
-- [ ] 3.1 Typed client with the token, one error shape, and a test that the types are up to date
-- [ ] 3.2 Session, return address, drafts and notice
-- [ ] 3.3 Unit tests: where the token is kept, a 401, no connection, no repeated save
+- [x] 3.1 Typed client with the token, one error shape, and a test that the types are up to date
+- [x] 3.2 Session, return address, drafts and notice
+- [x] 3.3 Unit tests: where the token is kept, a 401, no connection, no repeated save
 
 ### Step 4: Shared parts and look
 
