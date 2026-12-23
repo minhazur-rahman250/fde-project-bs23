@@ -54,9 +54,9 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 4: Shared parts and look
 
-- [ ] 4.1 Colours, spacing and type in one file; buttons, fields with errors, dialog, step and Waiting marks
-- [ ] 4.2 Layout, addresses, page headings, loading, faults, and the page for an unknown address
-- [ ] 4.3 Unit tests: errors tied to fields, notices announced, the dialog's keyboard, names that hold HTML
+- [x] 4.1 Colours, spacing and type in one file; buttons, fields with errors, dialog, step and Waiting marks
+- [x] 4.2 Layout, addresses, page headings, loading, faults, and the page for an unknown address
+- [x] 4.3 Unit tests: errors tied to fields, notices announced, the dialog's keyboard, names that hold HTML
 
 ### Step 5: Pages
 
