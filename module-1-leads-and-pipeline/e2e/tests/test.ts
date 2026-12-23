@@ -97,13 +97,19 @@ export const test = base.extend<{ shop: Shop }, { server: TestServer }>({
       await use(server);
       await server.stop();
     },
-    { scope: 'worker' },
+    // Creating the database happens once per group of tests, and is slow on a busy computer.
+    { scope: 'worker', timeout: 120_000 },
   ],
   shop: async ({ page, server }, use) => {
     await server.reset();
+    const written: string[] = [];
+    page.on('console', (message) => written.push(message.text()));
+    page.on('pageerror', (error) => written.push(error.message));
     const shop = new Shop(page, server);
     await shop.setTime('2026-12-09 10:00');
     await use(shop);
+    // Browsers note every refused request themselves; the app must write nothing.
+    expect(written.filter((text) => !text.startsWith('Failed to load resource'))).toEqual([]);
   },
 });
 
