@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Navigate } from 'react-router';
 import { ApiError, signIn } from '../api/client.js';
 import { TextField } from '../components/fields.js';
@@ -98,7 +98,7 @@ export function SignInPage() {
 function CodeField({ code, onChange }: { code: string; onChange: (code: string) => void }) {
   const { t } = useWords();
   const place = useRef<HTMLDivElement>(null);
-  useEffect(() => place.current?.querySelector('input')?.focus(), []);
+  useLayoutEffect(() => place.current?.querySelector('input')?.focus(), []);
   return (
     <div role="status" ref={place}>
       <TextField

@@ -64,3 +64,15 @@ test('switches the language and remembers it', async ({ page, shop }) => {
     await expectAccessible(page);
   }
 });
+
+test('moves the keyboard to a new page before anyone can type', async ({ page, shop }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      if (!document.querySelector('[data-testid=sign-in-email]')) return;
+      observer.disconnect();
+      document.documentElement.dataset.keyboardAt = document.activeElement?.tagName;
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await shop.open('/sign-in');
+  await expect(page.locator('html')).toHaveAttribute('data-keyboard-at', 'H1');
+});

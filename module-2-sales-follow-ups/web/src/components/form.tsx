@@ -1,4 +1,4 @@
-import { useEffect, useRef, type FormEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import type { ApiError } from '../api/client.js';
 import { Refused } from './parts.js';
 
@@ -20,7 +20,7 @@ interface Props {
 export function Form(props: Props) {
   const { id, error, sending, submitLabel, onSubmit, children, help, leave } = props;
   const form = useRef<HTMLFormElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (error) form.current?.querySelector<HTMLElement>('[aria-invalid]')?.focus();
   }, [error]);
   const submit = (event: FormEvent) => {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ApiError } from '../api/client.js';
 import type { Clash } from '../api/types.js';
@@ -10,7 +10,8 @@ import { BackIcon } from './icons.js';
 export function PageHeading({ children }: { children: string }) {
   const { t } = useWords();
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus(), []);
+  // Before the page is drawn: later, it could take the keyboard from someone who already types.
+  useLayoutEffect(() => heading.current?.focus(), []);
   return (
     <>
       <title>{`${children} - ${t('app')}`}</title>
