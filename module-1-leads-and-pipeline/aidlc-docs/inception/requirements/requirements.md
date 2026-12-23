@@ -104,6 +104,7 @@ The owner wants every enquiry in one place, one person in charge of each, and a 
 |---|---|---|
 | FR-24 | Users sign in with email and password and receive a JWT bearer token | Q5 A |
 | FR-25 | Accounts are seeded; there is no screen to manage users | Q17 A |
+| FR-29 | After 5 wrong sign-ins for one email within 15 minutes, more tries for it are refused until the 15 minutes pass. Added on 2026-12-23 during NFR Requirements | API NFR plan Q7 A |
 
 ## 5. Business rules
 

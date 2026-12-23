@@ -75,6 +75,7 @@ Every requirement is verified by test.
 | SR-01 | WHEN a user signs in with a correct email and password, the system shall return a bearer token and the user's role | FR-24 |
 | SR-02 | IF the email or password is wrong, THEN the system shall answer 401 without saying which | FR-24 |
 | SR-03 | IF a request has no valid token, THEN the system shall answer 401 | FR-24, FR-25 |
+| SR-41 | IF 5 wrong sign-ins for one email arrive within 15 minutes, THEN the system shall answer 429 to every further try for that email until 15 minutes after the first of them | FR-29 |
 | SR-04 | IF a salesperson asks for a lead that is not theirs, THEN the system shall answer 404, exactly as for a lead that does not exist | FR-16 |
 
 ### Recording and editing leads
@@ -150,6 +151,7 @@ Every requirement is verified by test.
 | 404 | The lead does not exist, or is not the user's |
 | 409 | The phone is already saved, the step change is not allowed, the lead is closed, or it has changed since it was opened |
 | 422 | One or more fields are missing or not valid; each is named |
+| 429 | Too many wrong sign-ins for one email |
 
 For one request, the checks run in this order: 401, 403, 404, 422, 409.
 
@@ -194,3 +196,4 @@ Each requirement is covered by the acceptance criteria in user-stories.md and th
 | 1.0 | 2026-12-23 | First version, approved at the User Stories gate |
 | 1.1 | 2026-12-23 | Added SR-38, approved with the Application Design plan |
 | 1.2 | 2026-12-23 | Added SR-39 and SR-40, approved with the API functional design plan |
+| 1.3 | 2026-12-23 | Added SR-41, approved with the API NFR plan |

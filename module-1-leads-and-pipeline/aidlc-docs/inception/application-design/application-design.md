@@ -131,7 +131,7 @@ GET /leads takes `q`, `step`, `waiting`, `salespersonId` (owner only), `page` an
 
 | Field | Meaning |
 |---|---|
-| statusCode | 401, 403, 404, 409 or 422 |
+| statusCode | 401, 403, 404, 409, 422 or 429 |
 | code | A fixed word, such as PHONE_SAVED, STEP_NOT_ALLOWED, LEAD_CLOSED, LEAD_CHANGED or INVALID_FIELDS |
 | message | Plain words for the user |
 | fields | For 422, and for a phone already saved: each field and what is wrong with it |

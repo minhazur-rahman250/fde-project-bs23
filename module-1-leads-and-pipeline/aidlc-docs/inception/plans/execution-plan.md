@@ -117,7 +117,7 @@ Text alternative: Workspace Detection, Requirements Analysis and User Stories ar
   - **Rationale**: Unit 1 covers the containers and settings of all parts
 - [ ] Unit 2 Code Generation - EXECUTE (ALWAYS)
 - [ ] Build and Test - EXECUTE (ALWAYS)
-  - **Rationale**: Runs all 109 checkpoints with one command, with coverage, from a fresh copy
+  - **Rationale**: Runs all 110 checkpoints with one command, with coverage, from a fresh copy
 
 ### OPERATIONS PHASE
 - [ ] Operations - PLACEHOLDER
@@ -131,7 +131,7 @@ Text alternative: Workspace Detection, Requirements Analysis and User Stories ar
 - **Primary Goal**: One record and one salesperson for each customer, and a true view of the money expected
 - **Key Deliverables**: api/, web/, e2e/, OpenAPI file, migrations and seed data, Docker Compose file, README.md, SUBMISSION.md
 - **Quality Gates**:
-  - All 109 checkpoints pass under their test names, with one command on a fresh copy
+  - All 110 checkpoints pass under their test names, with one command on a fresh copy
   - The linter reports no errors, and each part writes a coverage report
   - No package has a known high or critical vulnerability
   - The OpenAPI file matches every endpoint

@@ -19,7 +19,7 @@ BMAD agent: Product Owner (Sofia)
 
 | Story | Epic | Persona | Title | Requirements | Criteria |
 |---|---|---|---|---|---|
-| US-01 | E01 Accounts and access | P2 Karim | Sign in | FR-24, FR-25; SR-01 to SR-03; QR-01 | 6 |
+| US-01 | E01 Accounts and access | P2 Karim | Sign in | FR-24, FR-25, FR-29; SR-01 to SR-03, SR-41; QR-01 | 7 |
 | US-02 | E01 Accounts and access | P2 Karim | Owner's actions stay with the owner | FR-12; SR-34; QR-02 | 3 |
 | US-03 | E01 Accounts and access | P3 Sumi | My leads are private | FR-16; SR-04; QR-02 | 5 |
 | US-04 | E02 Recording leads | P2 Karim | Save an enquiry | FR-01 to FR-03; SR-05 to SR-07 | 5 |
@@ -40,7 +40,7 @@ BMAD agent: Product Owner (Sofia)
 | US-19 | E05 Owner's pipeline view and hand-over | P1 Farhana | See the money at each step | FR-19, FR-20; SR-36, SR-37; QR-08 | 5 |
 | US-20 | E05 Owner's pipeline view and hand-over | P3 Sumi | See my own numbers | FR-20; SR-37 | 2 |
 
-Total: 20 stories, 109 criteria.
+Total: 20 stories, 110 criteria.
 
 ## E01 — Accounts and access
 
@@ -48,7 +48,7 @@ Total: 20 stories, 109 criteria.
 
 As a salesperson, I want to sign in with my email and password, so that only staff can see our customers.
 
-**Persona:** P2 Karim. **Requirements:** FR-24, FR-25; SR-01 to SR-03; QR-01.
+**Persona:** P2 Karim. **Requirements:** FR-24, FR-25, FR-29; SR-01 to SR-03, SR-41; QR-01.
 
 **Acceptance criteria**
 
@@ -58,6 +58,7 @@ As a salesperson, I want to sign in with my email and password, so that only sta
 - **AC-01.4** — **Given** the sign-in form, **when** it is sent with no email, **then** the answer is 422 naming email.
 - **AC-01.5** — **Given** no bearer token, **when** the lead list is asked for, **then** the answer is 401 and no lead is returned.
 - **AC-01.6** — **Given** any seeded account, **when** its stored password is read from the database, **then** it is a slow, salted hash and not the password.
+- **AC-01.7** — **Given** 5 wrong passwords were sent for karim@acme.test since 10:00, **when** the right password is sent at 10:14, and again at 10:16, **then** the first answer is 429 with no token and the second is 200.
 
 ### US-02 — Owner's actions stay with the owner
 
@@ -373,6 +374,7 @@ As a salesperson, I want to see the numbers for my own leads, so that I know wha
 | FR-26 | US-08 |
 | FR-27 | US-05, US-13 |
 | FR-28 | US-16 |
+| FR-29 | US-01 |
 | INC-1 | US-03, US-05 |
 | INC-2 | US-19 |
 

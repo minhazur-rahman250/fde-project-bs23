@@ -19,9 +19,9 @@ BMAD agent: Test Architect (Murat)
 |---|---|---|
 | Unit | No database or network | 11 |
 | Unit (property-based) | Many generated inputs; the seed is printed on failure | 3 |
-| API | The running API with a test database | 84 |
+| API | The running API with a test database | 85 |
 | UI | A real browser, with Playwright | 11 |
-| Total | | 109 |
+| Total | | 110 |
 
 ## Highest risks
 
@@ -43,6 +43,7 @@ BMAD agent: Test Architect (Murat)
 | QA-01.4 | US-01 | API | Given the sign-in form, when it is sent with no email, then the answer is 422 naming email | the answer is 401 or 500, or email is not named | refuses sign-in without an email |
 | QA-01.5 | US-01 | API | Given no bearer token, when the lead list is asked for, then the answer is 401 and no lead is returned | any lead is returned | refuses requests without a token |
 | QA-01.6 | US-01 | API | Given any seeded account, when its stored password is read from the database, then it is a slow, salted hash and not the password | the stored value contains the password | stores passwords only as hashes |
+| QA-01.7 | US-01 | API | Given 5 wrong passwords were sent for karim@acme.test since 10:00, when the right password is sent at 10:14, and again at 10:16, then the first answer is 429 with no token and the second is 200 | a token is returned at 10:14, or refused at 10:16 | blocks sign-in for 15 minutes after five wrong tries |
 | QA-02.1 | US-02 | API | Given Karim is signed in and Rina's lead is his, when he asks to hand it over to Sumi, then the answer is 403 and the lead stays his | the lead changes hands | refuses a hand-over by a salesperson |
 | QA-02.2 | US-02 | API | Given Karim is signed in, when he saves a lead and names Sumi as its salesperson, then the answer is 422 naming the salesperson field and nothing is saved | a lead is saved for Sumi | refuses a salesperson assigning a lead to someone else |
 | QA-02.3 | US-02 | UI | Given Karim is signed in, when he opens one of his leads, then no hand-over action is shown | a hand-over action is shown | hides the hand-over action from a salesperson |

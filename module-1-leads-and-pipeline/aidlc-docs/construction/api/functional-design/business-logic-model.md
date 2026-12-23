@@ -7,9 +7,10 @@ The checks named here, their order and their messages are in business-rules.md. 
 ## Sign in
 
 1. Check that email and password are given.
-2. Find the user by email in lower case.
-3. Compare the password with the stored hash. When no user is found, compare with a dummy hash, so both cases take about the same time.
-4. On success, return a token, the user's name and role. Otherwise answer WRONG_SIGN_IN.
+2. If this email already has 5 wrong tries in its 15 minutes, answer TOO_MANY_TRIES.
+3. Find the user by email in lower case.
+4. Compare the password with the stored hash. When no user is found, compare with a dummy hash, so both cases take about the same time.
+5. On success, clear the count and return a token, the user's name and role. Otherwise count the try and answer WRONG_SIGN_IN.
 
 ## Save a lead
 

@@ -4,7 +4,7 @@ Every story needs the API to enforce it. Unit 2 adds the page that shows it. A c
 
 | Story | Epic | Title | Unit 1 checkpoints | Unit 2 page | Unit 2 checkpoints |
 |---|---|---|---|---|---|
-| US-01 | E01 | Sign in | 6 | Sign in | None |
+| US-01 | E01 | Sign in | 7 | Sign in | None |
 | US-02 | E01 | Owner's actions stay with the owner | 2 | Lead (no hand-over for a salesperson) | QA-02.3 |
 | US-03 | E01 | My leads are private | 5 | None: hidden leads never reach the web app | None |
 | US-04 | E02 | Save an enquiry | 4 | New lead | QA-04.5 |
@@ -24,7 +24,7 @@ Every story needs the API to enforce it. Unit 2 adds the page that shows it. A c
 | US-18 | E05 | Hand a lead to someone else | 4 | Lead (hand-over) | QA-18.5 |
 | US-19 | E05 | See the money at each step | 3 | Leads (step totals) | QA-19.3, QA-19.5 |
 | US-20 | E05 | See my own numbers | 2 | Leads (step totals) | None |
-| Total | | 20 stories | 97 | | 12 |
+| Total | | 20 stories | 98 | | 12 |
 
 A Unit 1 number is how many of that story's checkpoints are not listed under Unit 2.
 
@@ -38,5 +38,5 @@ A Unit 1 number is how many of that story's checkpoints are not listed under Uni
 
 ## Check
 
-- All 20 stories and all 109 checkpoints are assigned.
+- All 20 stories and all 110 checkpoints are assigned.
 - Unit 1 depends on nothing in Unit 2.

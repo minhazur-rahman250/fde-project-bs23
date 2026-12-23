@@ -33,6 +33,13 @@ Fields that an endpoint does not know are ignored, so a step sent with an edit c
 | 0171100000 | Not valid: 10 digits |
 | (01711) 000000 | Not valid: brackets |
 
+## Wrong sign-ins (SR-41)
+
+- Wrong tries are counted for each email, whether or not an account has it, so the answer never shows which emails exist.
+- The 15 minutes start at the first wrong try. After the 5th, every try for that email answers 429, even with the right password, until those 15 minutes pass. The count then starts again.
+- A correct sign-in before the 5th wrong try clears the count.
+- A form with a missing email or password answers 422 and is not counted.
+
 ## Lead access (SR-04)
 
 | Role | May see |
@@ -113,6 +120,7 @@ The owner may filter the list by salespersonId. For a salesperson that filter is
 | Status | Code | Message |
 |---|---|---|
 | 401 | WRONG_SIGN_IN | Email or password is wrong |
+| 429 | TOO_MANY_TRIES | Too many wrong tries. Try again in 15 minutes. |
 | 401 | NOT_SIGNED_IN | Sign in to continue. |
 | 403 | OWNER_ONLY | Only the owner can do this. |
 | 404 | LEAD_NOT_FOUND | This lead was not found. |
