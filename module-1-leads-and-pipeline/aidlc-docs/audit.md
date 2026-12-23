@@ -320,3 +320,11 @@
 
 ---
 
+## Unit 1 API - Code Generation Step 1 Proofs
+**Timestamp**: 2026-12-23T13:00:48Z
+**User Input**: "(none)"
+**AI Response**: "Proof A passed: a NestJS 12 app and a fast-check 5 test run in Jest's ES module mode. Proof B passed on PGlite: row lock, lock limit setting and Bangla search in one Unicode form. That a limit really ends a slow query is still to be shown on real PostgreSQL, in Step 11."
+**Context**: CONSTRUCTION - Unit 1 API, Code Generation Step 1.
+
+---
+

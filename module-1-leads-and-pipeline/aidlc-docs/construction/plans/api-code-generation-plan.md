@@ -37,10 +37,10 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 1: Project setup and early proofs
 
-- [ ] 1.1 Create api/package.json and package-lock.json with exact versions, strict TypeScript, Jest, ESLint, Prettier and jscpd settings, and complete .gitignore and .dockerignore
-- [ ] 1.2 Proof A: a small NestJS app and a fast-check test pass in Jest
-- [ ] 1.3 Proof B: on PGlite, a migration, a row lock, a time limit on queries, and Bangla text search in one Unicode form all work
-- [ ] 1.4 Record both results in audit.md. If either fails, stop and ask
+- [x] 1.1 Create api/package.json and package-lock.json with exact versions, strict TypeScript, Jest, ESLint, Prettier and jscpd settings, and complete .gitignore and .dockerignore
+- [x] 1.2 Proof A: a small NestJS app and a fast-check test pass in Jest
+- [x] 1.3 Proof B: on PGlite, a migration, a row lock, a time limit on queries, and Bangla text search in one Unicode form all work
+- [x] 1.4 Record both results in audit.md. If either fails, stop and ask
 
 ### Step 2: Business rules (api/src/domain)
 

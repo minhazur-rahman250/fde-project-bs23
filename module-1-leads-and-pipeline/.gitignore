@@ -10,3 +10,9 @@ node_modules/
 .gemini/
 .agents/
 skills-lock.json
+dist/
+coverage/
+test-results/
+playwright-report/
+*.dump
+*.log
