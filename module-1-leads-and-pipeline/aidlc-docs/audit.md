@@ -440,3 +440,19 @@
 
 ---
 
+## Unit 2 Web App - Code Generation Approval Received
+**Timestamp**: 2026-12-23T15:36:16Z
+**User Input**: "yes, approve and start Build and Test"
+**AI Response**: "Web app approved. Starting Build and Test, with temporary Docker containers and invented leads on this computer."
+**Context**: CONSTRUCTION - Unit 2 Web App, Code Generation complete.
+
+---
+
+## Build and Test Stage
+**Timestamp**: 2026-12-23T16:06:28Z
+**User Input**: "(none yet)"
+**AI Response**: "Build succeeded and all tests pass. API: 33 ms one at a time and 86 ms with 20 people, against 300 ms. First page: 3.3 seconds at first, a miss; after changes the middle of 9 visits is 2.75 seconds, and one visit took 3.02. Crash restarts, kept data, backup and restore, headers and logs checked. Added the missing console check of N2-14. Files: build-instructions.md, unit-test-instructions.md, integration-test-instructions.md, performance-test-instructions.md, build-and-test-summary.md. Property-Based Testing (Partial): compliant. Security Baseline: not enabled. Waiting for the user's review."
+**Context**: CONSTRUCTION - Build and Test (await approval).
+
+---
+
