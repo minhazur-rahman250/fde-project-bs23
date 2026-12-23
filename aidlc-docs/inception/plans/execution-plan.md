@@ -127,23 +127,23 @@ Phase 3: OPERATIONS
 - [x] Requirements Analysis (COMPLETED)
 - [x] User Stories (COMPLETED)
 - [x] Workflow Planning (IN PROGRESS)
-- [ ] Application Design - EXECUTE
+- [x] Application Design - EXECUTE
   - **Rationale**: New components and services are needed (auth, requests, approvals, balances, letters, HR administration), and the instructions paper requires the architecture diagram and the ERD in inception/application-design/ before any code
-- [ ] Units Generation - EXECUTE
+- [x] Units Generation - EXECUTE
   - **Rationale**: Two deployable parts (api/ and web/) with their own stacks, tests and coverage reports; the order and the seam between them (the REST contract) must be fixed before construction
 
 ### CONSTRUCTION PHASE
-- [ ] Functional Design - EXECUTE (both units)
+- [x] Functional Design - EXECUTE (both units)
   - **Rationale**: Unit 1 has dense business logic (working days, year split, balance holds, overlap, state machine, approval routing, letter fields). Unit 2 needs its screen flows, form states, errors and empty states defined
-- [ ] NFR Requirements - EXECUTE (both units)
+- [x] NFR Requirements - EXECUTE (both units)
   - **Rationale**: Library choices are still open and carry risk: ORM and migrations, password hashing, PDF library that shapes Bangla, property-based testing library, logging with redaction (Unit 1); accessibility, phone layout and UI test setup (Unit 2)
-- [ ] NFR Design - EXECUTE for Unit 1, SKIP for Unit 2
+- [x] NFR Design - EXECUTE for Unit 1, SKIP for Unit 2
   - **Rationale**: Unit 1 needs patterns for transactions and row locks, the error model, scope checks, log redaction and an injected clock. Unit 2 has no NFR patterns beyond what its functional design and NFR requirements cover
-- [ ] Infrastructure Design - EXECUTE for Unit 1, SKIP for Unit 2
+- [x] Infrastructure Design - EXECUTE for Unit 1, SKIP for Unit 2
   - **Rationale**: docker compose, Dockerfiles, .dockerignore files, .env.example and the PostgreSQL service are designed once, in Unit 1, covering every service. No cloud resources are needed
-- [ ] Code Generation - EXECUTE (ALWAYS)
+- [x] Code Generation - EXECUTE (ALWAYS)
   - **Rationale**: Implementation planning and code generation needed
-- [ ] Build and Test - EXECUTE (ALWAYS)
+- [x] Build and Test - EXECUTE (ALWAYS)
   - **Rationale**: Build, test and verification needed: Makefile test target, coverage per part, lint, Playwright UI tests in e2e/
 
 ### OPERATIONS PHASE
