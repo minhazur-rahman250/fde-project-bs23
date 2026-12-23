@@ -6,16 +6,16 @@ Scope: what each screen shows and does, technology-agnostic. Libraries, testing 
 
 ## Execution checklist
 
-- [ ] 1. domain-entities.md: the data the screens hold (session, form drafts, lists with their filters) and how API values are shown (dates, times, statuses, names)
-- [ ] 2. business-rules.md: every screen rule with an ID and the criteria that test it
-  - [ ] 2a. Session, roles and navigation
-  - [ ] 2b. Apply form and live preview (one year, two years, not enough days)
-  - [ ] 2c. Errors: beside the field (422), beside the action (409), missing record (404), no connection
-  - [ ] 2d. Lists: paging, filters, sort, and the message of every empty list
-  - [ ] 2e. Keyboard, focus, labels and the 360-pixel phone layout
-- [ ] 3. business-logic-model.md: each flow step by step (sign in, apply, cancel, download a letter, decide, manage leave types, employees and teams, search)
-- [ ] 4. frontend-components.md: component hierarchy, props and state, interaction flows, form checks, and the endpoints each component calls
-- [ ] 5. Validate: all 9 criteria are traceable, every story has its screen, and every label and message matches user-stories.md and Unit 1
+- [x] 1. domain-entities.md: the data the screens hold (session, form drafts, lists with their filters) and how API values are shown (dates, times, statuses, names)
+- [x] 2. business-rules.md: every screen rule with an ID and the criteria that test it
+  - [x] 2a. Session, roles and navigation
+  - [x] 2b. Apply form and live preview (one year, two years, not enough days)
+  - [x] 2c. Errors: beside the field (422), beside the action (409), missing record (404), no connection
+  - [x] 2d. Lists: paging, filters, sort, and the message of every empty list
+  - [x] 2e. Keyboard, focus, labels and the 360-pixel phone layout
+- [x] 3. business-logic-model.md: each flow step by step (sign in, apply, cancel, download a letter, decide, manage leave types, employees and teams, search)
+- [x] 4. frontend-components.md: component hierarchy, props and state, interaction flows, form checks, and the endpoints each component calls
+- [x] 5. Validate: all 9 criteria are traceable, every story has its screen, and every label and message matches user-stories.md and Unit 1
 
 ## Already decided, so not asked
 

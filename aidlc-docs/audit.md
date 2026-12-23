@@ -434,3 +434,19 @@
 **Context**: CONSTRUCTION - Unit 2 Leave web app - Functional Design, Steps 5 and 6.
 
 ---
+
+## Construction - Unit 1 Leave API - Functional Design Written, Approval Prompt
+**Timestamp**: 2026-12-23T03:45:53Z
+**User Input**: "(none - generation per approved plan)"
+**AI Response**: "Wrote domain-entities.md, business-rules.md, business-logic-model.md and frontend-components.md in construction/leave-web-app/functional-design/. A script checked that all 9 UI criteria are traced, all 28 stories have a screen, every rule reference exists and every endpoint is in docs/api/openapi.yaml. One Unit 1 change is needed (Q7 A): an optional year on GET /leave-types. One known limit goes in the README (Q6 A): passwords cannot be changed. Name searches stay out of the page address because they hold personal data. Presented the standard 2-option completion message."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Code Generation, Unit 2 Leave web app - Functional Design, Steps 6 to 8.
+
+---
+
+## Construction - Unit 2 Leave web app - Functional Design Approved
+**Timestamp**: 2026-12-23T03:51:10Z
+**User Input**: "Continue to next stage"
+**AI Response**: "Functional design approved. Committing and pushing it to main, then starting NFR Requirements for Unit 2."
+**Context**: CONSTRUCTION - Unit 2 Leave web app - Functional Design approval; NFR Requirements start.
+
+---
