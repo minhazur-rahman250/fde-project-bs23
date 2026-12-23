@@ -69,11 +69,14 @@ Sources: leave-api-nfr-requirements-plan.md (answers Q1 to Q11), leave-api-nfr-r
 
 | SRS | Covered by |
 |---|---|
-| QR-01 to QR-03 (speed, paging) | NFR-API-02 to NFR-API-05 |
-| QR-04 to QR-06 (security, secrets, logs) | NFR-API-10 to NFR-API-19 |
-| QR-07 to QR-08 (time zone, Bangla) | NFR-API-23, NFR-API-24 |
-| QR-09 to QR-10b (tests, coverage, lint) | NFR-API-25 to NFR-API-31 |
-| CR-01, CR-02 (instructions paper) | NFR-API-13, NFR-API-19, NFR-API-22, NFR-API-26 to NFR-API-30 |
+| QR-01 (password hashes) | NFR-API-10 |
+| QR-02 (logs) | NFR-API-14 |
+| QR-03 (no stack trace) | NFR-API-15 |
+| QR-04 (transactions) | NFR-API-20 |
+| QR-05 (UTC and Dhaka dates) | NFR-API-23 |
+| QR-06a to QR-09 (web app) | Unit 2; NFR-API-32 gives the field messages |
+| QR-10a, QR-10b (coverage, lint) | NFR-API-27, NFR-API-29 |
+| CR-01, CR-02 (secrets, vulnerabilities) | NFR-API-13, NFR-API-19 |
 
 ## Risks and early proof
 

@@ -450,3 +450,35 @@
 **Context**: CONSTRUCTION - Unit 2 Leave web app - Functional Design approval; NFR Requirements start.
 
 ---
+
+## Construction - Unit 1 Leave API - NFR Requirements Plan and Questions
+**Timestamp**: 2026-12-23T03:51:42Z
+**User Input**: "(none - generation per approved plan)"
+**AI Response**: "Committed the approved functional design and pushed it to main. Created aidlc-docs/construction/plans/leave-web-app-nfr-requirements-plan.md with 7 questions: styling, data loading, test tool, browsers, first-page speed, Bangla font on screens, coverage floor. Recorded two library conflicts as risks: openapi-typescript accepts only TypeScript 5, and eslint-plugin-jsx-a11y does not list ESLint 10. Waiting for the answers."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Code Generation, Unit 2 Leave web app - NFR Requirements, Steps 1 to 4.
+
+---
+
+## Construction - Unit 2 Leave web app - NFR Requirements Answers
+**Timestamp**: 2026-12-23T05:03:44Z
+**User Input**: "all recommended"
+**AI Response**: "Recorded 1 A, 2 A, 3 A, 4 A, 5 A, 6 A, 7 A. All are clear, so no follow-up questions. Testing the two library conflicts, then writing the NFR requirements and tech stack decisions."
+**Context**: CONSTRUCTION - Unit 2 Leave web app - NFR Requirements, Steps 5 and 6.
+
+---
+
+## Construction - Unit 1 Leave API - NFR Requirements Written, Approval Prompt
+**Timestamp**: 2026-12-23T05:05:40Z
+**User Input**: "(none - generation per approved plan)"
+**AI Response**: "Wrote nfr-requirements.md (32 requirements) and tech-stack-decisions.md in construction/leave-web-app/nfr-requirements/. Tried the chosen libraries together in a scratch folder: types from docs/api/openapi.yaml, build (111 KB after gzip), a component test, lint and the audit all worked with TypeScript 6.0.3 and ESLint 10.17, using two npm overrides. Found that the "Traceability to srs.md" table in Unit 1's nfr-requirements.md names the wrong QR numbers; not changed, reported to the user. Presented the standard 2-option completion message."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Code Generation, Unit 2 Leave web app - NFR Requirements, Steps 6 to 8.
+
+---
+
+## Construction - Unit 2 Leave web app - NFR Requirements Approved
+**Timestamp**: 2026-12-23T05:07:30Z
+**User Input**: "CONTINUE TO NEXT stage"
+**AI Response**: "NFR requirements approved. Corrected the srs.md traceability table in Unit 1's nfr-requirements.md, committing and pushing to main, then planning Code Generation for Unit 2."
+**Context**: CONSTRUCTION - Unit 2 Leave web app - NFR Requirements approval; Code Generation Part 1 (Planning) start.
+
+---

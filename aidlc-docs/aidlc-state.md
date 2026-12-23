@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-21T04:15:33Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: CONSTRUCTION - Unit 2 Leave web app, NFR Requirements (starting)
+- **Current Stage**: CONSTRUCTION - Unit 2 Leave web app, Code Generation (Part 1, planning)
 
 ## Workspace State
 - **Existing Code**: Yes, api/ (Unit 1)
@@ -49,7 +49,7 @@
 - [x] Unit 1 Leave API: Infrastructure Design (approved 2026-12-22T17:55:58Z)
 - [x] Unit 1 Leave API: Code Generation - EXECUTE (COMPLETED - approved 2026-12-23T03:32:44Z)
 - [x] Unit 2 Leave web app: Functional Design (approved 2026-12-23T03:51:10Z)
-- [ ] Unit 2 Leave web app: NFR Requirements - EXECUTE
+- [x] Unit 2 Leave web app: NFR Requirements (approved 2026-12-23T05:07:30Z)
 - [ ] Unit 2 Leave web app: NFR Design - SKIP
 - [ ] Unit 2 Leave web app: Infrastructure Design - SKIP
 - [ ] Unit 2 Leave web app: Code Generation - EXECUTE
@@ -60,6 +60,6 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: Unit 2 Leave web app, NFR Requirements (starting)
-- **Next Stage**: Unit 2 Leave web app, Code Generation
-- **Status**: Functional design approved; starting NFR Requirements
+- **Current Stage**: Unit 2 Leave web app, Code Generation (Part 1, planning)
+- **Next Stage**: Build and Test
+- **Status**: NFR requirements approved; writing the code generation plan
