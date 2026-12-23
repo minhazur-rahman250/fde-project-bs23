@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Navigate } from 'react-router';
-import { ApiError } from '../api/client.js';
-import { signIn } from '../api/queries.js';
+import { ApiError, signIn } from '../api/client.js';
 import { TextField } from '../components/fields.js';
 import { ErrorMessage, PageHeading } from '../components/parts.js';
 import { hasExpired, session, startSession } from '../lib/session.js';

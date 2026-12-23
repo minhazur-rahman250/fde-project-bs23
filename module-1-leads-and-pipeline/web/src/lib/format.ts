@@ -1,19 +1,14 @@
 const BANGLA_ZERO = '০'.charCodeAt(0);
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 
-const southAsian = new Intl.NumberFormat('en-IN');
-const dhaka = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Dhaka',
-  hourCycle: 'h23',
-  year: 'numeric',
-  month: 'numeric',
-  day: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-});
+/** Bangladesh is 6 hours ahead of UTC all year. */
+const DHAKA_OFFSET = 6 * 60 * 60 * 1000;
+
+// The browser's own Intl formatters take a fifth of a second to start on a slow phone.
 
 /** Whole taka, such as ৳ 1,40,000. */
-export const formatTaka = (amount: number): string => `৳ ${southAsian.format(amount)}`;
+export const formatTaka = (amount: number): string =>
+  `৳ ${String(amount).replace(/\B(?=(\d\d)*\d{3}$)/g, ',')}`;
 
 /** The number typed in a form, or null when the text is not a whole number. */
 export function readAmount(typed: string): number | null {
@@ -24,12 +19,13 @@ export function readAmount(typed: string): number | null {
 }
 
 function inDhaka(time: string | Date) {
-  const parts = dhaka.formatToParts(new Date(time));
-  const part = (type: string) => parts.find((found) => found.type === type)!.value;
+  // The moment moved by the offset, so that its UTC parts read as Dhaka's. A wrong time throws.
+  const [date, clock] = new Date(new Date(time).getTime() + DHAKA_OFFSET).toISOString().split('T');
+  const [year, month, day] = date!.split('-');
   return {
-    year: part('year'),
-    day: `${Number(part('day'))} ${MONTHS[Number(part('month')) - 1]}`,
-    clock: `${part('hour')}:${part('minute')}`,
+    year,
+    day: `${Number(day)} ${MONTHS[Number(month) - 1]}`,
+    clock: clock!.slice(0, 5),
   };
 }
 

@@ -8,7 +8,6 @@ import {
 } from '@tanstack/react-query';
 import { useRef } from 'react';
 import type { ListView } from '../lib/list-view.js';
-import { session } from '../lib/session.js';
 import { ApiError, call } from './client.js';
 import type { LeadEdit, Move, NewLead } from './types.js';
 
@@ -16,19 +15,13 @@ import type { LeadEdit, Move, NewLead } from './types.js';
 const mayRetry = (failures: number, error: Error): boolean =>
   failures < 1 && !(error instanceof ApiError && error.status >= 400 && error.status < 500);
 
-export function createQueryClient(): QueryClient {
-  const queries = new QueryClient({
+export const createQueryClient = (): QueryClient =>
+  new QueryClient({
     defaultOptions: {
       queries: { retry: mayRetry, retryDelay: 500, networkMode: 'always' },
       mutations: { retry: false, networkMode: 'always' },
     },
   });
-  // What one person loaded must not wait for the next one.
-  session.subscribe(() => {
-    if (!session.get()) queries.clear();
-  });
-  return queries;
-}
 
 const inPath = (id: string) => ({ params: { path: { id } } });
 
@@ -109,6 +102,3 @@ export const useHandOver = (id: string) =>
   useChange((salespersonId: string) =>
     call((api) => api.POST('/leads/{id}/hand-over', { ...inPath(id), body: { salespersonId } })),
   );
-
-export const signIn = (email: string, password: string) =>
-  call((api) => api.POST('/auth/login', { body: { email, password } }));

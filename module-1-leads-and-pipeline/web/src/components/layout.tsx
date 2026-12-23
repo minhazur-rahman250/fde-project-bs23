@@ -1,9 +1,10 @@
-import { Component, useEffect, type ReactNode } from 'react';
+import { useEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import type { User } from '../api/types.js';
 import { notice } from '../lib/notice.js';
 import { signOut } from '../lib/session.js';
 import { useStore } from '../lib/store.js';
+import { Faults } from './faults.js';
 
 /** The frame around every page after sign-in. */
 export function Layout({ user }: { user: User }) {
@@ -36,23 +37,4 @@ export function Layout({ user }: { user: User }) {
       </main>
     </>
   );
-}
-
-/** Shows a way back instead of a blank page when a page has a fault. */
-export class Faults extends Component<{ children: ReactNode }, { failed: boolean }> {
-  override state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  override render() {
-    if (!this.state.failed) return this.props.children;
-    return (
-      <div className="message error" role="alert">
-        <p>Something went wrong on this page.</p>
-        <a href="/">Go to the leads</a>
-      </div>
-    );
-  }
 }

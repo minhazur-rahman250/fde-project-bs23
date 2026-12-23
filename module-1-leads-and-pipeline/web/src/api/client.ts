@@ -58,3 +58,6 @@ export async function call<T>(send: (api: typeof client) => Promise<Answer<T>>):
   if (!isErrorAnswer(error)) throw new ApiError(status, 'NO_ANSWER', NO_ANSWER);
   throw new ApiError(status, error.code, error.message, error.fields, error.leadId);
 }
+
+export const signIn = (email: string, password: string) =>
+  call((api) => api.POST('/auth/login', { body: { email, password } }));

@@ -1,7 +1,6 @@
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { createQueryClient } from '../src/api/queries.js';
 import type { HistoryEntry, Lead, SignedIn, StepTotal } from '../src/api/types.js';
 import { App } from '../src/app.js';
 import { startSession } from '../src/lib/session.js';
@@ -123,6 +122,6 @@ export function fakeApi(replies: Record<string, Reply>) {
 export function open(address: string, signedIn: SignedIn | null = karim) {
   if (signedIn) startSession(signedIn);
   window.history.replaceState(null, '', address);
-  render(<App queries={createQueryClient()} />);
+  render(<App />);
   return userEvent.setup();
 }

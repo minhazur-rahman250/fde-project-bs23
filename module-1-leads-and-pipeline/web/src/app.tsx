@@ -1,42 +1,38 @@
-import { QueryClientProvider, type QueryClient } from '@tanstack/react-query';
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router';
-import { Faults, Layout } from './components/layout.js';
-import { PageHeading } from './components/parts.js';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { Faults } from './components/faults.js';
+import { Loading } from './components/parts.js';
 import { session } from './lib/session.js';
 import { useStore } from './lib/store.js';
-import { EditLeadPage } from './pages/edit-lead-page.js';
-import { LeadPage } from './pages/lead-page.js';
-import { LeadsPage } from './pages/leads-page.js';
-import { NewLeadPage } from './pages/new-lead-page.js';
 import { SignInPage } from './pages/sign-in-page.js';
+
+// Loaded apart, so that a first visit on a slow phone gets the sign-in page sooner.
+const loadPages = () => import('./signed-in-pages.js');
+const SignedInPages = lazy(loadPages);
+
+function SignIn() {
+  // Fetched while the person types. If this fails, signing in tries it again.
+  useEffect(() => void loadPages().catch(() => undefined), []);
+  return <SignInPage />;
+}
 
 function SignedInOnly() {
   const current = useStore(session);
-  return current ? <Layout user={current.user} /> : <Navigate to="/sign-in" replace />;
+  if (!current) return <Navigate to="/sign-in" replace />;
+  return (
+    <Suspense fallback={<Loading />}>
+      <SignedInPages key={current.token} user={current.user} />
+    </Suspense>
+  );
 }
 
-const UnknownPage = () => (
-  <>
-    <PageHeading>This page was not found.</PageHeading>
-    <Link to="/">Go to the leads</Link>
-  </>
-);
-
-export const App = ({ queries }: { queries: QueryClient }) => (
+export const App = () => (
   <Faults>
-    <QueryClientProvider client={queries}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/sign-in" element={<SignInPage />} />
-          <Route element={<SignedInOnly />}>
-            <Route index element={<LeadsPage />} />
-            <Route path="/leads/new" element={<NewLeadPage />} />
-            <Route path="/leads/:id" element={<LeadPage />} />
-            <Route path="/leads/:id/edit" element={<EditLeadPage />} />
-            <Route path="*" element={<UnknownPage />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </QueryClientProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/sign-in" element={<SignIn />} />
+        <Route path="*" element={<SignedInOnly />} />
+      </Routes>
+    </BrowserRouter>
   </Faults>
 );
