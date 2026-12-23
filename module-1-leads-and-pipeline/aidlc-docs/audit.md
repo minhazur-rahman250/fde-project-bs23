@@ -240,3 +240,35 @@
 
 ---
 
+## Unit 1 API - NFR Design Plan Questions Issued
+**Timestamp**: 2026-12-23T12:29:12Z
+**User Input**: "(none yet)"
+**AI Response**: "Wrote api-nfr-design-plan.md with 4 questions. Asked the user to answer them and approve the plan before the NFR design is generated."
+**Context**: CONSTRUCTION - Unit 1 API, NFR Design, Step 5 gate (await answers).
+
+---
+
+## Unit 1 API - NFR Design Answers Received and Documents Generated
+**Timestamp**: 2026-12-23T12:34:28Z
+**User Input**: "yes"
+**AI Response**: "Recorded A for Questions 1 to 4. No ambiguities found. Wrote nfr-design-patterns.md and logical-components.md. No approved rule changed."
+**Context**: CONSTRUCTION - Unit 1 API, NFR Design, Steps 5 and 6.
+
+---
+
+## Unit 1 API - NFR Design Approval Requested
+**Timestamp**: 2026-12-23T12:34:28Z
+**User Input**: "(none yet)"
+**AI Response**: "Asked the user to request changes or continue to Infrastructure Design. PBT compliance: PBT-07 and PBT-08 have a design (shared generators, printed seeds, shrinking on) and are due at Code Generation; PBT-09 compliant; PBT-02 and PBT-03 N/A at this stage. Security Baseline is disabled."
+**Context**: CONSTRUCTION - Unit 1 API, NFR Design, Step 8 gate (await approval).
+
+---
+
+## Unit 1 API - NFR Design Approval Received
+**Timestamp**: 2026-12-23T12:35:49Z
+**User Input**: "yes, commit push and continue"
+**AI Response**: "NFR design approved. Committing and pushing to crm-project, then starting Infrastructure Design for Unit 1."
+**Context**: CONSTRUCTION - Unit 1 API, NFR Design complete.
+
+---
+
