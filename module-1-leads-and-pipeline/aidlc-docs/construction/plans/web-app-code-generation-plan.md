@@ -60,11 +60,11 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 5: Pages
 
-- [ ] 5.1 Sign in
-- [ ] 5.2 Leads: step totals, search, filters, list, pages and empty states
-- [ ] 5.3 New lead and Edit lead, with one form
-- [ ] 5.4 Lead: details, moving, Lost reason, hand-over and history
-- [ ] 5.5 Unit tests for each page, with good and refused answers
+- [x] 5.1 Sign in
+- [x] 5.2 Leads: step totals, search, filters, list, pages and empty states
+- [x] 5.3 New lead and Edit lead, with one form
+- [x] 5.4 Lead: details, moving, Lost reason, hand-over and history
+- [x] 5.5 Unit tests for each page, with good and refused answers
 
 ### Step 6: Browser tests of the checkpoints (e2e/)
 
