@@ -96,3 +96,51 @@
 
 ---
 
+## Workflow Planning - Approval Requested
+**Timestamp**: 2026-12-23T12:01:21Z
+**User Input**: "(none yet)"
+**AI Response**: "Committed and pushed the approved work to crm-project (37806f5). Wrote execution-plan.md: 11 stages left, two proposed units (API, web app), Unit 2 NFR Design and Infrastructure Design skipped. Asked the user to request changes, add skipped stages, or approve and continue to Application Design."
+**Context**: INCEPTION - Workflow Planning, Step 9 gate (await approval).
+
+---
+
+## Workflow Planning - Approval
+**Timestamp**: 2026-12-23T12:04:40Z
+**User Input**: "APPROVE & CONTINUE"
+**AI Response**: "Execution plan approved. Marked Workflow Planning complete and started Application Design."
+**Context**: INCEPTION - Workflow Planning complete, with 11 stages to execute.
+
+---
+
+## Application Design - Plan Questions Issued
+**Timestamp**: 2026-12-23T12:04:40Z
+**User Input**: "(none yet)"
+**AI Response**: "Wrote application-design-plan.md with 7 questions. Asked the user to answer them and approve the plan before any design document is generated."
+**Context**: INCEPTION - Application Design, Step 6 gate (await answers).
+
+---
+
+## Application Design - Answers Received and Documents Generated
+**Timestamp**: 2026-12-23T12:10:00Z
+**User Input**: "approve the design plan with the recommended answers"
+**AI Response**: "Recorded A for Questions 1 to 7. No ambiguities found. Added the edit-conflict rule from Question 5 to the approved documents as FR-26, SR-38, AC-08.5 and QA-08.5, and refreshed the Excel copies. There are now 105 criteria. Wrote components.md, component-methods.md, services.md, component-dependency.md and application-design.md with the architecture diagram, ERD, REST resource map and pages. Checked that US-01 to US-20 each have an endpoint and that every Mermaid diagram parses."
+**Context**: INCEPTION - Application Design, Steps 7 to 10.
+
+---
+
+## Application Design - Approval Requested
+**Timestamp**: 2026-12-23T12:10:00Z
+**User Input**: "(none yet)"
+**AI Response**: "Asked the user to review the application design and to request changes or approve and continue to Units Generation."
+**Context**: INCEPTION - Application Design, Step 13 gate (await approval). PBT compliance: N/A at this stage.
+
+---
+
+## Application Design - Approval Received
+**Timestamp**: 2026-12-23T12:11:16Z
+**User Input**: "APPROVE & cONTINUE"
+**AI Response**: "Application design approved. Committing and pushing it to crm-project, then starting Units Generation."
+**Context**: INCEPTION - Application Design complete.
+
+---
+

@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-23T10:37:10Z
 - **Current Phase**: INCEPTION
-- **Current Stage**: Workflow Planning
+- **Current Stage**: Units Generation
 
 ## Workspace State
 - **Existing Code**: No
@@ -24,6 +24,11 @@
 | Security Baseline | No | Requirements Analysis |
 | Property-Based Testing | Partial (enforced: PBT-02, PBT-03, PBT-07, PBT-08, PBT-09; others advisory) | Requirements Analysis |
 
+## Execution Plan Summary
+- **Stages Left After Planning**: 11
+- **Stages to Execute**: Application Design; Units Generation; Unit 1 (API) Functional Design, NFR Requirements, NFR Design, Infrastructure Design, Code Generation; Unit 2 (web app) Functional Design, NFR Requirements, Code Generation; Build and Test
+- **Stages to Skip**: Reverse Engineering (no code existed); Unit 2 NFR Design and Infrastructure Design (covered by Unit 1)
+
 ## Stage Progress
 
 ### INCEPTION PHASE
@@ -31,4 +36,22 @@
 - [x] Reverse Engineering (SKIPPED - Greenfield)
 - [x] Requirements Analysis (approved 2026-12-23T11:41:05Z)
 - [x] User Stories (approved 2026-12-23T12:00:32Z)
-- [ ] Workflow Planning
+- [x] Workflow Planning (approved 2026-12-23T12:04:40Z)
+- [x] Application Design (approved 2026-12-23T12:11:16Z)
+- [ ] Units Generation - EXECUTE
+
+### CONSTRUCTION PHASE
+- [ ] Unit 1 API: Functional Design - EXECUTE
+- [ ] Unit 1 API: NFR Requirements - EXECUTE
+- [ ] Unit 1 API: NFR Design - EXECUTE
+- [ ] Unit 1 API: Infrastructure Design - EXECUTE
+- [ ] Unit 1 API: Code Generation - EXECUTE
+- [ ] Unit 2 Web app: Functional Design - EXECUTE
+- [ ] Unit 2 Web app: NFR Requirements - EXECUTE
+- [ ] Unit 2 Web app: NFR Design - SKIP
+- [ ] Unit 2 Web app: Infrastructure Design - SKIP
+- [ ] Unit 2 Web app: Code Generation - EXECUTE
+- [ ] Build and Test - EXECUTE
+
+### OPERATIONS PHASE
+- [ ] Operations - PLACEHOLDER
