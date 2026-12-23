@@ -95,13 +95,13 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 9: Hand-over, lists and step numbers
 
-- [ ] 9.1 POST /leads/{id}/hand-over, GET /leads and GET /pipeline
-- [ ] 9.2 API tests, hand-over: QA-02.1, QA-18.1, QA-18.2, QA-18.3, QA-18.4
-- [ ] 9.3 API tests, search: QA-13.1, QA-13.2, QA-13.3, QA-13.4, QA-13.5, QA-13.6, QA-13.7, QA-13.8
-- [ ] 9.4 API tests, lists: QA-03.4, QA-03.5, QA-14.1, QA-14.2, QA-14.3, QA-14.4, QA-15.9
-- [ ] 9.5 API tests, Waiting: QA-15.4, QA-15.5, QA-15.6, QA-15.7
-- [ ] 9.6 API tests, numbers: QA-19.1, QA-19.2, QA-20.1, QA-20.2
-- [ ] 9.7 QA-05.7 and QA-09.6 also run on real PostgreSQL when TEST_DATABASE_URL is set, and are run that way once
+- [x] 9.1 POST /leads/{id}/hand-over, GET /leads and GET /pipeline
+- [x] 9.2 API tests, hand-over: QA-02.1, QA-18.1, QA-18.2, QA-18.3, QA-18.4
+- [x] 9.3 API tests, search: QA-13.1, QA-13.2, QA-13.3, QA-13.4, QA-13.5, QA-13.6, QA-13.7, QA-13.8
+- [x] 9.4 API tests, lists: QA-03.4, QA-03.5, QA-14.1, QA-14.2, QA-14.3, QA-14.4, QA-15.9
+- [x] 9.5 API tests, Waiting: QA-15.4, QA-15.5, QA-15.6, QA-15.7
+- [x] 9.6 API tests, numbers: QA-19.1, QA-19.2, QA-20.1, QA-20.2
+- [x] 9.7 QA-05.7 and QA-09.6 also run on real PostgreSQL when TEST_DATABASE_URL is set, and are run that way once
 
 ### Step 10: API contract and health
 
