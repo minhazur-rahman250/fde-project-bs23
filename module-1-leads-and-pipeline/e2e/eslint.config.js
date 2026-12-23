@@ -11,6 +11,10 @@ export default tseslint.config(
     languageOptions: {
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
     },
-    rules: { complexity: ['error', 15] },
+    rules: {
+      complexity: ['error', 15],
+      // Playwright asks for an empty pattern when a fixture uses no other fixture.
+      'no-empty-pattern': ['error', { allowObjectPatternsAsParameters: true }],
+    },
   },
 );

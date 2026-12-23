@@ -68,16 +68,16 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 6: Browser tests of the checkpoints (e2e/)
 
-- [ ] 6.1 The test server, and helpers to sign in, set the clock and add leads
-- [ ] 6.2 Saving and forms: QA-04.5, QA-07.6
-- [ ] 6.3 One lead: QA-02.3, QA-09.8, QA-11.4, QA-12.2, QA-18.5
-- [ ] 6.4 The leads page: QA-14.5, QA-14.6, QA-15.10, QA-19.5
+- [x] 6.1 The test server, and helpers to sign in, set the clock and add leads
+- [x] 6.2 Saving and forms: QA-04.5, QA-07.6
+- [x] 6.3 One lead: QA-02.3, QA-09.8, QA-11.4, QA-12.2, QA-18.5
+- [x] 6.4 The leads page: QA-14.5, QA-14.6, QA-15.10, QA-19.5
 
 ### Step 7: Extra browser tests
 
-- [ ] 7.1 The eight flows in frontend-components.md
-- [ ] 7.2 Every page at 360 pixels, and axe on every page, dialog and form error
-- [ ] 7.3 The six main flows in Firefox and WebKit
+- [x] 7.1 The eight flows in frontend-components.md
+- [x] 7.2 Every page at 360 pixels, and axe on every page, dialog and form error
+- [x] 7.3 The six main flows in Firefox and WebKit
 
 ### Step 8: Running it
 
