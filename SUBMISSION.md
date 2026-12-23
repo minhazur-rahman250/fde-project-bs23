@@ -7,7 +7,7 @@ Fill this in, commit it, and send your repo link to the trainer. The trainer cop
 | | |
 |---|---|
 | Name | Md Minhazur Rahman |
-| Repo | https://github.com/minhazur-rahman250/hr-leave-project (public) |
+| Repo | https://github.com/minhazur-rahman250/fde-project-bs23 (public) |
 | Project | project-1 |
 | Track | code |
 | Stack | NestJS API in api/, React in web/, UI tests in e2e/ |
@@ -18,7 +18,8 @@ Keep two spaces of indentation. Use `stack` for one app at the repo root, or `pa
 
 ```yaml
   - name: Md Minhazur Rahman
-    repo: minhazur-rahman250/hr-leave-project
+    repo: minhazur-rahman250/fde-project-bs23
+    ref: hr-project
     project: project-1
     track: code
     parts:

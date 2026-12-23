@@ -24,8 +24,8 @@ The API contract is in `docs/api/openapi.yaml`, and Swagger UI is served by the 
 You need either Docker with Docker Compose, or Node.js 24 or later for running without Docker (PostgreSQL 16 then comes from the compose `db` container or your own install). The `make` targets need GNU make; on Windows install it with `winget install ezwinports.make`, or use the npm commands shown below.
 
 ```bash
-git clone https://github.com/minhazur-rahman250/hr-leave-project.git
-cd hr-leave-project
+git clone -b hr-project https://github.com/minhazur-rahman250/fde-project-bs23.git
+cd fde-project-bs23
 cp .env.example .env
 ```
 
