@@ -49,6 +49,7 @@ Every setting is read from the environment. `.env.example` lists them all with p
 | LOG_LEVEL | api | info | |
 | VITE_API_URL | web build | /api | The native web dev server uses http://localhost:3000 |
 | PUPPETEER_EXECUTABLE_PATH | api image only | Not in .env.example | Set in the Dockerfile to /usr/bin/chromium; the native run uses the browser Puppeteer downloads |
+| CHROMIUM_SANDBOX | api image and CI | Not in .env.example | "off" where the Chromium sandbox cannot run (see below); on by default |
 
 ## Test-only behaviour
 

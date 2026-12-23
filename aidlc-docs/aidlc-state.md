@@ -5,15 +5,15 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-21T04:15:33Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: CONSTRUCTION - Unit 1 Leave API, Infrastructure Design (artifacts generated, awaiting approval)
+- **Current Stage**: CONSTRUCTION - Unit 2 Leave web app, Functional Design (starting)
 
 ## Workspace State
-- **Existing Code**: No
-- **Programming Languages**: None yet
-- **Build System**: None yet
-- **Project Structure**: Empty (starter files and documentation templates only)
+- **Existing Code**: Yes, api/ (Unit 1)
+- **Programming Languages**: TypeScript
+- **Build System**: npm in api/, root Makefile, Docker Compose
+- **Project Structure**: api/ built; web/ and e2e/ not started
 - **Reverse Engineering Needed**: No
-- **Workspace Root**: D:\BS 23\forward deployed engineer\acme-leave\hr-leave-project
+- **Workspace Root**: D:\Minhaz\BS 23\hr-leave-project
 
 ## Code Location Rules
 - **Application Code**: Workspace root (NEVER in aidlc-docs/)
@@ -46,8 +46,8 @@
 - [x] Unit 1 Leave API: Functional Design (approved 2026-12-22T06:58:06Z)
 - [x] Unit 1 Leave API: NFR Requirements (approved 2026-12-22T08:10:30Z)
 - [x] Unit 1 Leave API: NFR Design (approved 2026-12-22T09:00:55Z)
-- [ ] Unit 1 Leave API: Infrastructure Design - EXECUTE (IN PROGRESS - artifacts generated, awaiting approval)
-- [ ] Unit 1 Leave API: Code Generation - EXECUTE
+- [x] Unit 1 Leave API: Infrastructure Design (approved 2026-12-22T17:55:58Z)
+- [x] Unit 1 Leave API: Code Generation - EXECUTE (COMPLETED - approved 2026-12-23T03:32:44Z)
 - [ ] Unit 2 Leave web app: Functional Design - EXECUTE
 - [ ] Unit 2 Leave web app: NFR Requirements - EXECUTE
 - [ ] Unit 2 Leave web app: NFR Design - SKIP
@@ -60,6 +60,6 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: Unit 1 Leave API, Infrastructure Design (awaiting approval)
-- **Next Stage**: Unit 1 Leave API, Code Generation
-- **Status**: Waiting for approval of aidlc-docs/construction/leave-api/infrastructure-design/ and aidlc-docs/construction/shared-infrastructure.md
+- **Current Stage**: Unit 2 Leave web app, Functional Design (starting)
+- **Next Stage**: Unit 2 Leave web app, NFR Requirements
+- **Status**: Unit 1 approved; starting Unit 2 Functional Design

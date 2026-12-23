@@ -5,7 +5,7 @@
 | Area | Choice | Current line | Reason | Source |
 |---|---|---|---|---|
 | Runtime | Node.js 24 LTS | 24.x | Active LTS line; Docker image node:24-slim; package.json engines ">=24" | Q3 A |
-| Language | TypeScript, strict mode | 7.x, else 5.x | Types shared with the generated OpenAPI file and the web client | Requirements Q1 |
+| Language | TypeScript, strict mode | 6.0.x | Types shared with the generated OpenAPI file and the web client; 7.x is not yet accepted by ts-jest and typescript-eslint (code generation plan D-1) | Requirements Q1 |
 | Framework | NestJS | 12.x | Modules match the feature-module design; built-in validation pipes, guards and OpenAPI | Requirements Q1 |
 | Database | PostgreSQL 16 | 16 | Row locks, transactions, UTF-8 text; image postgres:16 | Requirements Q3 |
 | Database toolkit | Drizzle ORM and drizzle-kit | 0.45.x and 0.31.x | SQL-like typed queries, "for update" row locks, SQL migration files; runs on both PostgreSQL (node-postgres driver) and PGlite | Clarification B |

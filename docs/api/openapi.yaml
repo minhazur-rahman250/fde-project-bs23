@@ -1,0 +1,1579 @@
+openapi: 3.0.0
+paths:
+  /health:
+    get:
+      operationId: health
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                example:
+                  status: ok
+        "503":
+          description: ""
+          content:
+            application/json:
+              schema:
+                example:
+                  status: unavailable
+      summary: Whether the database answers
+      tags:
+        - Health
+  /auth/login:
+    post:
+      operationId: signIn
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignInDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignInView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      summary: Sign in with email and password
+      tags:
+        - Sign-in
+  /me:
+    get:
+      operationId: me
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignedInUserView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: The signed-in person
+      tags:
+        - Sign-in
+  /employees:
+    get:
+      operationId: searchEmployees
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: integer
+        - name: page_size
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            type: integer
+        - name: q
+          required: false
+          in: query
+          description: Part of the name
+          schema:
+            maxLength: 100
+            example: শিরিন
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployeePage"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Search employees by name, in Bangla or English
+      tags:
+        - Employees
+    post:
+      operationId: createEmployee
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEmployeeDto"
+      responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployeeView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: Conflicts with what is saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Add an employee
+      tags:
+        - Employees
+  /employees/{id}:
+    patch:
+      operationId: updateEmployee
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateEmployeeDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployeeView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: Missing, or outside what the caller may see
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: Conflicts with what is saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Edit an employee or move them to another team
+      tags:
+        - Employees
+  /teams:
+    get:
+      operationId: listTeams
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TeamView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: All teams with their line managers
+      tags:
+        - Teams
+    post:
+      operationId: createTeam
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTeamDto"
+      responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: Conflicts with what is saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Add a team; its line manager moves into it
+      tags:
+        - Teams
+  /teams/{id}:
+    patch:
+      operationId: updateTeam
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTeamDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: Missing, or outside what the caller may see
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: Conflicts with what is saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Rename a team or give it another line manager
+      tags:
+        - Teams
+  /leave-types:
+    get:
+      operationId: listLeaveTypes
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaveTypeView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Leave types with this year's yearly days
+      tags:
+        - Leave types
+    post:
+      operationId: createLeaveType
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLeaveTypeDto"
+      responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveTypeView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: Conflicts with what is saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Add a leave type
+      tags:
+        - Leave types
+  /leave-types/{id}/entitlements/{year}:
+    put:
+      operationId: setYearlyDays
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: number
+        - name: year
+          required: true
+          in: path
+          schema:
+            example: 2027
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/YearlyDaysDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveTypeView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: Missing, or outside what the caller may see
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: Conflicts with what is saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Set the yearly days of a leave type for this year or the next
+      tags:
+        - Leave types
+  /me/balances:
+    get:
+      operationId: myBalances
+      parameters:
+        - name: year
+          required: false
+          in: query
+          description: This year if left out
+          schema:
+            example: 2027
+            type: integer
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BalanceView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: My balances for a year
+      tags:
+        - Balances
+  /employees/{id}/balances:
+    get:
+      operationId: employeeBalances
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: number
+        - name: year
+          required: false
+          in: query
+          description: This year if left out
+          schema:
+            example: 2027
+            type: integer
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BalanceView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: Missing, or outside what the caller may see
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: An employee's balances, for their line manager and HR
+      tags:
+        - Balances
+  /leave-requests/preview:
+    post:
+      operationId: previewLeaveRequest
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PreviewDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PreviewView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Working days and days left for some dates; saves nothing
+      tags:
+        - Leave requests
+  /leave-requests:
+    post:
+      operationId: createLeaveRequest
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLeaveRequestDto"
+      responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveRequestView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: Conflicts with what is saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Apply for leave
+      tags:
+        - Leave requests
+    get:
+      operationId: listLeaveRequests
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: integer
+        - name: page_size
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            type: integer
+        - name: status
+          required: false
+          in: query
+          schema:
+            type: string
+            enum:
+              - pending
+              - approved
+              - rejected
+              - cancelled
+        - name: leave_type_id
+          required: false
+          in: query
+          schema:
+            type: integer
+        - name: from
+          required: false
+          in: query
+          description: Requests with a day on or after this
+          schema:
+            format: date
+            type: string
+        - name: to
+          required: false
+          in: query
+          description: Requests with a day on or before this
+          schema:
+            format: date
+            type: string
+        - name: sort
+          required: false
+          in: query
+          schema:
+            default: -created_at
+            type: string
+            enum:
+              - start_date
+              - -start_date
+              - created_at
+              - -created_at
+        - name: mine
+          required: false
+          in: query
+          description: true gives only my own
+          schema:
+            type: string
+            enum:
+              - "true"
+              - "false"
+        - name: q
+          required: false
+          in: query
+          description: Part of the employee name
+          schema:
+            maxLength: 100
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveRequestPage"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: "Requests the caller may see: own, own team, or all for HR"
+      tags:
+        - Leave requests
+  /leave-requests/{id}:
+    get:
+      operationId: getLeaveRequest
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: number
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveRequestView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: Missing, or outside what the caller may see
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: One request
+      tags:
+        - Leave requests
+  /leave-requests/{id}/cancel:
+    post:
+      operationId: cancelLeaveRequest
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: number
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveRequestView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: Missing, or outside what the caller may see
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: Conflicts with what is saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Cancel my pending request
+      tags:
+        - Leave requests
+  /approvals:
+    get:
+      operationId: listApprovals
+      parameters:
+        - name: page
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: integer
+        - name: page_size
+          required: false
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            type: integer
+        - name: status
+          required: false
+          in: query
+          schema:
+            type: string
+            enum:
+              - pending
+              - approved
+              - rejected
+              - cancelled
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveRequestPage"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Requests the caller decides, pending first
+      tags:
+        - Approvals
+  /leave-requests/{id}/approve:
+    post:
+      operationId: approveLeaveRequest
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApproveDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveRequestView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: Missing, or outside what the caller may see
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: Conflicts with what is saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Approve a request, with an optional comment
+      tags:
+        - Approvals
+  /leave-requests/{id}/reject:
+    post:
+      operationId: rejectLeaveRequest
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RejectDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveRequestView"
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: The role is not allowed to do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: Missing, or outside what the caller may see
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: Conflicts with what is saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Reject a request with a comment
+      tags:
+        - Approvals
+  /leave-requests/{id}/letter:
+    get:
+      operationId: downloadLetter
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: number
+      responses:
+        "200":
+          description: ""
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "401":
+          description: Not signed in, or the sign-in has expired
+          content:
+            application/pdf:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: Missing, or outside what the caller may see
+          content:
+            application/pdf:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/pdf:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: The approval letter as a PDF
+      tags:
+        - Letters
+info:
+  title: Acme Textiles Leave API
+  description: Dates are YYYY-MM-DD in Asia/Dhaka; times are UTC. The weekend is
+    Friday and Saturday.
+  version: 1.0.0
+  contact: {}
+tags: []
+servers: []
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    SignInDto:
+      type: object
+      properties:
+        email:
+          type: string
+          example: shirin@acme.test
+        password:
+          type: string
+          example: the seed password from .env
+      required:
+        - email
+        - password
+    SignedInUserView:
+      type: object
+      properties:
+        id:
+          type: number
+          example: 4
+        name:
+          type: string
+          example: শিরিন আক্তার
+        role:
+          type: string
+          enum: &a1
+            - employee
+            - line_manager
+            - hr_officer
+      required:
+        - id
+        - name
+        - role
+    SignInView:
+      type: object
+      properties:
+        token:
+          type: string
+          description: Bearer token, valid for 8 hours
+        user:
+          $ref: "#/components/schemas/SignedInUserView"
+      required:
+        - token
+        - user
+    FieldErrorView:
+      type: object
+      properties:
+        field:
+          type: string
+          example: end_date
+        message:
+          type: string
+          example: Enter an end date.
+      required:
+        - field
+        - message
+    ErrorView:
+      type: object
+      properties:
+        statusCode:
+          type: number
+          example: 422
+        message:
+          type: string
+          example: Some fields need attention.
+        errors:
+          description: Every bad field, for 422 only
+          type: array
+          items:
+            $ref: "#/components/schemas/FieldErrorView"
+      required:
+        - statusCode
+        - message
+    NamedView:
+      type: object
+      properties:
+        id:
+          type: number
+          example: 1
+        name:
+          type: string
+          example: Sewing Line 3
+      required:
+        - id
+        - name
+    EmployeeView:
+      type: object
+      properties:
+        id:
+          type: number
+          example: 5
+        name:
+          type: string
+          example: রুবেল মিয়া
+        email:
+          type: string
+          example: rubel@acme.test
+        role:
+          type: string
+          enum: *a1
+        team:
+          nullable: true
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/NamedView"
+      required:
+        - id
+        - name
+        - email
+        - role
+        - team
+    EmployeePage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/EmployeeView"
+        page:
+          type: number
+          example: 1
+        page_size:
+          type: number
+          example: 20
+        total:
+          type: number
+          example: 1
+      required:
+        - items
+        - page
+        - page_size
+        - total
+    CreateEmployeeDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: রুবেল মিয়া
+          maxLength: 100
+        email:
+          type: string
+          example: rubel@acme.test
+        password:
+          type: string
+          minLength: 8
+          maxLength: 72
+        role:
+          type: string
+          enum: *a1
+        team_id:
+          type: integer
+          nullable: true
+          example: 1
+          description: Needed for employees and line managers; none for the HR officer
+      required:
+        - name
+        - email
+        - password
+        - role
+    UpdateEmployeeDto:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        email:
+          type: string
+        role:
+          type: string
+          enum: *a1
+        team_id:
+          type: integer
+          nullable: true
+    TeamView:
+      type: object
+      properties:
+        id:
+          type: number
+          example: 1
+        name:
+          type: string
+          example: Sewing Line 3
+        manager:
+          $ref: "#/components/schemas/NamedView"
+      required:
+        - id
+        - name
+        - manager
+    CreateTeamDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Sewing Line 7
+          maxLength: 50
+        manager_user_id:
+          type: number
+          example: 2
+          description: A line manager who leads no other team
+      required:
+        - name
+        - manager_user_id
+    UpdateTeamDto:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 50
+        manager_user_id:
+          type: integer
+    LeaveTypeView:
+      type: object
+      properties:
+        id:
+          type: number
+          example: 1
+        name:
+          type: string
+          example: Casual
+        year:
+          type: number
+          example: 2026
+        yearly_days:
+          type: number
+          example: 10
+      required:
+        - id
+        - name
+        - year
+        - yearly_days
+    CreateLeaveTypeDto:
+      type: object
+      properties:
+        yearly_days:
+          type: integer
+          example: 12
+          minimum: 0
+          maximum: 366
+        name:
+          type: string
+          example: Maternity
+          maxLength: 50
+      required:
+        - yearly_days
+        - name
+    YearlyDaysDto:
+      type: object
+      properties:
+        yearly_days:
+          type: integer
+          example: 12
+          minimum: 0
+          maximum: 366
+      required:
+        - yearly_days
+    BalanceView:
+      type: object
+      properties:
+        leave_type:
+          example:
+            id: 1
+            name: Casual
+          allOf:
+            - $ref: "#/components/schemas/NamedView"
+        year:
+          type: number
+          example: 2027
+        yearly_days:
+          type: number
+          example: 10
+        approved:
+          type: number
+          example: 3
+        pending:
+          type: number
+          example: 2
+        balance:
+          type: number
+          example: 7
+          description: Yearly days minus approved days
+        available:
+          type: number
+          example: 5
+          description: Balance minus pending days
+      required:
+        - leave_type
+        - year
+        - yearly_days
+        - approved
+        - pending
+        - balance
+        - available
+    PreviewDto:
+      type: object
+      properties:
+        leave_type_id:
+          type: number
+          example: 1
+        start_date:
+          type: string
+          example: 2027-01-07
+          format: date
+        end_date:
+          type: string
+          example: 2027-01-11
+          format: date
+      required:
+        - leave_type_id
+        - start_date
+        - end_date
+    PreviewPartView:
+      type: object
+      properties:
+        year:
+          type: number
+          example: 2027
+        working_days:
+          type: number
+          example: 3
+        available_before:
+          type: number
+          example: 10
+        available_after:
+          type: number
+          example: 7
+          description: Below zero when there are not enough days
+      required:
+        - year
+        - working_days
+        - available_before
+        - available_after
+    PreviewView:
+      type: object
+      properties:
+        working_days:
+          type: number
+          example: 3
+        parts:
+          type: array
+          items:
+            $ref: "#/components/schemas/PreviewPartView"
+      required:
+        - working_days
+        - parts
+    CreateLeaveRequestDto:
+      type: object
+      properties:
+        leave_type_id:
+          type: number
+          example: 1
+        start_date:
+          type: string
+          example: 2027-01-07
+          format: date
+        end_date:
+          type: string
+          example: 2027-01-11
+          format: date
+        reason:
+          type: string
+          example: বোনের বিয়ে
+          maxLength: 500
+      required:
+        - leave_type_id
+        - start_date
+        - end_date
+        - reason
+    YearPartView:
+      type: object
+      properties:
+        year:
+          type: number
+          example: 2027
+        working_days:
+          type: number
+          example: 3
+      required:
+        - year
+        - working_days
+    DecisionView:
+      type: object
+      properties:
+        outcome:
+          type: string
+          enum:
+            - approved
+            - rejected
+        decider:
+          example:
+            id: 2
+            name: Kamal Hossain
+          allOf:
+            - $ref: "#/components/schemas/NamedView"
+        comment:
+          type: string
+          nullable: true
+        decided_at:
+          type: string
+          example: 2026-12-22T04:00:00.000Z
+          format: date-time
+      required:
+        - outcome
+        - decider
+        - comment
+        - decided_at
+    LeaveRequestView:
+      type: object
+      properties:
+        id:
+          type: number
+          example: 1
+        employee:
+          example:
+            id: 4
+            name: শিরিন আক্তার
+          allOf:
+            - $ref: "#/components/schemas/NamedView"
+        leave_type:
+          example:
+            id: 1
+            name: Casual
+          allOf:
+            - $ref: "#/components/schemas/NamedView"
+        start_date:
+          type: string
+          example: 2027-01-07
+          format: date
+        end_date:
+          type: string
+          example: 2027-01-11
+          format: date
+        working_days:
+          type: number
+          example: 3
+        parts:
+          type: array
+          items:
+            $ref: "#/components/schemas/YearPartView"
+        reason:
+          type: string
+          example: বোনের বিয়ে
+        status:
+          type: string
+          enum:
+            - pending
+            - approved
+            - rejected
+            - cancelled
+        created_at:
+          type: string
+          example: 2026-12-22T04:00:00.000Z
+          format: date-time
+        cancelled_at:
+          type: string
+          format: date-time
+          nullable: true
+        decision:
+          nullable: true
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/DecisionView"
+      required:
+        - id
+        - employee
+        - leave_type
+        - start_date
+        - end_date
+        - working_days
+        - parts
+        - reason
+        - status
+        - created_at
+        - cancelled_at
+        - decision
+    LeaveRequestPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeaveRequestView"
+        page:
+          type: number
+          example: 1
+        page_size:
+          type: number
+          example: 20
+        total:
+          type: number
+          example: 1
+      required:
+        - items
+        - page
+        - page_size
+        - total
+    ApproveDto:
+      type: object
+      properties:
+        comment:
+          type: string
+          nullable: true
+          maxLength: 500
+    RejectDto:
+      type: object
+      properties:
+        comment:
+          type: string
+          example: Line target week; please choose February
+          maxLength: 500
+      required:
+        - comment

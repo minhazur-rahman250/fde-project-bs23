@@ -10,3 +10,5 @@ node_modules/
 .gemini/
 .agents/
 skills-lock.json
+dist/
+coverage/
