@@ -34,10 +34,10 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 1: Project setup and early proofs
 
-- [ ] 1.1 Create web/ and e2e/ with exact versions, lock files, and TypeScript, ESLint, Prettier and jscpd settings
-- [ ] 1.2 Proof A: types are made from the contract with TypeScript 6, and the accessibility lint rules run in ESLint 10
-- [ ] 1.3 Proof B: a test in Chromium opens a page and reaches the built API on PGlite through /api
-- [ ] 1.4 Record both results in audit.md. If either fails, stop and ask
+- [x] 1.1 Create web/ and e2e/ with exact versions, lock files, and TypeScript, ESLint, Prettier and jscpd settings
+- [x] 1.2 Proof A: types are made from the contract with TypeScript 6, and the accessibility lint rules run in ESLint 10
+- [x] 1.3 Proof B: a test in Chromium opens a page and reaches the built API on PGlite through /api
+- [x] 1.4 Record both results in audit.md. If either fails, stop and ask
 
 ### Step 2: Formats and shared logic (web/src/lib)
 

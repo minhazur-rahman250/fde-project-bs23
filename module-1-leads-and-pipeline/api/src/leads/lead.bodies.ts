@@ -71,6 +71,8 @@ export class NewLeadBody {
   amount!: number;
 
   @ApiPropertyOptional({
+    type: String,
+    nullable: true,
     format: 'uuid',
     description: 'Required for the owner. A salesperson may leave it out',
   })

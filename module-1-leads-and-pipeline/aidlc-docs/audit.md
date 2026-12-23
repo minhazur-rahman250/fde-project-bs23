@@ -424,3 +424,11 @@
 
 ---
 
+## Unit 2 Web App - Code Generation Step 1 Proofs
+**Timestamp**: 2026-12-23T13:43:21Z
+**User Input**: "(none)"
+**AI Response**: "Proof A passed: types are made from the contract with TypeScript 6, and the accessibility lint rules find a missing alternative text in ESLint 10. Proof B passed: a Chromium test opened the built page and signed in to the built API on PGlite through /api. As D-5 allows, the contract's description of salespersonId on a new lead was corrected from object to text; no answer changed."
+**Context**: CONSTRUCTION - Unit 2 Web App, Code Generation Step 1.
+
+---
+
