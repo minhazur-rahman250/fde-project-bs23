@@ -13,10 +13,10 @@ BMAD agent: Product Owner (Sofia)
 | Epic | Title | Capability | Requirements covered | Stories | Depends on |
 |---|---|---|---|---|---|
 | E01 | Accounts and access | CAP-1 | FR-16, FR-24, FR-25; SR-01 to SR-04, SR-34 | US-01 to US-03 | None |
-| E02 | Recording leads | CAP-2 | FR-01 to FR-07, FR-11, FR-26; SR-05 to SR-14, SR-38 | US-04 to US-08 | E01 |
+| E02 | Recording leads | CAP-2 | FR-01 to FR-07, FR-11, FR-26, FR-27; SR-05 to SR-14, SR-38, SR-39 | US-04 to US-08 | E01 |
 | E03 | Moving leads and history | CAP-3 | FR-08 to FR-10, FR-21, FR-23; SR-15 to SR-23 | US-09 to US-12 | E02 |
 | E04 | Finding leads and Waiting | CAP-4 | FR-13 to FR-15, FR-17, FR-18; SR-24 to SR-32 | US-13 to US-15 | E02, E03 |
-| E05 | Owner's pipeline view and hand-over | CAP-5 | FR-03, FR-12, FR-19, FR-20, FR-22; SR-07, SR-33, SR-35 to SR-37 | US-16 to US-20 | E02, E03 |
+| E05 | Owner's pipeline view and hand-over | CAP-5 | FR-03, FR-12, FR-19, FR-20, FR-22, FR-28; SR-07, SR-33, SR-35 to SR-37, SR-40 | US-16 to US-20 | E02, E03 |
 
 ```mermaid
 flowchart LR

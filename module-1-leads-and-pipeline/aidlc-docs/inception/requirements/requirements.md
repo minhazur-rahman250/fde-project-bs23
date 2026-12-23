@@ -53,6 +53,8 @@ The owner wants every enquiry in one place, one person in charge of each, and a 
 | FR-05 | The refusal says that the phone is already saved and to ask the owner. It never shows the other lead or its salesperson | Q9 A |
 | FR-06 | A phone stays taken after its lead is Won or Lost | Q10 A |
 | FR-07 | Only Bangladesh mobile numbers are accepted | Q15 A |
+| FR-27 | A phone typed in Bangla digits is the same number, when saving and when searching. Added on 2026-12-23 during Functional Design | API design plan Q1 A |
+| FR-28 | When the owner is refused a saved phone, they are told whose lead it is and can open it. FR-05 still holds for salespeople. Added on 2026-12-23 during Functional Design | API design plan Q2 A |
 
 ### Moving leads
 
@@ -107,7 +109,7 @@ The owner wants every enquiry in one place, one person in charge of each, and a 
 
 | ID | Rule |
 |---|---|
-| BR-01 | A phone is reduced to one standard form before it is checked, saved or searched: spaces and hyphens removed, and +880, 880 or 0 at the start treated as the same. A valid number is 01, then a digit from 3 to 9, then 8 digits |
+| BR-01 | A phone is reduced to one standard form before it is checked, saved or searched: spaces and hyphens removed, Bangla digits read as 0 to 9, and +880, 880 or 0 at the start treated as the same. A valid number is 01, then a digit from 3 to 9, then 8 digits |
 | BR-02 | One standard phone belongs to at most one lead, ever |
 | BR-03 | The only step changes are the four in FR-08. Won and Lost are final |
 | BR-04 | A lead is Lost if and only if it has a Lost reason |

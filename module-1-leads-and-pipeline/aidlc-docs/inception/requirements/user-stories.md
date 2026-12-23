@@ -23,24 +23,24 @@ BMAD agent: Product Owner (Sofia)
 | US-02 | E01 Accounts and access | P2 Karim | Owner's actions stay with the owner | FR-12; SR-34; QR-02 | 3 |
 | US-03 | E01 Accounts and access | P3 Sumi | My leads are private | FR-16; SR-04; QR-02 | 5 |
 | US-04 | E02 Recording leads | P2 Karim | Save an enquiry | FR-01 to FR-03; SR-05 to SR-07 | 5 |
-| US-05 | E02 Recording leads | P3 Sumi | Refuse a phone that is already saved | FR-04 to FR-06; SR-08 to SR-10; QR-07 | 7 |
+| US-05 | E02 Recording leads | P3 Sumi | Refuse a phone that is already saved | FR-04 to FR-06, FR-27; SR-08 to SR-10, SR-39; QR-07 | 8 |
 | US-06 | E02 Recording leads | P2 Karim | Accept only mobile numbers | FR-07; SR-11 | 5 |
 | US-07 | E02 Recording leads | P2 Karim | Clear errors beside the field | FR-01; SR-12, SR-13; IR-02; QR-04 | 6 |
 | US-08 | E02 Recording leads | P2 Karim | Edit an open lead | FR-11, FR-26; SR-14, SR-38 | 5 |
-| US-09 | E03 Moving leads and history | P2 Karim | Move a lead forward | FR-08; SR-15, SR-16, SR-20; IR-03 | 7 |
+| US-09 | E03 Moving leads and history | P2 Karim | Move a lead forward | FR-08; SR-15, SR-16, SR-20; IR-03 | 8 |
 | US-10 | E03 Moving leads and history | P2 Karim | Give a reason when a lead is lost | FR-08, FR-09; SR-15, SR-17, SR-18 | 6 |
 | US-11 | E03 Moving leads and history | P2 Karim | A closed lead stays closed | FR-10; SR-19 | 4 |
 | US-12 | E03 Moving leads and history | P2 Karim | See the history of a lead | FR-21, FR-23; SR-21 to SR-23; QR-05 | 5 |
-| US-13 | E04 Finding leads and Waiting | P3 Sumi | Search by name or phone | FR-13, FR-14; SR-24 to SR-26 | 7 |
+| US-13 | E04 Finding leads and Waiting | P3 Sumi | Search by name or phone | FR-13, FR-14, FR-27; SR-24 to SR-26, SR-39 | 8 |
 | US-14 | E04 Finding leads and Waiting | P3 Sumi | Browse and filter my leads | FR-15; SR-27, SR-28 | 6 |
 | US-15 | E04 Finding leads and Waiting | P3 Sumi | Notice leads that have gone quiet | FR-17, FR-18; SR-28 to SR-32; QR-05 | 10 |
-| US-16 | E05 Owner's pipeline view and hand-over | P1 Farhana | Give a new enquiry to a salesperson | FR-03; SR-07 | 3 |
+| US-16 | E05 Owner's pipeline view and hand-over | P1 Farhana | Give a new enquiry to a salesperson | FR-03, FR-28; SR-07, SR-40 | 4 |
 | US-17 | E05 Owner's pipeline view and hand-over | P1 Farhana | Work on any open lead | FR-08, FR-11, FR-21; SR-14, SR-21 | 3 |
 | US-18 | E05 Owner's pipeline view and hand-over | P1 Farhana | Hand a lead to someone else | FR-12, FR-22; SR-19, SR-33, SR-35 | 5 |
 | US-19 | E05 Owner's pipeline view and hand-over | P1 Farhana | See the money at each step | FR-19, FR-20; SR-36, SR-37; QR-08 | 5 |
 | US-20 | E05 Owner's pipeline view and hand-over | P3 Sumi | See my own numbers | FR-20; SR-37 | 2 |
 
-Total: 20 stories, 105 criteria.
+Total: 20 stories, 109 criteria.
 
 ## E01 — Accounts and access
 
@@ -105,7 +105,7 @@ As a salesperson, I want to save a customer's enquiry in one short form, so that
 
 As a salesperson, I want to be told when a customer's phone is already saved, so that one customer never hears two prices.
 
-**Persona:** P3 Sumi. **Requirements:** FR-04 to FR-06; SR-08 to SR-10; QR-07.
+**Persona:** P3 Sumi. **Requirements:** FR-04 to FR-06, FR-27; SR-08 to SR-10, SR-39; QR-07.
 
 **Acceptance criteria**
 
@@ -116,6 +116,7 @@ As a salesperson, I want to be told when a customer's phone is already saved, so
 - **AC-05.5** — **Given** Rina's lead is Karim's, **when** Sumi's save is refused, **then** the message is "This phone is already saved. Ask the owner." and the answer holds neither Rina's name nor Karim's.
 - **AC-05.6** — **Given** a lead with 01811000000 is Lost, **when** anyone saves a lead with 01811000000, **then** the answer is 409.
 - **AC-05.7** — **Given** 01911000000 is not saved, **when** two saves with it arrive at the same moment, **then** one answer is 201, the other is 409, and one lead exists.
+- **AC-05.8** — **Given** the phone ০১৭১১০০০০০০, typed in Bangla digits, **when** it is reduced to its standard phone, **then** it gives 01711000000.
 
 ### US-06 — Accept only mobile numbers
 
@@ -176,7 +177,8 @@ As a salesperson, I want to move a lead when I send a proposal and when the cust
 - **AC-09.4** — **Given** Rina's lead is in Proposal sent, **when** Karim moves it to New, **then** the answer is 409 and the step is unchanged.
 - **AC-09.5** — **Given** any series of step changes on a new lead, **when** they are applied in order, **then** only the four allowed changes succeed, and nothing succeeds after Won or Lost.
 - **AC-09.6** — **Given** Rina's lead is in Proposal sent, **when** a move to Won and a move to Lost arrive at the same moment, **then** one succeeds, the other answers 409, and the history has one new entry.
-- **AC-09.7** — **Given** Rina's lead is in New, **when** Karim opens it, **then** only Proposal sent and Lost are offered.
+- **AC-09.7** — **Given** Karim opened Rina's lead in Proposal sent, and Farhana then changed its amount, **when** Karim moves it to Won, **then** the answer is 200 and the lead is Won with the new amount.
+- **AC-09.8** — **Given** Rina's lead is in New, **when** Karim opens it, **then** only Proposal sent and Lost are offered.
 
 ### US-10 — Give a reason when a lead is lost
 
@@ -226,7 +228,7 @@ As a salesperson, I want to see who moved a lead and when, so that I can show wh
 
 As a salesperson, I want to find a lead from part of a name or number, so that I can answer a customer straight away.
 
-**Persona:** P3 Sumi. **Requirements:** FR-13, FR-14; SR-24 to SR-26.
+**Persona:** P3 Sumi. **Requirements:** FR-13, FR-14, FR-27; SR-24 to SR-26, SR-39.
 
 **Acceptance criteria**
 
@@ -237,6 +239,7 @@ As a salesperson, I want to find a lead from part of a name or number, so that I
 - **AC-13.5** — **Given** Rina's lead is Karim's, **when** Sumi searches Rina, **then** she gets no leads.
 - **AC-13.6** — **Given** three matching leads came in on 1, 5 and 8 Dec, **when** Karim searches for them, **then** they are listed 8, 5 and 1 Dec.
 - **AC-13.7** — **Given** Rina's lead exists, **when** Karim searches %, **then** he gets no leads.
+- **AC-13.8** — **Given** Rina has 01711000000, **when** Karim searches ০১৭১১, **then** he gets Rina.
 
 ### US-14 — Browse and filter my leads
 
@@ -278,13 +281,14 @@ As a salesperson, I want to see which leads nobody has touched for 7 days, so th
 
 As a shop owner, I want to save an enquiry for any salesperson, so that calls I take myself also have someone in charge.
 
-**Persona:** P1 Farhana. **Requirements:** FR-03; SR-07.
+**Persona:** P1 Farhana. **Requirements:** FR-03, FR-28; SR-07, SR-40.
 
 **Acceptance criteria**
 
 - **AC-16.1** — **Given** Farhana is signed in, **when** she saves a lead and chooses Sumi, **then** the answer is 201 and the lead is Sumi's.
 - **AC-16.2** — **Given** Farhana is signed in, **when** she saves a lead and chooses nobody, **then** the answer is 422 naming the salesperson field.
 - **AC-16.3** — **Given** Farhana is signed in, **when** she saves a lead and chooses herself, **then** the answer is 422 naming the salesperson field.
+- **AC-16.4** — **Given** Rina's lead is Karim's with 01711000000, **when** Farhana saves a lead with 01711000000, **then** the answer is 409, says that the phone is on Rina's lead with Karim, and holds that lead's id.
 
 ### US-17 — Work on any open lead
 
@@ -367,6 +371,8 @@ As a salesperson, I want to see the numbers for my own leads, so that I know wha
 | FR-24 | US-01 |
 | FR-25 | US-01 |
 | FR-26 | US-08 |
+| FR-27 | US-05, US-13 |
+| FR-28 | US-16 |
 | INC-1 | US-03, US-05 |
 | INC-2 | US-19 |
 

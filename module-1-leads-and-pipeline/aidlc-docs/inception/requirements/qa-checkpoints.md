@@ -17,11 +17,11 @@ BMAD agent: Test Architect (Murat)
 
 | Level | How it runs | Checkpoints |
 |---|---|---|
-| Unit | No database or network | 10 |
+| Unit | No database or network | 11 |
 | Unit (property-based) | Many generated inputs; the seed is printed on failure | 3 |
-| API | The running API with a test database | 81 |
+| API | The running API with a test database | 84 |
 | UI | A real browser, with Playwright | 11 |
-| Total | | 105 |
+| Total | | 109 |
 
 ## Highest risks
 
@@ -68,6 +68,7 @@ BMAD agent: Test Architect (Murat)
 | QA-05.5 | US-05 | API | Given Rina's lead is Karim's, when Sumi's save is refused, then the message is "This phone is already saved. Ask the owner." and the answer holds neither Rina's name nor Karim's | either name, or the lead's id, is in the answer | does not reveal whose lead has the phone |
 | QA-05.6 | US-05 | API | Given a lead with 01811000000 is Lost, when anyone saves a lead with 01811000000, then the answer is 409 | a second lead is saved | refuses a phone whose lead is closed |
 | QA-05.7 | US-05 | API | Given 01911000000 is not saved, when two saves with it arrive at the same moment, then one answer is 201, the other is 409, and one lead exists | two leads exist, or the answer is 500 | keeps one lead when a phone is saved twice at once |
+| QA-05.8 | US-05 | Unit | Given the phone ০১৭১১০০০০০০, typed in Bangla digits, when it is reduced to its standard phone, then it gives 01711000000 | it is refused, or gives something else | reads a phone typed in Bangla digits |
 | QA-06.1 | US-06 | Unit | Given the phone 0171100000, which has 10 digits, when it is checked, then it is refused | it is accepted | refuses a phone that is too short |
 | QA-06.2 | US-06 | Unit | Given the phone 017110000001, which has 12 digits, when it is checked, then it is refused | it is accepted | refuses a phone that is too long |
 | QA-06.3 | US-06 | Unit | Given the phone 01211000000, whose third digit is 2, when it is checked, then it is refused | it is accepted | refuses a number outside the mobile range |
@@ -95,7 +96,8 @@ BMAD agent: Test Architect (Murat)
 | QA-09.4 | US-09 | API | Given Rina's lead is in Proposal sent, when Karim moves it to New, then the answer is 409 and the step is unchanged | the step is New | refuses moving a lead back |
 | QA-09.5 | US-09 | Unit (property-based) | Given any series of step changes on a new lead, when they are applied in order, then only the four allowed changes succeed, and nothing succeeds after Won or Lost | any other change succeeds | allows only the four step changes in any order |
 | QA-09.6 | US-09 | API | Given Rina's lead is in Proposal sent, when a move to Won and a move to Lost arrive at the same moment, then one succeeds, the other answers 409, and the history has one new entry | both succeed | applies one of two moves that arrive together |
-| QA-09.7 | US-09 | UI | Given Rina's lead is in New, when Karim opens it, then only Proposal sent and Lost are offered | Won is offered | offers only the allowed steps |
+| QA-09.7 | US-09 | API | Given Karim opened Rina's lead in Proposal sent, and Farhana then changed its amount, when Karim moves it to Won, then the answer is 200 and the lead is Won with the new amount | the move is refused, or the old amount returns | moves a lead whose details changed since it was opened |
+| QA-09.8 | US-09 | UI | Given Rina's lead is in New, when Karim opens it, then only Proposal sent and Lost are offered | Won is offered | offers only the allowed steps |
 | QA-10.1 | US-10 | API | Given Rina's lead is in Proposal sent, when Karim moves it to Lost with the reason Too expensive, then the answer is 200 and the lead shows Lost, Too expensive | the reason is missing | closes a lead as Lost with a reason |
 | QA-10.2 | US-10 | API | Given a lead is in New, when Karim moves it to Lost with the reason No answer, then the answer is 200 and the step is Lost | the move is refused | moves a lead from New to Lost |
 | QA-10.3 | US-10 | API | Given Rina's lead is in Proposal sent, when Karim moves it to Lost with no reason, then the answer is 422 naming the reason and the step is unchanged | the lead is Lost | refuses Lost without a reason |
@@ -123,6 +125,7 @@ BMAD agent: Test Architect (Murat)
 | QA-13.5 | US-13 | API | Given Rina's lead is Karim's, when Sumi searches Rina, then she gets no leads | Rina is listed | never finds another salesperson's lead |
 | QA-13.6 | US-13 | API | Given three matching leads came in on 1, 5 and 8 Dec, when Karim searches for them, then they are listed 8, 5 and 1 Dec | the order is different | lists search results newest first |
 | QA-13.7 | US-13 | API | Given Rina's lead exists, when Karim searches %, then he gets no leads | every lead is listed | treats special characters in a search as plain text |
+| QA-13.8 | US-13 | API | Given Rina has 01711000000, when Karim searches ০১৭১১, then he gets Rina | Rina is missing | finds a phone searched in Bangla digits |
 | QA-14.1 | US-14 | API | Given Sumi has 25 leads and a page holds 20, when she asks for page 2, then she gets the 5 oldest and a total of 25 | the number or the total is wrong | returns leads in pages with a total |
 | QA-14.2 | US-14 | API | Given Sumi has leads in every step, when she filters by Proposal sent, then she gets only leads in Proposal sent | a lead in another step is listed | filters leads by step |
 | QA-14.3 | US-14 | API | Given Karim has 4 leads and Sumi has 3, when Farhana filters by Sumi, then she gets Sumi's 3 | any of Karim's is listed | filters leads by salesperson for the owner |
@@ -147,6 +150,7 @@ BMAD agent: Test Architect (Murat)
 | QA-16.1 | US-16 | API | Given Farhana is signed in, when she saves a lead and chooses Sumi, then the answer is 201 and the lead is Sumi's | the lead is Farhana's or has nobody | lets the owner save a lead for a salesperson |
 | QA-16.2 | US-16 | API | Given Farhana is signed in, when she saves a lead and chooses nobody, then the answer is 422 naming the salesperson field | the lead is saved | requires the owner to choose a salesperson |
 | QA-16.3 | US-16 | API | Given Farhana is signed in, when she saves a lead and chooses herself, then the answer is 422 naming the salesperson field | the lead is saved | refuses a lead for someone who is not a salesperson |
+| QA-16.4 | US-16 | API | Given Rina's lead is Karim's with 01711000000, when Farhana saves a lead with 01711000000, then the answer is 409, says that the phone is on Rina's lead with Karim, and holds that lead's id | the owner is not told which lead it is | tells the owner which lead has the phone |
 | QA-17.1 | US-17 | API | Given Rina's lead is Karim's and is in New, when Farhana moves it to Proposal sent, then the answer is 200, the history names Farhana, and the lead is still Karim's | the history names Karim, or the lead changes hands | records the owner's own moves under her name |
 | QA-17.2 | US-17 | API | Given Rina's lead is Karim's, when Farhana changes the amount to 45000, then the answer is 200 and the amount is 45000 | the edit is refused | lets the owner edit any open lead |
 | QA-17.3 | US-17 | API | Given a lead is Won, when Farhana changes its amount, then the answer is 409 | the amount changes | locks closed leads for the owner too |

@@ -90,7 +90,7 @@ Every requirement is owned by the shop owner. Priority follows what the business
 
 The ids match requirements.md. Each rule is owned by the shop owner.
 
-- **BR-01 — One form of a phone:** a phone typed with spaces, hyphens or +880 is the same number as without them. Only Bangladesh mobile numbers are accepted. Source: Brief 02, Q15.
+- **BR-01 — One form of a phone:** a phone typed with spaces, hyphens, +880 or Bangla digits is the same number as without them. Only Bangladesh mobile numbers are accepted. Source: Brief 02, Q15, API design plan Q1.
 - **BR-02 — One phone, one enquiry:** a phone belongs to at most one enquiry, even after that enquiry is finished. Source: Brief 02, Q10.
 - **BR-03 — Allowed steps:** New to Proposal sent or Lost; Proposal sent to Won or Lost; nothing after that. Source: Brief 03, Q11.
 - **BR-04 — Lost needs a reason:** a lost enquiry has a reason, and no other enquiry has one. Source: Brief 03, Q12.
@@ -114,7 +114,7 @@ The brief gives no budget. The cost is the project author's time. The expected b
 | Requirement | Requirements document | SRS | Epic |
 |---|---|---|---|
 | BR-1 | FR-01, FR-02 | SR-05, SR-06, SR-12, SR-13 | E02 |
-| BR-2 | FR-04 to FR-07 | SR-08 to SR-11 | E02 |
+| BR-2 | FR-04 to FR-07, FR-27, FR-28 | SR-08 to SR-11, SR-39, SR-40 | E02, E05 |
 | BR-3 | FR-03, FR-12, FR-22 | SR-07, SR-33 to SR-35 | E02, E05 |
 | BR-4 | FR-08, FR-10, FR-11, FR-26 | SR-14 to SR-16, SR-19, SR-20, SR-38 | E02, E03 |
 | BR-5 | FR-09 | SR-17, SR-18 | E03 |

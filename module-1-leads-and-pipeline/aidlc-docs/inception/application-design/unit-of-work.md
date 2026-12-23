@@ -2,7 +2,7 @@
 
 | Unit | Name | Folder | Stack | Checkpoints |
 |---|---|---|---|---|
-| Unit 1 | API | api/ | NestJS, PostgreSQL | 93 |
+| Unit 1 | API | api/ | NestJS, PostgreSQL | 97 |
 | Unit 2 | Web app | web/ and e2e/ | React, Playwright | 12 |
 
 Unit 1 is designed, built and approved before Unit 2 starts.
@@ -16,7 +16,7 @@ Unit 1 is designed, built and approved before Unit 2 starts.
 **Also sets up for both units.** Docker Compose, .env.example, the Makefile and the README's API sections.
 
 **Done when**
-- Its 93 checkpoints pass under their test names
+- Its 97 checkpoints pass under their test names
 - docs/api/openapi.yaml matches every endpoint, and a test proves it
 - The API starts with migrations and seed data, by Docker and by native commands
 - The linter reports no errors and a coverage report is written

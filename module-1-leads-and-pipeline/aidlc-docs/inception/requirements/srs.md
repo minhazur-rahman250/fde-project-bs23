@@ -59,7 +59,7 @@ The API enforces every rule. The web app may repeat a check to help the user, bu
 | New directly to Lost | Allowed; New directly to Won is not | Customers drop out early, but a sale follows a proposal |
 | Lost reason | Fixed list, with text for Other | Reasons can be compared |
 | End of Waiting | A step change or an edit | Either shows that someone is working on the lead |
-| Refusal of a saved phone | Names nobody | A salesperson may see only their own leads |
+| Refusal of a saved phone | Names nobody to a salesperson; names the lead to the owner | A salesperson may see only their own leads, and the owner sees all |
 | Text lengths | Name 100, note 1,000, other Lost reason 200 characters | Proposed here, because the brief gives none |
 | Largest amount | ৳ 99,99,99,999 | Proposed here, to catch typing mistakes |
 | Saving an edit with nothing changed | Accepted, but not a touch | Proposed here, so that opening and saving cannot hide a quiet lead |
@@ -86,7 +86,9 @@ Every requirement is verified by test.
 | SR-07 | WHEN a salesperson saves a lead, the system shall make them its salesperson. WHEN the owner saves one, the system shall require a salesperson | FR-03 |
 | SR-08 | The system shall reduce every typed phone to its standard phone before checking, saving or searching | FR-04, BR-01 |
 | SR-09 | IF the standard phone is on any other lead, open or closed, THEN the system shall answer 409 and save nothing | FR-04, FR-06 |
-| SR-10 | WHEN a phone is refused as already saved, the system shall say "This phone is already saved. Ask the owner." and nothing about the other lead | FR-05 |
+| SR-10 | WHEN a salesperson is refused a phone that is already saved, the system shall say "This phone is already saved. Ask the owner." and nothing about the other lead | FR-05 |
+| SR-39 | The system shall read Bangla digits in a phone as 0 to 9, when saving and when searching | FR-27 |
+| SR-40 | WHEN the owner is refused a phone that is already saved, the system shall name the lead and its salesperson, and give the lead's id | FR-28 |
 | SR-11 | IF a phone is not a Bangladesh mobile number, THEN the system shall answer 422 naming the phone | FR-07 |
 | SR-12 | IF the name, phone, source or amount is missing or not valid, THEN the system shall answer 422 naming every such field | FR-01, A-3 |
 | SR-13 | The system shall accept only whole taka from 1 to 99,99,99,999 as an expected amount | A-3 |
@@ -191,3 +193,4 @@ Each requirement is covered by the acceptance criteria in user-stories.md and th
 |---|---|---|
 | 1.0 | 2026-12-23 | First version, approved at the User Stories gate |
 | 1.1 | 2026-12-23 | Added SR-38, approved with the Application Design plan |
+| 1.2 | 2026-12-23 | Added SR-39 and SR-40, approved with the API functional design plan |
