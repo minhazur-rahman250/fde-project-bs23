@@ -272,3 +272,35 @@
 
 ---
 
+## Unit 1 API - Infrastructure Design Plan Questions Issued
+**Timestamp**: 2026-12-23T12:36:09Z
+**User Input**: "(none yet)"
+**AI Response**: "Wrote api-infrastructure-design-plan.md with 4 questions. Asked the user to answer them and approve the plan before the infrastructure design is generated."
+**Context**: CONSTRUCTION - Unit 1 API, Infrastructure Design, Step 5 gate (await answers).
+
+---
+
+## Unit 1 API - Infrastructure Design Answers Received and Documents Generated
+**Timestamp**: 2026-12-23T12:37:44Z
+**User Input**: "yes, approve with the recommended answers"
+**AI Response**: "Recorded A for Questions 1 to 4. No ambiguities found. Wrote infrastructure-design.md, deployment-architecture.md and shared-infrastructure.md. N1-04 to N1-06 are covered. This module's ports clash with no other project."
+**Context**: CONSTRUCTION - Unit 1 API, Infrastructure Design, Steps 5 and 6.
+
+---
+
+## Unit 1 API - Infrastructure Design Approval Requested
+**Timestamp**: 2026-12-23T12:37:44Z
+**User Input**: "(none yet)"
+**AI Response**: "Asked the user to request changes or continue to Code Generation. PBT compliance: N/A at this stage. Security Baseline is disabled."
+**Context**: CONSTRUCTION - Unit 1 API, Infrastructure Design, Step 8 gate (await approval).
+
+---
+
+## Unit 1 API - Infrastructure Design Approval Received
+**Timestamp**: 2026-12-23T12:48:24Z
+**User Input**: "APPROVE & CONTINUE"
+**AI Response**: "Infrastructure design approved. Committing and pushing to crm-project, then writing the Unit 1 code generation plan."
+**Context**: CONSTRUCTION - Unit 1 API, Infrastructure Design complete.
+
+---
+
