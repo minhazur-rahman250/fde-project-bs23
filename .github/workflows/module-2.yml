@@ -1,0 +1,76 @@
+name: CRM Module 2
+on:
+  push:
+    paths: ['module-2-sales-follow-ups/**', '.github/workflows/module-2.yml']
+  pull_request:
+    paths: ['module-2-sales-follow-ups/**', '.github/workflows/module-2.yml']
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: module-2-sales-follow-ups
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17.12-bookworm
+        env:
+          # No password: the server is reachable only inside this job and is thrown away.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: module-2-sales-follow-ups/*/package-lock.json
+      - run: make install
+      - run: make lint
+      - run: make audit
+      - run: make build
+      - run: npm test
+        working-directory: module-2-sales-follow-ups/api
+        env:
+          TEST_DATABASE_URL: postgres://postgres@127.0.0.1:5432/postgres
+      - run: npm test
+        working-directory: module-2-sales-follow-ups/web
+      - run: make sbom
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: module-2-coverage-and-sbom
+          path: |
+            module-2-sales-follow-ups/*/coverage
+            module-2-sales-follow-ups/*/sbom.json
+          if-no-files-found: ignore
+
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The browsers and what they need are already inside. The version is the one in e2e/package.json.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    env:
+      # Firefox refuses to start when its home folder belongs to someone else.
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: module-2-sales-follow-ups/*/package-lock.json
+      - run: for part in api web e2e; do npm ci --prefix $part; done
+      - run: npm test
+        working-directory: module-2-sales-follow-ups/e2e
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: module-2-browser-report
+          path: module-2-sales-follow-ups/e2e/playwright-report
+          if-no-files-found: ignore
