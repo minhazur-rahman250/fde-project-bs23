@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-23T10:37:10Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: Unit 2 Web app: Code Generation
+- **Current Stage**: Build and Test
 
 ## Workspace State
 - **Existing Code**: No
@@ -46,9 +46,9 @@ The user delegated the approval of every stage on 2026-12-23 (see audit.md). Wor
 - [x] Unit 1 API: Code Generation (approved 2026-12-23T17:46:35Z, delegated)
 - [x] Unit 2 Web app: Functional Design (approved 2026-12-23T17:49:55Z, delegated)
 - [x] Unit 2 Web app: NFR Requirements (approved 2026-12-23T17:49:59Z, delegated)
-- [ ] Unit 2 Web app: NFR Design - SKIP (covered by Unit 1)
-- [ ] Unit 2 Web app: Infrastructure Design - SKIP (covered by Unit 1)
-- [ ] Unit 2 Web app: Code Generation
+- [x] Unit 2 Web app: NFR Design - SKIP (covered by Unit 1)
+- [x] Unit 2 Web app: Infrastructure Design - SKIP (covered by Unit 1)
+- [x] Unit 2 Web app: Code Generation (approved 2026-12-23T18:08:15Z, delegated)
 - [ ] Build and Test
 
 ### OPERATIONS PHASE
