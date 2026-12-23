@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-21T04:15:33Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: CONSTRUCTION - Unit 2 Leave web app, Functional Design (starting)
+- **Current Stage**: CONSTRUCTION - Unit 2 Leave web app, Functional Design (questions answered, writing the design)
 
 ## Workspace State
 - **Existing Code**: Yes, api/ (Unit 1)
@@ -60,6 +60,6 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: Unit 2 Leave web app, Functional Design (starting)
+- **Current Stage**: Unit 2 Leave web app, Functional Design (questions answered, writing the design)
 - **Next Stage**: Unit 2 Leave web app, NFR Requirements
-- **Status**: Unit 1 approved; starting Unit 2 Functional Design
+- **Status**: Questions answered; writing the functional design

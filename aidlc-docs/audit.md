@@ -418,3 +418,19 @@
 **Context**: CONSTRUCTION - Unit 1 Leave API, Code Generation approval; Unit 2 Functional Design start.
 
 ---
+
+## Construction - Unit 1 Leave API - Unit 1 Pushed, Functional Design Plan and Questions
+**Timestamp**: 2026-12-23T03:35:09Z
+**User Input**: "(none - generation per approved plan)"
+**AI Response**: "Pushed the agent instructions and Unit 1 in two commits to branch unit-1-leave-api; main is unchanged and no pull request was opened. The GitHub Actions run passed in its first run. Created aidlc-docs/construction/plans/leave-web-app-functional-design-plan.md with 7 questions: sign-in length, first page, balance on Approvals, cancel confirmation, date picker, forgotten passwords, next year's yearly days. Waiting for the answers before writing the design."
+**Context**: CONSTRUCTION - Unit 1 Leave API - Code Generation, Unit 2 Leave web app - Functional Design, Steps 1 to 4.
+
+---
+
+## Construction - Unit 2 Leave web app - Functional Design Answers
+**Timestamp**: 2026-12-23T03:44:24Z
+**User Input**: "this is a single person project so push main. DONE ANSERING QUESTIONS"
+**AI Response**: "Read the answers in leave-web-app-functional-design-plan.md: 1 A, 2 A, 3 A, 4 A, 5 A, 6 A, 7 A. All are clear, so no follow-up questions. Moved the work to main and will commit directly to main from now on. Writing the functional design."
+**Context**: CONSTRUCTION - Unit 2 Leave web app - Functional Design, Steps 5 and 6.
+
+---
