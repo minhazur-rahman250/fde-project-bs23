@@ -19,6 +19,8 @@
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2.5rem;
+  /* Beside text: does not grow with large text on a narrow screen, which needs the room. */
+  --side: min(1rem, 4.5vw);
   --radius: 4px;
   --target: 2.75rem;
 }

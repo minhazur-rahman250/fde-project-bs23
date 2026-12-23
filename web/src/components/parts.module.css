@@ -135,14 +135,21 @@
   }
 
   .table td {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
     padding: var(--space-2) var(--space-3);
     border: 0;
   }
 
+  /* With large text there is no room beside the label, and the value goes below it. */
+  .table td > * {
+    flex: 1 1 8rem;
+    min-width: 0;
+  }
+
   .table td::before {
+    flex: 0 1 7.5rem;
     content: attr(data-label);
     color: var(--ink-soft);
   }

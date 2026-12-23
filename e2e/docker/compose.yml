@@ -1,0 +1,15 @@
+# Added to docker-compose.yml for "npm run test:docker": ports of its own, and together the
+# 2 processors and 2 GB of memory that NFR-API-02 names.
+services:
+  db:
+    ports: !reset []
+    cpus: 0.5
+    mem_limit: 512m
+  api:
+    ports: !reset []
+    cpus: 1.25
+    mem_limit: 1280m
+  web:
+    ports: !override ['127.0.0.1:8088:8080']
+    cpus: 0.25
+    mem_limit: 256m

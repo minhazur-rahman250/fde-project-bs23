@@ -6,7 +6,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:16-alpine
@@ -25,10 +25,14 @@ jobs:
           cache-dependency-path: |
             api/package-lock.json
             web/package-lock.json
+            e2e/package-lock.json
       - run: make install
       - run: make lint
       - run: make audit
       - run: make build
+      # The browser for the UI tests, with the system libraries it needs.
+      - run: npx playwright install --with-deps chromium
+        working-directory: e2e
       # Also fails when docs/api/openapi.yaml or the web app's types do not match the code.
       - run: make test
         env:
@@ -38,8 +42,9 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: coverage
+          name: test-reports
           path: |
             api/coverage
             web/coverage
+            e2e/playwright-report
           if-no-files-found: ignore

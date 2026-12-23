@@ -1,0 +1,23 @@
+{
+  "name": "acme-leave-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "browser": "playwright install chromium",
+    "lint": "tsc && prettier --check .",
+    "format": "prettier --write .",
+    "test": "playwright test",
+    "test:docker": "playwright test --config docker/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3"
+  }
+}

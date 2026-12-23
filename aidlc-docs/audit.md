@@ -533,3 +533,42 @@ let me see the full view web then ask for further work."
 **Context**: CONSTRUCTION - Unit 2 Leave web app - Code Generation approval; Build and Test start.
 
 ---
+
+## Correction - .gitattributes
+**Timestamp**: 2026-12-23T06:49:53Z
+**User Input**: "(none - correction)"
+**AI Response**: "An earlier entry and commit 9352d80 say that a byte-order mark in .gitattributes switched its line-ending rule off. A test showed that this is wrong: git ignores the mark and the rule always worked. Removing the mark was harmless. Why some files had Windows line endings is not known."
+**Context**: CONSTRUCTION - Build and Test.
+
+---
+
+## Build and Test Stage
+**Timestamp**: 2026-12-23T06:49:53Z
+**User Input**: "(none - Build and Test, started by the approval of Unit 2)"
+**Build Status**: Success
+**Test Status**: Pass (210 API, 70 web, 32 UI, 6 speed and container tests)
+**AI Response**: "Built e2e/ with Playwright and connected it to the Makefile, GitHub Actions and README. Fixed the layout for text at 200% on a phone. Presented Build and Test Complete and asked for approval to commit, push to main and close the stage."
+**Files Generated**:
+- build-instructions.md
+- unit-test-instructions.md
+- integration-test-instructions.md
+- performance-test-instructions.md
+- build-and-test-summary.md
+
+---
+
+## Construction - Build and Test - Running App
+**Timestamp**: 2026-12-23T06:54:03Z
+**User Input**: "(none - Build and Test)"
+**AI Response**: "Refreshing the running app recreated its containers with the current .env, whose POSTGRES_PASSWORD no longer matches the stored database; the API could not connect. Started it again with the password in DATABASE_URL, for that start only. No data was lost and .env was not changed. The user is told how to make the two settings match."
+**Context**: CONSTRUCTION - Build and Test.
+
+---
+
+## Construction - Build and Test Approved
+**Timestamp**: 2026-12-23T06:58:40Z
+**User Input**: "approve and continue"
+**AI Response**: "Build and Test approved. Committing and pushing to main. Operations is a placeholder in this workflow, so no further stage has work to do."
+**Context**: CONSTRUCTION - Build and Test approval; Operations (placeholder).
+
+---

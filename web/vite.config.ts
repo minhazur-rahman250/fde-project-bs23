@@ -9,7 +9,8 @@ export default defineConfig({
     // The app always calls /api. nginx forwards it in Docker; here the development server does.
     proxy: {
       '/api': {
-        target: 'http://localhost:3000',
+        // The UI tests in e2e/ start an API of their own.
+        target: process.env.API_ORIGIN ?? 'http://localhost:3000',
         rewrite: (path) => path.replace(/^\/api/, ''),
       },
     },

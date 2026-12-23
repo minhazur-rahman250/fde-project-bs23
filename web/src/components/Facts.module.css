@@ -4,11 +4,18 @@
 }
 
 .facts > div {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+/* With large text there is no room beside the label, and the value goes below it. */
+.facts dd {
+  flex: 1 1 8rem;
+  min-width: 0;
 }
 
 .facts dt {
+  flex: 0 1 7.5rem;
   color: var(--ink-soft);
 }

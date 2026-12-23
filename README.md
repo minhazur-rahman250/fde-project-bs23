@@ -105,14 +105,16 @@ Or run each part on its own:
 ```bash
 cd api && npm test
 cd web && npm test
-cd e2e && npx playwright install --with-deps chromium && npx playwright test
+cd e2e && npm run browser && npm test
 ```
 
 - API tests are in `api/tests/unit` (business rules, including property-based tests) and `api/tests/api` (every endpoint, with good and bad input).
 - Web tests are in `web/tests/unit`.
-- UI tests are in `e2e/tests`. The Playwright config starts the app it tests. It runs the API on an in-memory database, so no Docker or PostgreSQL is needed for `make test`.
+- UI tests are in `e2e/tests` and run at computer and phone size. They start their own app on ports 3100 and 5174, with an in-memory database, so `make test` needs no Docker and leaves a running app alone. On Linux, first run `npx playwright install --with-deps chromium` in `e2e`.
+- Speed and container checks are in `e2e/docker`: `make test-docker`, or `cd e2e && npm run test:docker`. They need Docker and build their own containers, which they remove afterwards. Close other heavy programs first, because they measure time.
+- On a busy computer the API tests can run into their time limits; run them again with less running beside them.
 - To also run the two simultaneous-request tests against real PostgreSQL, set `TEST_DATABASE_URL` (for example to the compose database on 127.0.0.1:5433).
 - GitHub Actions runs lint, `npm audit` and all tests on every push and pull request.
-- Coverage reports are written to `api/coverage` and `web/coverage`.
+- Coverage reports are written to `api/coverage` and `web/coverage`, the UI test report to `e2e/playwright-report`.
 
 Each test is named after the acceptance criterion it checks. The criteria are listed in `aidlc-docs/inception/requirements/qa-checkpoints.md`.
