@@ -76,7 +76,7 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 - [x] 6.1 Sign-in, GET /me, GET /salespeople, the sign-in guard, role guard and sign-in limiter
 - [x] 6.2 API tests: QA-01.1, QA-01.2, QA-01.3, QA-01.4, QA-01.5, QA-01.6, QA-01.7; also expired and altered tokens, and a removed user
-- [ ] 6.3 A test that lists every route and fails if one is open without being marked public
+- [x] 6.3 A test that lists every route and fails if one is open without being marked public
 
 ### Step 7: Saving and opening leads
 
@@ -105,10 +105,10 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 10: API contract and health
 
-- [ ] 10.1 Descriptions, examples and error answers for every endpoint, and the documentation page
-- [ ] 10.2 Generate docs/api/openapi.yaml, with a test that fails when it does not match the code
-- [ ] 10.3 GET /health; tests for logs, allowed address, body size, unreadable JSON and unknown addresses
-- [ ] 10.4 Write construction/api/code/api-summary.md
+- [x] 10.1 Descriptions, examples and error answers for every endpoint, and the documentation page
+- [x] 10.2 Generate docs/api/openapi.yaml, with a test that fails when it does not match the code
+- [x] 10.3 GET /health; tests for logs, allowed address, body size, unreadable JSON and unknown addresses
+- [x] 10.4 Write construction/api/code/api-summary.md
 
 ### Step 11: Running it
 

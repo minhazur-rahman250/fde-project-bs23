@@ -1,0 +1,936 @@
+# Made from the code by "npm run openapi" in api/. Do not edit.
+openapi: 3.0.0
+paths:
+  /health:
+    get:
+      operationId: health
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      summary: Whether the API can reach its database
+      tags:
+        - Health
+  /auth/login:
+    post:
+      operationId: signIn
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignInBody"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignInView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "429":
+          description: Too many wrong sign-ins for this email
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      summary: Sign in with an email and password
+      tags:
+        - Sign in
+  /me:
+    get:
+      operationId: me
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: The signed-in user
+      tags:
+        - Sign in
+  /salespeople:
+    get:
+      operationId: salespeople
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PersonView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: Only the owner may do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: The people a lead can be given to (owner only)
+      tags:
+        - Salespeople
+  /leads:
+    get:
+      operationId: listLeads
+      parameters:
+        - description: Part of a name or phone
+          required: false
+          name: q
+          in: query
+          schema:
+            example: "01711"
+            type: string
+        - required: false
+          name: step
+          in: query
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/Step"
+        - description: true lists only Waiting leads; false lists every lead
+          required: false
+          name: waiting
+          in: query
+          schema:
+            type: string
+            enum:
+              - "true"
+              - "false"
+        - description: For the owner; ignored for a salesperson
+          required: false
+          name: salespersonId
+          in: query
+          schema:
+            format: uuid
+            type: string
+        - required: false
+          name: page
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: integer
+        - required: false
+          name: pageSize
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            type: integer
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadPageView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Find leads by name or phone, step, Waiting and salesperson; newest first
+      tags:
+        - Leads
+    post:
+      operationId: saveLead
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewLeadBody"
+      responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: "The lead does not allow it now: LEAD_CLOSED, LEAD_CHANGED,
+            STEP_NOT_ALLOWED or PHONE_SAVED"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Save a new lead
+      tags:
+        - Leads
+  /leads/{id}:
+    get:
+      operationId: openLead
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: The lead does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Open one lead
+      tags:
+        - Leads
+    patch:
+      operationId: editLead
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EditLeadBody"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: The lead does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: "The lead does not allow it now: LEAD_CLOSED, LEAD_CHANGED,
+            STEP_NOT_ALLOWED or PHONE_SAVED"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Change details; fields that are not sent keep their value
+      tags:
+        - Leads
+  /leads/{id}/step:
+    post:
+      operationId: moveLead
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MoveBody"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: The lead does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: "The lead does not allow it now: LEAD_CLOSED, LEAD_CHANGED,
+            STEP_NOT_ALLOWED or PHONE_SAVED"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Move a lead to its next step
+      tags:
+        - Leads
+  /leads/{id}/hand-over:
+    post:
+      operationId: handOverLead
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HandOverBody"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: Only the owner may do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: The lead does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: "The lead does not allow it now: LEAD_CLOSED, LEAD_CHANGED,
+            STEP_NOT_ALLOWED or PHONE_SAVED"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Give a lead to another salesperson (owner only)
+      tags:
+        - Leads
+  /leads/{id}/history:
+    get:
+      operationId: leadHistory
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoryEntryView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: The lead does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Step changes and hand-overs of a lead, oldest first
+      tags:
+        - History
+  /pipeline:
+    get:
+      operationId: stepTotals
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StepTotalView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or too old
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Number of leads and total amount at each of the four steps
+      tags:
+        - Pipeline
+info:
+  title: "CRM Module 1: Leads and Pipeline"
+  description: The API of Acme Blooms. Times are in UTC; days are counted in
+    Asia/Dhaka. Amounts are whole taka.
+  version: 1.0.0
+  contact: {}
+tags: []
+servers: []
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    HealthView:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+      required:
+        - status
+    FieldErrorView:
+      type: object
+      properties:
+        field:
+          type: string
+          example: phone
+        message:
+          type: string
+          example: Enter a Bangladesh mobile number, such as 01711000000.
+      required:
+        - field
+        - message
+    ErrorView:
+      type: object
+      properties:
+        statusCode:
+          type: number
+          example: 422
+        code:
+          type: string
+          example: INVALID_FIELDS
+          description: A fixed word for programs
+        message:
+          type: string
+          example: Some fields need attention.
+          description: Plain words for people
+        fields:
+          description: Each wrong field
+          type: array
+          items:
+            $ref: "#/components/schemas/FieldErrorView"
+        leadId:
+          type: string
+          format: uuid
+          description: "With PHONE_SAVED, and only for the owner: the lead that has the
+            phone"
+      required:
+        - statusCode
+        - code
+        - message
+    SignInBody:
+      type: object
+      properties:
+        email:
+          type: string
+          example: karim@acme.test
+        password:
+          type: string
+          example: the password in SEED_USER_PASSWORD
+      required:
+        - email
+        - password
+    Role:
+      type: string
+      enum:
+        - SALESPERSON
+        - OWNER
+    UserView:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Karim
+        role:
+          allOf:
+            - $ref: "#/components/schemas/Role"
+      required:
+        - id
+        - name
+        - role
+    SignInView:
+      type: object
+      properties:
+        token:
+          type: string
+          description: Send it as a bearer token; it lasts 8 hours
+        user:
+          $ref: "#/components/schemas/UserView"
+      required:
+        - token
+        - user
+    PersonView:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Karim
+      required:
+        - id
+        - name
+    Step:
+      type: string
+      enum:
+        - NEW
+        - PROPOSAL_SENT
+        - WON
+        - LOST
+    Source:
+      type: string
+      enum:
+        - PHONE
+        - FACEBOOK
+        - WEBSITE
+    LostReason:
+      type: string
+      enum:
+        - TOO_EXPENSIVE
+        - CHOSE_ANOTHER_SHOP
+        - EVENT_CANCELLED
+        - NO_ANSWER
+        - OTHER
+    LeadView:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Rina
+        phone:
+          type: string
+          example: "01711000000"
+        source:
+          allOf:
+            - $ref: "#/components/schemas/Source"
+        note:
+          type: string
+          nullable: true
+        amount:
+          type: integer
+          example: 50000
+        step:
+          allOf:
+            - $ref: "#/components/schemas/Step"
+        lostReason:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/LostReason"
+        lostReasonText:
+          type: string
+          nullable: true
+        salesperson:
+          $ref: "#/components/schemas/PersonView"
+        version:
+          type: integer
+          description: Send it back with an edit
+        cameInAt:
+          format: date-time
+          type: string
+        lastTouchedAt:
+          format: date-time
+          type: string
+        waiting:
+          type: boolean
+          description: Open, and last touched 7 or more Dhaka days ago
+        allowedSteps:
+          type: array
+          items:
+            $ref: "#/components/schemas/Step"
+      required:
+        - id
+        - name
+        - phone
+        - source
+        - note
+        - amount
+        - step
+        - lostReason
+        - lostReasonText
+        - salesperson
+        - version
+        - cameInAt
+        - lastTouchedAt
+        - waiting
+        - allowedSteps
+    LeadPageView:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeadView"
+        page:
+          type: integer
+          example: 1
+        pageSize:
+          type: integer
+          example: 20
+        total:
+          type: integer
+          description: All matching leads, on every page
+      required:
+        - items
+        - page
+        - pageSize
+        - total
+    NewLeadBody:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Rina
+          maxLength: 100
+        phone:
+          type: string
+          example: 01711-000000
+          description: Spaces, hyphens, +880 and Bangla digits are accepted
+        source:
+          allOf:
+            - $ref: "#/components/schemas/Source"
+        note:
+          type: string
+          nullable: true
+          maxLength: 1000
+          example: Wedding stage
+        amount:
+          type: integer
+          minimum: 1
+          maximum: 999999999
+          example: 50000
+        salespersonId:
+          type: object
+          format: uuid
+          description: Required for the owner. A salesperson may leave it out
+      required:
+        - name
+        - phone
+        - source
+        - amount
+    EditLeadBody:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Rina
+          maxLength: 100
+        phone:
+          type: string
+          example: 01711-000000
+          description: Spaces, hyphens, +880 and Bangla digits are accepted
+        source:
+          allOf:
+            - $ref: "#/components/schemas/Source"
+        note:
+          type: string
+          nullable: true
+          maxLength: 1000
+          example: Wedding stage
+          description: An empty note clears it
+        amount:
+          type: integer
+          minimum: 1
+          maximum: 999999999
+          example: 50000
+        version:
+          type: integer
+          minimum: 1
+          description: The version that was opened
+      required:
+        - version
+    MoveBody:
+      type: object
+      properties:
+        step:
+          allOf:
+            - $ref: "#/components/schemas/Step"
+        lostReason:
+          nullable: true
+          description: Required for LOST, and refused for any other step
+          allOf:
+            - $ref: "#/components/schemas/LostReason"
+        lostReasonText:
+          type: string
+          nullable: true
+          maxLength: 200
+          description: Required for the reason OTHER, and refused for any other reason
+      required:
+        - step
+    HandOverBody:
+      type: object
+      properties:
+        salespersonId:
+          type: string
+          format: uuid
+      required:
+        - salespersonId
+    HistoryEntryView:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum:
+            - STEP
+            - HAND_OVER
+        happenedAt:
+          format: date-time
+          type: string
+        actor:
+          description: Who did it
+          allOf:
+            - $ref: "#/components/schemas/PersonView"
+        fromStep:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Step"
+        toStep:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/Step"
+        lostReason:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/LostReason"
+        lostReasonText:
+          type: string
+          nullable: true
+        fromSalesperson:
+          nullable: true
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/PersonView"
+        toSalesperson:
+          nullable: true
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/PersonView"
+      required:
+        - id
+        - kind
+        - happenedAt
+        - actor
+        - fromStep
+        - toStep
+        - lostReason
+        - lostReasonText
+        - fromSalesperson
+        - toSalesperson
+    StepTotalView:
+      type: object
+      properties:
+        step:
+          allOf:
+            - $ref: "#/components/schemas/Step"
+        count:
+          type: integer
+          example: 3
+        total:
+          type: integer
+          example: 140000
+          description: Whole taka
+      required:
+        - step
+        - count
+        - total
