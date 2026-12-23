@@ -176,3 +176,35 @@
 
 ---
 
+## Unit 1 API - Functional Design Plan Questions Issued
+**Timestamp**: 2026-12-23T12:14:32Z
+**User Input**: "(none yet)"
+**AI Response**: "Wrote api-functional-design-plan.md with 3 questions. Asked the user to answer them and approve the plan before the functional design is generated."
+**Context**: CONSTRUCTION - Unit 1 API, Functional Design, Step 5 gate (await answers).
+
+---
+
+## Unit 1 API - Functional Design Answers Received and Documents Generated
+**Timestamp**: 2026-12-23T12:16:20Z
+**User Input**: "approve the plan with the recommended answers"
+**AI Response**: "Recorded A for Questions 1 to 3. No ambiguities found. Added FR-27, FR-28, SR-39 and SR-40, and criteria AC-05.8, AC-09.7, AC-13.8 and AC-16.4 with their checkpoints; the earlier AC-09.7 is now AC-09.8. There are now 109 criteria: 97 for Unit 1 and 12 for Unit 2. Refreshed the Excel copies. Wrote domain-entities.md, business-rules.md and business-logic-model.md."
+**Context**: CONSTRUCTION - Unit 1 API, Functional Design, Steps 5 and 6.
+
+---
+
+## Unit 1 API - Functional Design Approval Requested
+**Timestamp**: 2026-12-23T12:16:20Z
+**User Input**: "(none yet)"
+**AI Response**: "Asked the user to request changes or continue to NFR Requirements. PBT compliance: PBT-01 compliant (Testable Properties section, advisory in partial mode); PBT-02, 03, 07, 08 and 09 are N/A until later stages. Security Baseline is disabled."
+**Context**: CONSTRUCTION - Unit 1 API, Functional Design, Step 8 gate (await approval).
+
+---
+
+## Unit 1 API - Functional Design Approval Received
+**Timestamp**: 2026-12-23T12:17:57Z
+**User Input**: "YES"
+**AI Response**: "Functional design approved. Committing and pushing to crm-project, then starting NFR Requirements for Unit 1."
+**Context**: CONSTRUCTION - Unit 1 API, Functional Design complete.
+
+---
+
