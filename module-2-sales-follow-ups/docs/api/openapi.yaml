@@ -1,0 +1,1926 @@
+# Made from the code by "npm run openapi" in api/. Do not edit.
+openapi: 3.0.0
+paths:
+  /health:
+    get:
+      operationId: health
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      summary: Whether the API can reach its database
+      tags:
+        - Health
+  /auth/sign-in:
+    post:
+      operationId: signIn
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignInBody"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignInView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "429":
+          description: Too many wrong passwords or codes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      summary: Sign in with an email, a password and, where it is on, a code
+      tags:
+        - Sign in
+  /auth/sign-out:
+    post:
+      operationId: signOut
+      parameters: []
+      responses:
+        "204":
+          description: ""
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: End this session; its token stops working at once
+      tags:
+        - Sign in
+  /me:
+    get:
+      operationId: me
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: The signed-in user
+      tags:
+        - My account
+  /me/password:
+    post:
+      operationId: changePassword
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PasswordBody"
+      responses:
+        "204":
+          description: ""
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "429":
+          description: Too many wrong passwords or codes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Change the password; every other session ends
+      tags:
+        - My account
+  /me/two-step:
+    post:
+      operationId: startTwoStep
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TwoStepView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Get a new key for two-step sign-in; a code turns it on
+      tags:
+        - My account
+  /me/two-step/confirm:
+    post:
+      operationId: confirmTwoStep
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CodeBody"
+      responses:
+        "204":
+          description: ""
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "429":
+          description: Too many wrong passwords or codes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Turn two-step sign-in on with a code
+      tags:
+        - My account
+  /me/two-step/turn-off:
+    post:
+      operationId: turnOffTwoStep
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CodeBody"
+      responses:
+        "204":
+          description: ""
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "429":
+          description: Too many wrong passwords or codes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Turn two-step sign-in off with a code
+      tags:
+        - My account
+  /salespeople:
+    get:
+      operationId: listSalespeople
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SalespersonView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Every salesperson, by name
+      tags:
+        - Salespeople
+    post:
+      operationId: addSalesperson
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewSalespersonBody"
+      responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SalespersonView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Add a salesperson, who can then sign in
+      tags:
+        - Salespeople
+  /salespeople/{id}/deactivate:
+    post:
+      operationId: deactivateSalesperson
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "204":
+          description: ""
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Close an account; its sessions end at once
+      tags:
+        - Salespeople
+  /salespeople/{id}/activate:
+    post:
+      operationId: activateSalesperson
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "204":
+          description: ""
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Open a closed account again
+      tags:
+        - Salespeople
+  /leads:
+    get:
+      operationId: listLeads
+      parameters:
+        - required: false
+          name: page
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: integer
+        - required: false
+          name: pageSize
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            type: integer
+        - description: Part of a name or phone
+          required: false
+          name: q
+          in: query
+          schema:
+            example: "01711"
+            type: string
+        - description: For the manager; ignored for others
+          required: false
+          name: salespersonId
+          in: query
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadPageView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Find leads by part of the name or phone; newest first
+      tags:
+        - Leads
+    post:
+      operationId: saveLead
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewLeadBody"
+      responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Save a new lead
+      tags:
+        - Leads
+  /leads/{id}:
+    get:
+      operationId: openLead
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Open one lead
+      tags:
+        - Leads
+    patch:
+      operationId: editLead
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EditLeadBody"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Correct a lead; fields that are not sent keep their value
+      tags:
+        - Leads
+  /leads/{id}/hand-over:
+    post:
+      operationId: handOverLead
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HandOverBody"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Give a lead and its planned calls to another salesperson
+      tags:
+        - Leads
+  /leads/{id}/history:
+    get:
+      operationId: leadHistory
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+        - required: false
+          name: page
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: integer
+        - required: false
+          name: pageSize
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            type: integer
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryPageView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Everything that happened to a lead, oldest first
+      tags:
+        - Leads
+  /leads/{id}/calls:
+    get:
+      operationId: leadCalls
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+        - required: false
+          name: page
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: integer
+        - required: false
+          name: pageSize
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            type: integer
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallPageView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: "The calls of a lead: planned ones first, then finished ones"
+      tags:
+        - Calls
+    post:
+      operationId: planCall
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewCallBody"
+      responses:
+        "201":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Plan a call or a meeting
+      tags:
+        - Calls
+  /calls:
+    get:
+      operationId: listCalls
+      parameters:
+        - required: false
+          name: page
+          in: query
+          schema:
+            minimum: 1
+            default: 1
+            type: integer
+        - required: false
+          name: pageSize
+          in: query
+          schema:
+            minimum: 1
+            maximum: 100
+            default: 20
+            type: integer
+        - required: false
+          name: list
+          in: query
+          schema:
+            default: TODAY
+            allOf:
+              - $ref: "#/components/schemas/CallList"
+        - description: For the manager; ignored for others
+          required: false
+          name: salespersonId
+          in: query
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallListView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: One list of calls, with the counts of all lists
+      tags:
+        - Calls
+  /calls/{id}/move:
+    post:
+      operationId: moveCall
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MoveCallBody"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Move a planned call; the old date stays in the history
+      tags:
+        - Calls
+  /calls/{id}/done:
+    post:
+      operationId: finishCall
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DoneBody"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Mark a planned call Done, with what happened
+      tags:
+        - Calls
+  /calls/{id}/cancel:
+    post:
+      operationId: cancelCall
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReasonBody"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CallView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "404":
+          description: It does not exist, or the caller may not see it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "409":
+          description: It cannot be done as things are now; the code says why
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "422":
+          description: One or more fields are missing or not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Cancel a planned call, with a reason
+      tags:
+        - Calls
+  /numbers:
+    get:
+      operationId: teamNumbers
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NumbersView"
+        "401":
+          description: Not signed in, or the sign-in is wrong or has ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "403":
+          description: This role may never do this
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+        "500":
+          description: Something went wrong
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorView"
+      security:
+        - bearer: []
+      summary: Overdue calls and calls done this week, for each salesperson
+      tags:
+        - Numbers
+info:
+  title: "CRM Module 2: Sales Follow-ups"
+  description: The API of Acme Tees. Times are in UTC; dates and times that are
+    sent, days and weeks are in Asia/Dhaka.
+  version: 1.0.0
+  contact: {}
+tags: []
+servers: []
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    HealthView:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+      required:
+        - status
+    ErrorCode:
+      type: string
+      enum:
+        - WRONG_SIGN_IN
+        - CODE_NEEDED
+        - WRONG_CODE
+        - NOT_SIGNED_IN
+        - MANAGER_ONLY
+        - SALESPERSON_ONLY
+        - NOT_FOUND
+        - TIME_TAKEN
+        - CALLS_CLASH
+        - CALL_FINISHED
+        - LEAD_CHANGED
+        - EMAIL_USED
+        - HAS_PLANNED_CALLS
+        - TWO_STEP_IS_ON
+        - TWO_STEP_NOT_STARTED
+        - INVALID_FIELDS
+        - TOO_MANY_TRIES
+        - BAD_REQUEST
+        - TOO_LARGE
+        - UNEXPECTED
+      description: A fixed word for programs
+    FieldCode:
+      type: string
+      enum:
+        - REQUIRED
+        - TOO_LONG
+        - TOO_SHORT
+        - WELL_KNOWN
+        - WRONG_PASSWORD
+        - WRONG_CODE
+        - NOT_VALID
+        - NOT_A_PHONE
+        - NOT_A_DATE
+        - NOT_A_TIME
+        - NOT_AN_EMAIL
+        - IN_PAST
+        - TOO_FAR
+        - SAME_TIME
+        - CHOOSE_SALESPERSON
+        - SAME_SALESPERSON
+        - NOT_YOURS
+    FieldErrorView:
+      type: object
+      properties:
+        field:
+          type: string
+          example: date
+        code:
+          example: IN_PAST
+          allOf:
+            - $ref: "#/components/schemas/FieldCode"
+        message:
+          type: string
+          example: This time is in the past.
+      required:
+        - field
+        - code
+        - message
+    PersonView:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Sumi
+      required:
+        - id
+        - name
+    ClashView:
+      type: object
+      properties:
+        dueAt:
+          format: date-time
+          type: string
+        lead:
+          description: The lead whose call already has this time
+          allOf:
+            - $ref: "#/components/schemas/PersonView"
+      required:
+        - dueAt
+        - lead
+    ErrorView:
+      type: object
+      properties:
+        statusCode:
+          type: number
+          example: 422
+        code:
+          example: INVALID_FIELDS
+          description: A fixed word for programs
+          allOf:
+            - $ref: "#/components/schemas/ErrorCode"
+        message:
+          type: string
+          example: Some fields need attention.
+          description: Plain words for people
+        fields:
+          description: Each wrong field
+          type: array
+          items:
+            $ref: "#/components/schemas/FieldErrorView"
+        clashes:
+          description: With TIME_TAKEN and CALLS_CLASH
+          type: array
+          items:
+            $ref: "#/components/schemas/ClashView"
+        plannedCalls:
+          type: integer
+          description: With HAS_PLANNED_CALLS
+      required:
+        - statusCode
+        - code
+        - message
+    SignInBody:
+      type: object
+      properties:
+        email:
+          type: string
+          example: sumi@acme.test
+        password:
+          type: string
+          example: the password in SEED_USER_PASSWORD
+        code:
+          type: string
+          example: "123456"
+          description: Needed after the answer CODE_NEEDED
+      required:
+        - email
+        - password
+    Role:
+      type: string
+      enum:
+        - SALESPERSON
+        - MANAGER
+    UserView:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Sumi
+        role:
+          allOf:
+            - $ref: "#/components/schemas/Role"
+        twoStepOn:
+          type: boolean
+          description: Whether signing in needs a code from a phone app
+      required:
+        - id
+        - name
+        - role
+        - twoStepOn
+    SignInView:
+      type: object
+      properties:
+        token:
+          type: string
+          description: Send it as a bearer token; it lasts 8 hours
+        user:
+          $ref: "#/components/schemas/UserView"
+      required:
+        - token
+        - user
+    PasswordBody:
+      type: object
+      properties:
+        presentPassword:
+          type: string
+        newPassword:
+          type: string
+          minLength: 8
+          description: At most 72 bytes, and not a well-known password
+      required:
+        - presentPassword
+        - newPassword
+    TwoStepView:
+      type: object
+      properties:
+        key:
+          type: string
+          description: To type into the phone app
+        address:
+          type: string
+          description: The same key as an address, for a QR picture
+      required:
+        - key
+        - address
+    CodeBody:
+      type: object
+      properties:
+        code:
+          type: string
+          example: "123456"
+      required:
+        - code
+    SalespersonView:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Sumi
+        email:
+          type: string
+          example: sumi@acme.test
+        active:
+          type: boolean
+          description: Only active salespeople can sign in and get leads
+        plannedCalls:
+          type: integer
+          description: Must be 0 before the account can be closed
+      required:
+        - id
+        - name
+        - email
+        - active
+        - plannedCalls
+    NewSalespersonBody:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Tania
+          maxLength: 100
+        email:
+          type: string
+          example: tania@acme.test
+          maxLength: 254
+        password:
+          type: string
+          minLength: 8
+          description: At most 72 bytes, and not a well-known password
+      required:
+        - name
+        - email
+        - password
+    LeadView:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Green Field School
+        phone:
+          type: string
+          example: "01711000000"
+        note:
+          type: string
+          example: 150 shirts for the sports day
+        salesperson:
+          $ref: "#/components/schemas/PersonView"
+        version:
+          type: integer
+          description: Send it back with an edit
+        createdAt:
+          format: date-time
+          type: string
+        nextCallAt:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - id
+        - name
+        - phone
+        - note
+        - salesperson
+        - version
+        - createdAt
+        - nextCallAt
+    LeadPageView:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        pageSize:
+          type: integer
+          example: 20
+        total:
+          type: integer
+          description: Everything that matches, on every page
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeadView"
+      required:
+        - page
+        - pageSize
+        - total
+        - items
+    NewLeadBody:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Green Field School
+          maxLength: 100
+        phone:
+          type: string
+          example: 01711-000000
+          description: Mobile or landline; spaces, hyphens, +880 and Bangla digits are
+            accepted
+        note:
+          type: string
+          example: 150 shirts for the sports day
+          maxLength: 1000
+        salespersonId:
+          type: string
+          format: uuid
+          description: The manager must choose; others may not
+      required:
+        - name
+        - phone
+        - note
+    EditLeadBody:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Green Field School
+          maxLength: 100
+        phone:
+          type: string
+          example: 01711-000000
+          description: Mobile or landline; spaces, hyphens, +880 and Bangla digits are
+            accepted
+        note:
+          type: string
+          example: 150 shirts for the sports day
+          maxLength: 1000
+        version:
+          type: integer
+          minimum: 1
+          description: The version that was opened
+      required:
+        - version
+    HandOverBody:
+      type: object
+      properties:
+        salespersonId:
+          type: string
+          format: uuid
+      required:
+        - salespersonId
+    HistoryKind:
+      type: string
+      enum:
+        - LEAD_SAVED
+        - LEAD_EDITED
+        - CALL_PLANNED
+        - CALL_MOVED
+        - CALL_DONE
+        - CALL_CANCELLED
+        - HANDED_OVER
+    CallKind:
+      type: string
+      enum:
+        - CALL
+        - MEETING
+    FieldChangeView:
+      type: object
+      properties:
+        field:
+          type: string
+          example: phone
+        from:
+          type: string
+        to:
+          type: string
+      required:
+        - field
+        - from
+        - to
+    HistoryEntryView:
+      type: object
+      properties:
+        id:
+          type: integer
+        kind:
+          allOf:
+            - $ref: "#/components/schemas/HistoryKind"
+        happenedAt:
+          format: date-time
+          type: string
+        actor:
+          description: Who did it
+          allOf:
+            - $ref: "#/components/schemas/PersonView"
+        callKind:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/CallKind"
+        dueAt:
+          type: string
+          format: date-time
+          nullable: true
+        oldDueAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: The date before a move
+        words:
+          type: string
+          nullable: true
+          description: The note, what happened, or the reason
+        changes:
+          nullable: true
+          description: With LEAD_EDITED
+          type: array
+          items:
+            $ref: "#/components/schemas/FieldChangeView"
+        from:
+          nullable: true
+          description: With HANDED_OVER
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/PersonView"
+        to:
+          nullable: true
+          description: With HANDED_OVER
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/PersonView"
+      required:
+        - id
+        - kind
+        - happenedAt
+        - actor
+        - callKind
+        - dueAt
+        - oldDueAt
+        - words
+        - changes
+        - from
+        - to
+    HistoryPageView:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        pageSize:
+          type: integer
+          example: 20
+        total:
+          type: integer
+          description: Everything that matches, on every page
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/HistoryEntryView"
+      required:
+        - page
+        - pageSize
+        - total
+        - items
+    CallLeadView:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: Sumi
+        phone:
+          type: string
+          example: "01711000000"
+      required:
+        - id
+        - name
+        - phone
+    CallState:
+      type: string
+      enum:
+        - PLANNED
+        - DONE
+        - CANCELLED
+    PlannedList:
+      type: string
+      enum:
+        - OVERDUE
+        - TODAY
+        - UPCOMING
+      description: Where a planned call is now; null for a finished one
+    CallView:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        lead:
+          $ref: "#/components/schemas/CallLeadView"
+        salesperson:
+          description: The lead's salesperson while planned, then who finished it
+          allOf:
+            - $ref: "#/components/schemas/PersonView"
+        kind:
+          allOf:
+            - $ref: "#/components/schemas/CallKind"
+        dueAt:
+          format: date-time
+          type: string
+        note:
+          type: string
+          example: About sizes
+        state:
+          allOf:
+            - $ref: "#/components/schemas/CallState"
+        list:
+          nullable: true
+          description: Where a planned call is now; null for a finished one
+          allOf:
+            - $ref: "#/components/schemas/PlannedList"
+        outcome:
+          type: string
+          nullable: true
+          description: What happened, or the reason
+        finishedAt:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - id
+        - lead
+        - salesperson
+        - kind
+        - dueAt
+        - note
+        - state
+        - list
+        - outcome
+        - finishedAt
+    CallPageView:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        pageSize:
+          type: integer
+          example: 20
+        total:
+          type: integer
+          description: Everything that matches, on every page
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CallView"
+      required:
+        - page
+        - pageSize
+        - total
+        - items
+    NewCallBody:
+      type: object
+      properties:
+        date:
+          type: string
+          example: 2026-12-13
+          description: A date in Dhaka
+        time:
+          type: string
+          example: 11:00
+          description: A time in Dhaka, 00:00 to 23:59
+        kind:
+          allOf:
+            - $ref: "#/components/schemas/CallKind"
+        note:
+          type: string
+          maxLength: 1000
+          example: About sizes
+      required:
+        - date
+        - time
+        - kind
+        - note
+    CallList:
+      type: string
+      enum:
+        - OVERDUE
+        - TODAY
+        - UPCOMING
+        - DONE_THIS_WEEK
+    CountsView:
+      type: object
+      properties:
+        OVERDUE:
+          type: integer
+        TODAY:
+          type: integer
+        UPCOMING:
+          type: integer
+        DONE_THIS_WEEK:
+          type: integer
+      required:
+        - OVERDUE
+        - TODAY
+        - UPCOMING
+        - DONE_THIS_WEEK
+    CallListView:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        pageSize:
+          type: integer
+          example: 20
+        total:
+          type: integer
+          description: Everything that matches, on every page
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CallView"
+        counts:
+          description: How many calls each list has
+          allOf:
+            - $ref: "#/components/schemas/CountsView"
+      required:
+        - page
+        - pageSize
+        - total
+        - items
+        - counts
+    MoveCallBody:
+      type: object
+      properties:
+        date:
+          type: string
+          example: 2026-12-13
+          description: A date in Dhaka
+        time:
+          type: string
+          example: 11:00
+          description: A time in Dhaka, 00:00 to 23:59
+        reason:
+          type: string
+          maxLength: 1000
+          example: The school asked
+      required:
+        - date
+        - time
+        - reason
+    DoneBody:
+      type: object
+      properties:
+        whatHappened:
+          type: string
+          maxLength: 1000
+          example: They want 100 M and 50 L.
+      required:
+        - whatHappened
+    ReasonBody:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 1000
+          example: School closed
+      required:
+        - reason
+    NumbersView:
+      type: object
+      properties:
+        salesperson:
+          $ref: "#/components/schemas/PersonView"
+        overdue:
+          type: integer
+          description: Planned calls from before today
+        done:
+          type: integer
+          description: Calls this person did this week, from Sunday
+      required:
+        - salesperson
+        - overdue
+        - done
