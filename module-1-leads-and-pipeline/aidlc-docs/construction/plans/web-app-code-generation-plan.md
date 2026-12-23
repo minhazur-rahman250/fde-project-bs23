@@ -41,10 +41,10 @@ The approved designs leave a gap on each of these. Approving the plan approves t
 
 ### Step 2: Formats and shared logic (web/src/lib)
 
-- [ ] 2.1 Taka, Dhaka dates, typed amounts, labels and history sentences
-- [ ] 2.2 The list view in the address
-- [ ] 2.3 Unit tests: QA-19.3, every row of the format and sentence tables, and two time zones
-- [ ] 2.4 Property tests with shared generators: taka and typed amounts, grouping, and the list view (PBT-02, PBT-03, PBT-07, PBT-08)
+- [x] 2.1 Taka, Dhaka dates, typed amounts, labels and history sentences
+- [x] 2.2 The list view in the address
+- [x] 2.3 Unit tests: QA-19.3, every row of the format and sentence tables, and two time zones
+- [x] 2.4 Property tests with shared generators: taka and typed amounts, grouping, and the list view (PBT-02, PBT-03, PBT-07, PBT-08)
 
 ### Step 3: Talking to the API, and the session
 
