@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-23T10:37:10Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: Build and Test
+- **Current Stage**: Finished; waiting for the user's review
 
 ## Workspace State
 - **Existing Code**: No
@@ -49,7 +49,7 @@ The user delegated the approval of every stage on 2026-12-23 (see audit.md). Wor
 - [x] Unit 2 Web app: NFR Design - SKIP (covered by Unit 1)
 - [x] Unit 2 Web app: Infrastructure Design - SKIP (covered by Unit 1)
 - [x] Unit 2 Web app: Code Generation (approved 2026-12-23T18:08:15Z, delegated)
-- [ ] Build and Test
+- [x] Build and Test (approved 2026-12-23T18:33:06Z, delegated)
 
 ### OPERATIONS PHASE
 - [ ] Operations - PLACEHOLDER
