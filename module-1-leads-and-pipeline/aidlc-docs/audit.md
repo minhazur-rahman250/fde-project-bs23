@@ -208,3 +208,35 @@
 
 ---
 
+## Unit 1 API - NFR Requirements Plan Questions Issued
+**Timestamp**: 2026-12-23T12:18:25Z
+**User Input**: "(none yet)"
+**AI Response**: "Wrote api-nfr-requirements-plan.md with 9 questions. Asked the user to answer them and approve the plan before the NFR documents are generated."
+**Context**: CONSTRUCTION - Unit 1 API, NFR Requirements, Step 5 gate (await answers).
+
+---
+
+## Unit 1 API - NFR Requirements Answers Received and Documents Generated
+**Timestamp**: 2026-12-23T12:24:56Z
+**User Input**: "YES"
+**AI Response**: "Recorded A for Questions 1 to 9. No ambiguities found. Added FR-29, SR-41, AC-01.7 and QA-01.7 (sign-in limit). There are now 110 criteria: 98 for Unit 1 and 12 for Unit 2. Refreshed the Excel copies. Wrote nfr-requirements.md and tech-stack-decisions.md. npm audit on the chosen versions: none high or critical, none in packages of the running API, 22 moderate in build and test tools."
+**Context**: CONSTRUCTION - Unit 1 API, NFR Requirements, Steps 5 and 6.
+
+---
+
+## Unit 1 API - NFR Requirements Approval Requested
+**Timestamp**: 2026-12-23T12:24:56Z
+**User Input**: "(none yet)"
+**AI Response**: "Asked the user to request changes or continue to NFR Design. PBT compliance: PBT-09 compliant (fast-check 5.0.1 selected and documented); PBT-07 and PBT-08 planned in N1-16 and due at Code Generation; PBT-02 and PBT-03 N/A at this stage. Security Baseline is disabled."
+**Context**: CONSTRUCTION - Unit 1 API, NFR Requirements, Step 8 gate (await approval).
+
+---
+
+## Unit 1 API - NFR Requirements Approval Received
+**Timestamp**: 2026-12-23T12:28:55Z
+**User Input**: "yes"
+**AI Response**: "NFR requirements approved. Committing and pushing to crm-project, then starting NFR Design for Unit 1."
+**Context**: CONSTRUCTION - Unit 1 API, NFR Requirements complete.
+
+---
+
