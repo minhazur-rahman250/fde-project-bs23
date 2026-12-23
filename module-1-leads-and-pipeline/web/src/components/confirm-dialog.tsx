@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 interface Props {
   question: string;
@@ -11,7 +11,8 @@ interface Props {
 /** Asks once before something that cannot be undone. The browser keeps the keyboard inside. */
 export function ConfirmDialog({ question, confirmLabel, sending, onConfirm, onCancel }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  // Closed before it leaves the page, so that the keyboard returns to the button that opened it.
+  useLayoutEffect(() => {
     const element = dialog.current;
     element?.showModal();
     return () => element?.close();
