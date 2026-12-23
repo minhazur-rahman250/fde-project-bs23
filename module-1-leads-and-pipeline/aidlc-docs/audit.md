@@ -376,3 +376,35 @@
 
 ---
 
+## Unit 2 Web App - NFR Requirements Plan Questions Issued
+**Timestamp**: 2026-12-23T13:27:42Z
+**User Input**: "(none yet)"
+**AI Response**: "Wrote web-app-nfr-requirements-plan.md with 6 questions. Asked the user to answer them and approve the plan before the NFR documents are generated."
+**Context**: CONSTRUCTION - Unit 2 Web App, NFR Requirements, Step 5 gate (await answers).
+
+---
+
+## Unit 2 Web App - NFR Requirements Answers Received and Documents Generated
+**Timestamp**: 2026-12-23T13:29:42Z
+**User Input**: "yes"
+**AI Response**: "Recorded A for Questions 1 to 6. No ambiguities found. Wrote nfr-requirements.md and tech-stack-decisions.md. npm audit on the chosen versions for web/ and e2e/: no known vulnerabilities."
+**Context**: CONSTRUCTION - Unit 2 Web App, NFR Requirements, Steps 5 and 6.
+
+---
+
+## Unit 2 Web App - NFR Requirements Approval Requested
+**Timestamp**: 2026-12-23T13:29:42Z
+**User Input**: "(none yet)"
+**AI Response**: "Asked the user to request changes or continue to Code Generation, because NFR Design and Infrastructure Design are skipped for this unit. PBT compliance: PBT-09 compliant (fast-check 5.0.1); PBT-02, PBT-03, PBT-07 and PBT-08 are due at Code Generation. Security Baseline is disabled."
+**Context**: CONSTRUCTION - Unit 2 Web App, NFR Requirements, Step 8 gate (await approval).
+
+---
+
+## Unit 2 Web App - NFR Requirements Approval Received
+**Timestamp**: 2026-12-23T13:30:36Z
+**User Input**: "yes"
+**AI Response**: "NFR requirements approved. Committing and pushing to crm-project, then writing the Unit 2 code generation plan. NFR Design and Infrastructure Design are skipped for this unit, as the approved execution plan says."
+**Context**: CONSTRUCTION - Unit 2 Web App, NFR Requirements complete.
+
+---
+
