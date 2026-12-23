@@ -84,6 +84,19 @@ services:
       retries: 6
       start_period: 40s
 
+  web:
+    <<: *locked
+    restart: unless-stopped
+    build: ./web
+    image: module-2-sales-follow-ups-web
+    ports: ['127.0.0.1:5172:8080']
+    networks: [front]
+    healthcheck:
+      test: ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:8080/']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
 volumes:
   data:
   tls-key:
