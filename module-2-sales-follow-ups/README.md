@@ -99,16 +99,16 @@ The API contract is in [docs/api/openapi.yaml](docs/api/openapi.yaml). After cha
 Backup, into `backup.dump`:
 
 ```
-docker compose exec db pg_dump -U tees_owner -d tees -Fc -f /tmp/backup.dump
-docker compose cp db:/tmp/backup.dump backup.dump
+docker compose exec db pg_dump -U tees_owner -d tees -Fc -f backup.dump
+docker compose cp db:backup.dump backup.dump
 ```
 
 Restore. This replaces the present data:
 
 ```
 docker compose stop api
-docker compose cp backup.dump db:/tmp/backup.dump
-docker compose exec db pg_restore -U tees_owner -d tees --clean --if-exists --single-transaction /tmp/backup.dump
+docker compose cp backup.dump db:backup.dump
+docker compose exec db pg_restore -U tees_owner -d tees --clean --if-exists --single-transaction backup.dump
 docker compose start api
 ```
 
