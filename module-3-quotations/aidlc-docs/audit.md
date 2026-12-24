@@ -128,3 +128,11 @@
 **Context**: CONSTRUCTION - Unit 2 Functional Design complete.
 
 ---
+
+## Unit 2 Web app: NFR Requirements
+**Timestamp**: 2026-12-24T03:27:08Z
+**User Input**: "(delegated approval) you approve but i will check the questions and answers later."
+**AI Response**: "Ten measurable needs and the packages. Four questions with the chosen answers are in construction/plans/web-app-nfr-requirements-plan.md. NFR Design and Infrastructure Design of this unit are covered by Unit 1, as the execution plan says."
+**Context**: CONSTRUCTION - Unit 2 NFR Requirements complete.
+
+---
