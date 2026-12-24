@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-23T10:37:11Z
 - **Current Phase**: INCEPTION
-- **Current Stage**: Workflow Planning
+- **Current Stage**: Application Design
 
 ## Workspace State
 - **Existing Code**: No
@@ -25,6 +25,25 @@
 - [x] Reverse Engineering (SKIPPED - Greenfield)
 - [x] Requirements Analysis (approved 2026-12-24T02:24:07Z, delegated)
 - [x] User Stories (approved 2026-12-24T02:25:45Z, delegated)
+- [x] Workflow Planning (approved 2026-12-24T02:25:51Z, delegated)
+- [ ] Application Design
+- [ ] Units Generation
+
+### CONSTRUCTION PHASE
+- [ ] Unit 1 API: Functional Design
+- [ ] Unit 1 API: NFR Requirements
+- [ ] Unit 1 API: NFR Design
+- [ ] Unit 1 API: Infrastructure Design
+- [ ] Unit 1 API: Code Generation
+- [ ] Unit 2 Web app: Functional Design
+- [ ] Unit 2 Web app: NFR Requirements
+- [ ] Unit 2 Web app: NFR Design - SKIP (covered by Unit 1)
+- [ ] Unit 2 Web app: Infrastructure Design - SKIP (covered by Unit 1)
+- [ ] Unit 2 Web app: Code Generation
+- [ ] Build and Test
+
+### OPERATIONS PHASE
+- [ ] Operations - PLACEHOLDER
 
 ## Extension Configuration
 | Extension | Enabled | Decided At |
