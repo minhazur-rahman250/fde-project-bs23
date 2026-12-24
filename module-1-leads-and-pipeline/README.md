@@ -99,16 +99,16 @@ These commands use the names in `.env.example`.
 Backup, into `backup.dump`:
 
 ```
-docker compose exec db pg_dump -U blooms -d blooms_leads -Fc -f /tmp/backup.dump
-docker compose cp db:/tmp/backup.dump backup.dump
+docker compose exec db pg_dump -U blooms -d blooms_leads -Fc -f backup.dump
+docker compose cp db:backup.dump backup.dump
 ```
 
 Restore. This replaces the present data:
 
 ```
 docker compose stop api
-docker compose cp backup.dump db:/tmp/backup.dump
-docker compose exec db pg_restore -U blooms -d blooms_leads --clean --if-exists --single-transaction /tmp/backup.dump
+docker compose cp backup.dump db:backup.dump
+docker compose exec db pg_restore -U blooms -d blooms_leads --clean --if-exists --single-transaction backup.dump
 docker compose start api
 ```
 
