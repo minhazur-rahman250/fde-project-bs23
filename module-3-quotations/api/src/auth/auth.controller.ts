@@ -9,7 +9,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { CurrentCaller, Public } from '../common/access.js';
-import { Check, checkFields, ifSent, MAX_TEXT, requiredText, Trim } from '../common/fields.js';
+import { Check, checkFields, ifSent, MAX_TEXT, requiredText, Tidy } from '../common/fields.js';
 import { ApiErrors, ApiSignedIn } from '../common/openapi.js';
 import { toUserView, UserView } from '../common/user.view.js';
 import type { Caller } from '../domain/types.js';
@@ -17,7 +17,7 @@ import { AuthService } from './auth.service.js';
 
 export class SignInBody {
   @ApiProperty({ example: 'rafiq@acme.test' })
-  @Trim()
+  @Tidy()
   @Check(requiredText(MAX_TEXT))
   email!: string;
 
@@ -26,7 +26,7 @@ export class SignInBody {
   password!: string;
 
   @ApiPropertyOptional({ example: '123456', description: 'Needed after the answer CODE_NEEDED' })
-  @Trim()
+  @Tidy()
   @Check(ifSent(requiredText(MAX_TEXT)))
   code?: string;
 }

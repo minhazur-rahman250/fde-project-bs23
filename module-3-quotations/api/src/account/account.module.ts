@@ -15,7 +15,7 @@ import {
   isNewPassword,
   MAX_TEXT,
   requiredText,
-  Trim,
+  Tidy,
 } from '../common/fields.js';
 import { ApiSignedIn } from '../common/openapi.js';
 import { toUserView, UserView } from '../common/user.view.js';
@@ -34,7 +34,7 @@ export class PasswordBody {
 
 export class CodeBody {
   @ApiProperty({ example: '123456' })
-  @Trim()
+  @Tidy()
   @Check(requiredText(MAX_TEXT))
   code!: string;
 }

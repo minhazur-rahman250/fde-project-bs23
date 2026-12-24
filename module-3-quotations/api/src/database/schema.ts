@@ -1,4 +1,4 @@
-import { sql } from 'drizzle-orm';
+import { sql, type SQL } from 'drizzle-orm';
 import {
   bigint,
   boolean,
@@ -70,6 +70,9 @@ export const sessions = pgTable(
   (t) => [index('sessions_user').on(t.userId)],
 );
 
+/** One Unicode form for all, because changing it in every search takes most of the time. */
+const isNfc = (column: AnyPgColumn): SQL => sql`${column} is nfc normalized`;
+
 export const products = pgTable(
   'products',
   {
@@ -82,6 +85,7 @@ export const products = pgTable(
     createdAt: time().notNull(),
   },
   (t) => [
+    check('products_name', isNfc(t.name)),
     check('products_price', sql`${t.price} > 0`),
     uniqueIndex(PRODUCT_NAME_UNIQUE).on(sql`lower(normalize(${t.name}, NFC))`),
   ],
@@ -122,6 +126,7 @@ export const deals = pgTable(
     createdAt: time().notNull(),
   },
   (t) => [
+    check('deals_customer', isNfc(t.customer)),
     check('deals_phone', sql`${t.phone} ~ '^0[0-9]{8,10}$'`),
     check('deals_expected_amount', sql`${t.expectedAmount} > 0`),
     check('deals_stage', isOneOf(t.stage, STAGES)),

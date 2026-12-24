@@ -8,7 +8,7 @@ import {
   MAX_TEXT,
   requiredText,
   textLike,
-  Trim,
+  Tidy,
   wholeNumber,
   type Rule,
 } from '../common/fields.js';
@@ -78,7 +78,7 @@ export class SeenBody {
 
 export class SendBackBody extends SeenBody {
   @ApiProperty({ example: 'Too low for this customer', maxLength: MAX_TEXT })
-  @Trim()
+  @Tidy()
   @Check(requiredText(MAX_TEXT))
   comment!: string;
 }

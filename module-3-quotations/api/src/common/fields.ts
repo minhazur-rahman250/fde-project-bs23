@@ -25,9 +25,11 @@ export const Check =
       },
     });
 
-/** Removes surrounding spaces before the check. */
-export const Trim = () =>
-  Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value));
+/** Removes surrounding spaces and settles the Unicode form (NFC), which the search relies on. */
+export const Tidy = () =>
+  Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim().normalize('NFC') : value,
+  );
 
 /** Values in an address arrive as text. */
 export const ToNumber = () =>

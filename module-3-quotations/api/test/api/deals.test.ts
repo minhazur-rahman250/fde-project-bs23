@@ -149,6 +149,21 @@ describe('finding', () => {
     expect(await names('a\0b')).toEqual([]);
   });
 
+  test('finds a name written in another Unicode form', async () => {
+    // One letter can be stored as one sign or as two that look the same.
+    for (const [one, two] of [
+      ['\u09dc', '\u09a1\u09bc'],
+      ['\u00e9', 'e\u0301'],
+    ] as const) {
+      await api().deal('mitu', { customer: `Zed ${one}` });
+      await api().deal('mitu', { customer: `Zed ${two}` });
+      for (const q of [one, two]) {
+        const { items } = await api().deals('mitu', `?q=${encodeURIComponent(q)}`);
+        expect(items).toHaveLength(2);
+      }
+    }
+  });
+
   test('finds a deal by part of the phone', async () => {
     await api().deal('mitu');
     await api().deal('mitu', { phone: '01822333444' });

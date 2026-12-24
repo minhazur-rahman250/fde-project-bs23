@@ -8,7 +8,7 @@ import {
   oneOf,
   optionalText,
   requiredText,
-  Trim,
+  Tidy,
   wholeNumber,
 } from '../common/fields.js';
 import { PageQuery } from '../common/paging.js';
@@ -28,7 +28,7 @@ const PRICE = {
 
 export class NewProductBody {
   @ApiProperty(NAME)
-  @Trim()
+  @Tidy()
   @Check(isName)
   name!: string;
 
@@ -39,7 +39,7 @@ export class NewProductBody {
 
 export class ChangeProductBody {
   @ApiPropertyOptional(NAME)
-  @Trim()
+  @Tidy()
   @Check(ifSent(isName))
   name?: string;
 
@@ -58,7 +58,7 @@ export class ChangeProductBody {
 
 export class ProductQuery extends PageQuery {
   @ApiPropertyOptional({ description: 'Part of a name', example: 'sofa' })
-  @Trim()
+  @Tidy()
   @Check(optionalText)
   q?: string;
 

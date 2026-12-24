@@ -10,7 +10,7 @@ import {
   optionalText,
   requiredText,
   textLike,
-  Trim,
+  Tidy,
   wholeNumber,
 } from '../common/fields.js';
 import { PageQuery } from '../common/paging.js';
@@ -40,17 +40,17 @@ const EXPECTED = {
 
 export class NewDealBody {
   @ApiProperty(CUSTOMER)
-  @Trim()
+  @Tidy()
   @Check(isCustomer)
   customer!: string;
 
   @ApiProperty(PHONE)
-  @Trim()
+  @Tidy()
   @Check(isPhone)
   phone!: string;
 
   @ApiProperty(NOTE)
-  @Trim()
+  @Tidy()
   @Check(isNote)
   note!: string;
 
@@ -61,17 +61,17 @@ export class NewDealBody {
 
 export class EditDealBody {
   @ApiPropertyOptional(CUSTOMER)
-  @Trim()
+  @Tidy()
   @Check(ifSent(isCustomer))
   customer?: string;
 
   @ApiPropertyOptional(PHONE)
-  @Trim()
+  @Tidy()
   @Check(ifSent(isPhone))
   phone?: string;
 
   @ApiPropertyOptional(NOTE)
-  @Trim()
+  @Tidy()
   @Check(ifSent(isNote))
   note?: string;
 
@@ -86,14 +86,14 @@ export class EditDealBody {
 
 export class LostBody {
   @ApiProperty({ example: 'Bought elsewhere', maxLength: MAX_TEXT })
-  @Trim()
+  @Tidy()
   @Check(requiredText(MAX_TEXT))
   reason!: string;
 }
 
 export class DealQuery extends PageQuery {
   @ApiPropertyOptional({ description: "Part of the customer's name or phone", example: 'hasan' })
-  @Trim()
+  @Tidy()
   @Check(optionalText)
   q?: string;
 
