@@ -80,3 +80,11 @@
 **Context**: INCEPTION - Units Generation complete.
 
 ---
+
+## Unit 1 API: Functional Design - Approved
+**Timestamp**: 2026-12-24T02:27:41Z
+**User Input**: "(delegated approval) you approve but i will check the questions and answers later."
+**AI Response**: "Entities, the table of possible steps, error codes, closing rules and testable properties. Ten questions with the chosen answers are in construction/plans/api-functional-design-plan.md."
+**Context**: CONSTRUCTION - Unit 1 Functional Design complete.
+
+---
