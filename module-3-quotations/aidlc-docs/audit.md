@@ -120,3 +120,11 @@
 **Context**: Approved by the AI under the approval the user delegated on 2026-12-24.
 
 ---
+
+## Unit 2 Web app: Functional Design
+**Timestamp**: 2026-12-24T03:27:08Z
+**User Input**: "(delegated approval) you approve but i will check the questions and answers later."
+**AI Response**: "Pages, rules W1 to W15, components, look and testable properties. Eight questions with the chosen answers are in construction/plans/web-app-functional-design-plan.md."
+**Context**: CONSTRUCTION - Unit 2 Functional Design complete.
+
+---
