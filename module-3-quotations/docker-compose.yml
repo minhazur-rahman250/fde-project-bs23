@@ -1,0 +1,107 @@
+name: module-3-quotations
+
+x-usual: &usual
+  security_opt: ['no-new-privileges:true']
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: '3' }
+
+# The programs we wrote need no Linux rights and write nothing to their own disk.
+x-locked: &locked
+  <<: *usual
+  read_only: true
+  cap_drop: [ALL]
+  tmpfs: ['/tmp']
+
+services:
+  db:
+    <<: *usual
+    restart: unless-stopped
+    image: postgres:17.12-bookworm
+    entrypoint: ['sh', '/start.sh']
+    environment:
+      POSTGRES_USER: furniture_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: furniture
+    ports: ['127.0.0.1:5443:5432']
+    volumes:
+      - 'data:/var/lib/postgresql/data'
+      - 'tls-key:/tls-key'
+      - 'tls-cert:/tls-cert'
+      - './db/start.sh:/start.sh:ro'
+      - './db/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro'
+    networks: [back]
+    healthcheck:
+      # Only the finished server listens on the network; the one that sets it up does not.
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U furniture_owner -d furniture']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Runs once: migrations, the API's limited database user, and seed data for an empty database.
+  migrate:
+    <<: *locked
+    build: ./api
+    image: module-3-quotations-api
+    command: ['node', 'dist/migrate.js']
+    environment:
+      OWNER_DATABASE_URL: postgres://furniture_owner:${POSTGRES_PASSWORD}@db:5432/furniture
+      DATABASE_CA_FILE: /tls-cert/server.crt
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD:?Set SEED_USER_PASSWORD in .env}
+    volumes: ['tls-cert:/tls-cert:ro']
+    networks: [back]
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *locked
+    restart: unless-stopped
+    image: module-3-quotations-api
+    # Built once, by migrate.
+    pull_policy: never
+    init: true
+    environment:
+      DATABASE_URL: postgres://furniture_app:${APP_DB_PASSWORD}@db:5432/furniture
+      DATABASE_CA_FILE: /tls-cert/server.crt
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      TWO_STEP_SECRET: ${TWO_STEP_SECRET:?Set TWO_STEP_SECRET in .env}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:5173}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports: ['127.0.0.1:3103:3103']
+    volumes: ['tls-cert:/tls-cert:ro']
+    networks: [front, back]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3103/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 40s
+
+  web:
+    <<: *locked
+    restart: unless-stopped
+    build: ./web
+    image: module-3-quotations-web
+    ports: ['127.0.0.1:5173:8080']
+    networks: [front]
+    healthcheck:
+      test: ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:8080/']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  data:
+  tls-key:
+  tls-cert:
+
+networks:
+  front:
+  back:
